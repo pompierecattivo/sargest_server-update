@@ -1,17 +1,7 @@
 {
-    "versione":  "3.0.3",
+    "versione":  "3.0.4",
     "url":  "https://github.com/pompierecattivo/sargest_server-update/releases/latest/download/SargestServer.exe",
     "note":  [
-                 "Export dei cerchi corretto: ora KML e GPX disegnano cerchi veri, leggibili da Google Earth e dai navigatori",
-                 "Cerchi esportati in GeoJSON come poligoni a 64 lati, non piu' come punti con un raggio nascosto",
-                 "Reimportando un file esportato, il cerchio torna cerchio col suo raggio",
-                 "L'export KML non si interrompe piu' se una zona ha un raggio mancante",
-                 "Il programma non si chiude piu' all'avvio quando cambia l'indirizzo di rete",
-                 "Date e orari non piu' sbagliati nei registri quando il dato di partenza manca",
-                 "Eliminare una ricerca non puo' piu' cancellare per errore quella aperta",
-                 "Un'importazione interrotta non lascia piu' una ricerca incompleta nell'elenco",
-                 "Un'importazione interrotta non sovrascrive piu' file gia' presenti",
-                 "L'elenco delle ricerche non mostra piu' voci rotte",
-                 "L'aggiornamento automatico non si interrompe piu' quando il programma e' installato in una cartella con accenti nel nome"
+                 "Nessuna modifica al programma: versione di collaudo del ciclo di pubblicazione"
              ]
 }
