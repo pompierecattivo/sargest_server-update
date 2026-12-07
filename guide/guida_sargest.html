@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SARGest Server sul campo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --carta: #f7f5f1; --carta-alta: #ffffff;
+  --inchiostro: #1c1a17; --inchiostro-tenue: #5c564d; --tratto: #ddd8ce;
+  --rosso: #c4342b; --rosso-tenue: rgba(196, 52, 43, 0.09);
+  --verde: #2f7d4f; --verde-tenue: rgba(47, 125, 79, 0.1);
+  --ambra: #a8710f; --ambra-tenue: rgba(168, 113, 15, 0.12);
+  --ombra: 0 1px 2px rgba(28,26,23,.05), 0 8px 24px -12px rgba(28,26,23,.14);
+  --titolo: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --testo: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="chiaro"]) {
+    --carta: #161513; --carta-alta: #211f1c;
+    --inchiostro: #efece6; --inchiostro-tenue: #a39d92; --tratto: #332f2a;
+    --rosso: #f4766c; --rosso-tenue: rgba(244,118,108,.13);
+    --verde: #6dc78e; --verde-tenue: rgba(109,199,142,.13);
+    --ambra: #e0a93f; --ambra-tenue: rgba(224,169,63,.14);
+    --ombra: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.6);
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { background: var(--carta); color: var(--inchiostro); font-family: var(--testo);
+  font-size: 1rem; line-height: 1.65; margin: 0; -webkit-font-smoothing: antialiased; }
+.pagina { max-width: 54rem; margin: 0 auto; padding: 0 16px 4rem; }
+h1,h2,h3 { font-family: var(--titolo); text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(1.9rem, 5.5vw, 2.9rem); font-weight: 700; letter-spacing: -.02em; }
+h2 { font-size: clamp(1.3rem, 3.2vw, 1.75rem); font-weight: 600; letter-spacing: -.015em;
+     margin-bottom: .9rem; }
+h3 { font-size: 1.05rem; font-weight: 600; margin: 2rem 0 .7rem; }
+p { margin: 0; }
+a { color: var(--rosso); }
+strong { font-weight: 600; }
+
+.testa { padding: 2.6rem 0 1.2rem; }
+.occhiello { font-family: var(--mono); font-size: .7rem; text-transform: uppercase;
+  letter-spacing: .13em; color: var(--rosso); margin-bottom: .8rem; }
+.sottotitolo { font-size: clamp(1rem, 2.2vw, 1.15rem); color: var(--inchiostro-tenue);
+  margin-top: 1rem; max-width: 42rem; }
+.intro-sez { color: var(--inchiostro-tenue); margin-bottom: 1.4rem; max-width: 44rem; }
+
+/* navigazione a schede */
+.barra { display: flex; flex-wrap: wrap; gap: .3rem; margin: 1.8rem 0 2.2rem;
+  border-bottom: 1px solid var(--tratto); padding-bottom: .5rem; }
+.barra button { font-family: var(--testo); font-size: .88rem; font-weight: 500;
+  background: none; border: 1px solid transparent; color: var(--inchiostro-tenue);
+  padding: .45rem .8rem; border-radius: 7px; cursor: pointer; }
+.barra button:hover { background: var(--carta-alta); color: var(--inchiostro); }
+.barra button[aria-selected="true"] { background: var(--rosso-tenue); color: var(--rosso);
+  border-color: var(--rosso); font-weight: 600; }
+
+/* il titolo che compare SOLO in stampa: a schermo lo dice la navigazione */
+.titolo-stampa { display: none; }
+
+/* riquadri */
+.riquadro { background: var(--carta-alta); border: 1px solid var(--tratto);
+  border-left: 3px solid var(--rosso); border-radius: 8px; padding: .9rem 1.1rem;
+  margin: 1.3rem 0; box-shadow: var(--ombra); }
+.rischio { background: var(--ambra-tenue); border: 1px solid var(--ambra);
+  border-radius: 8px; padding: .9rem 1.1rem; margin: 1.3rem 0; }
+.rischio > strong { display: block; margin-bottom: .35rem; color: var(--ambra); }
+.nota { font-size: .9rem; color: var(--inchiostro-tenue); margin-top: .5rem; }
+
+/* ricette e scenari: <details> */
+.ricetta, .scenario { background: var(--carta-alta); border: 1px solid var(--tratto);
+  border-radius: 9px; margin: .6rem 0; box-shadow: var(--ombra); }
+.ricetta > summary, .scenario > summary { cursor: pointer; padding: .85rem 1rem;
+  display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
+  list-style: none; font-weight: 600; }
+.ricetta > summary::-webkit-details-marker,
+.scenario > summary::-webkit-details-marker { display: none; }
+.dove-sta { display: block; font-family: var(--mono); font-size: .72rem;
+  font-weight: 400; color: var(--inchiostro-tenue); margin-top: .2rem;
+  text-transform: uppercase; letter-spacing: .07em; }
+.piu { color: var(--rosso); font-size: 1.1rem; flex: none; }
+details[open] .piu { transform: rotate(45deg); }
+.corpo { padding: 0 1rem 1rem; border-top: 1px solid var(--tratto); padding-top: .9rem; }
+
+ol.gesti, ul.gesti { margin: 0 0 1rem; padding-left: 1.3rem; }
+ol.gesti li, ul.gesti li { margin-bottom: .45rem; }
+ol.passi { list-style: none; margin: 0 0 1rem; padding: 0; }
+/* due colonne: l'ora, e tutto il resto. Un <strong> dentro il testo del passo
+   (un nome di pulsante) resta in riga, come deve: la regola precedente lo
+   mandava a capo perche' colpiva OGNI strong, non il solo titolo. */
+ol.passi li { display: grid; grid-template-columns: 3.6rem 1fr; gap: 0 .5rem;
+  padding: .6rem 0; border-top: 1px solid var(--tratto);
+  color: var(--inchiostro-tenue); }
+ol.passi li:first-child { border-top: none; }
+.ora { font-family: var(--mono); font-size: .78rem; color: var(--rosso);
+  font-weight: 500; padding-top: .12rem; }
+.passo-tit { display: block; font-weight: 600; color: var(--inchiostro);
+  margin-bottom: .2rem; }
+.passo-corpo strong { font-weight: 600; color: var(--inchiostro); }
+.esito-r { background: var(--verde-tenue); border-left: 3px solid var(--verde);
+  border-radius: 6px; padding: .7rem .9rem; font-size: .93rem; }
+.esito-r > strong { color: var(--verde); }
+
+/* tabelle */
+.avvolgi { overflow-x: auto; margin: 1.2rem 0; }
+table.quadro { width: 100%; border-collapse: collapse; font-size: .92rem;
+  background: var(--carta-alta); border: 1px solid var(--tratto); border-radius: 8px; }
+table.quadro th { text-align: left; font-family: var(--titolo); font-size: .82rem;
+  text-transform: uppercase; letter-spacing: .06em; color: var(--inchiostro-tenue);
+  padding: .6rem .8rem; border-bottom: 1px solid var(--tratto); white-space: nowrap; }
+table.quadro td { padding: .6rem .8rem; border-bottom: 1px solid var(--tratto);
+  vertical-align: top; }
+table.quadro tbody tr:last-child td { border-bottom: none; }
+.luogo { font-family: var(--mono); font-size: .78rem; color: var(--inchiostro-tenue);
+  white-space: nowrap; }
+.ok { color: var(--verde); font-weight: 600; }
+.no { color: var(--inchiostro-tenue); }
+
+/* i tre ruoli */
+.livelli { display: grid; gap: .7rem; margin: 1.2rem 0;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.livello { background: var(--carta-alta); border: 1px solid var(--tratto);
+  border-radius: 8px; padding: .9rem 1rem; box-shadow: var(--ombra); }
+.livello > strong { display: block; font-family: var(--titolo); margin-bottom: .35rem; }
+.liv-capo { border-top: 3px solid var(--rosso); }
+.liv-capo > strong { color: var(--rosso); }
+.liv-p { border-top: 3px solid var(--verde); }
+.liv-p > strong { color: var(--verde); }
+.liv-q { border-top: 3px solid var(--tratto); }
+.livello p { font-size: .92rem; color: var(--inchiostro-tenue); }
+
+.dove-sta-resp { border-top: 1px solid var(--tratto); margin-top: 2.2rem;
+  padding-top: 1.2rem; }
+.dove-sta-resp p { margin-bottom: .8rem; max-width: 44rem; }
+
+.coda { border-top: 1px solid var(--tratto); margin-top: 3rem; padding-top: 1.2rem;
+  font-size: .85rem; color: var(--inchiostro-tenue); }
+
+/* a schermo s&igrave;, in stampa no (e viceversa) */
+.stampa-solo { display: none; }
+
+/* ══════════════════════════════════════════════════════════════════
+   STAMPA E PDF
+   Questo blocco esiste dall'inizio e non &egrave; un ripensamento: la guida
+   si stampa e si tiene sul telefono, quindi il PDF &egrave; un prodotto, non
+   un sottoprodotto.
+
+   LA RIGA CHE COSTA PIU' CARA &egrave; la prima. [hidden] va scritto NEL
+   SELETTORE: lo scheletro di una pagina pubblicata porta
+   [hidden]:not([hidden=until-found i]){display:none!important}, e una
+   regola senza [hidden] non lo batte per specificita'. Misurato il 7
+   dicembre 2026 sul documento precedente: avevo scritto
+   .tab-panel{display:block!important} e il PDF usciva con 6 schede su
+   12. Chrome ed Edge tagliavano allo stesso punto con byte quasi
+   identici: due motori che sbagliano identico non assolvono il CSS, lo
+   accusano.
+
+   NIENTE break-inside:avoid sui details e sulle tabelle intere. Un
+   blocco pi&ugrave; alto di una pagina rende la richiesta impossibile, e il
+   browser fa l'unica cosa che pu&ograve;: lo manda a pagina nuova, lasciando
+   il bianco sopra. Si vincola solo cio' che &egrave; davvero corto: una riga
+   di tabella, un passo di elenco.
+   ══════════════════════════════════════════════════════════════════ */
+@media print {
+  :root { --carta: #fff; --carta-alta: #fff; --inchiostro: #000;
+          --inchiostro-tenue: #444; --tratto: #bbb; color-scheme: light; }
+  body { background: #fff; color: #000; font-size: 10.5pt; }
+  .pagina { max-width: none; padding: 0; }
+
+  /* la navigazione non si pu&ograve; cliccare su carta */
+  .barra { display: none !important; }
+
+  /* TUTTE le schede, non solo quella aperta. [hidden] esplicito. */
+  [role="tabpanel"][hidden], [role="tabpanel"] {
+    display: block !important; break-before: page; padding-block: 0 1.2rem; }
+  [role="tabpanel"]:first-of-type { break-before: auto; }
+
+  /* ogni scheda ha il suo titolo: in stampa la navigazione non c'&egrave; */
+  .titolo-stampa { display: block; font-family: var(--titolo); font-size: 1.5rem;
+    font-weight: 700; margin-bottom: .6rem; padding-bottom: .3rem;
+    border-bottom: 2px solid #000; }
+
+  /* I details si aprono dal DOM, non da qui: vedi il commento nel JS.
+     Nessuna regola CSS puo' aprire un <details> chiuso, e le regole che
+     avevo scritto (display:block sui fratelli del summary,
+     content-visibility:visible) agivano su qualcosa che il browser non
+     stava nemmeno disegnando. Qui resta solo l'aspetto. */
+  details > summary { list-style: none; break-after: avoid; }
+  .corpo { display: block !important; }
+  .piu { display: none; }
+
+  /* si tiene unito solo cio' che &egrave; corto abbastanza da poterlo essere */
+  .riquadro, .rischio, .livello, .esito-r { break-inside: avoid; box-shadow: none; }
+  ol.gesti li, ul.gesti li, ol.passi li { break-inside: avoid; }
+  tr, th, td { break-inside: avoid; }
+  thead { break-after: avoid; }
+  tbody tr:nth-last-child(2) { break-after: avoid; }
+  h2, h3 { break-after: avoid; }
+
+  .ricetta, .scenario { box-shadow: none; border-radius: 0; }
+  .avvolgi { overflow: visible; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  /* un invito che a schermo &egrave; giusto e su carta &egrave; falso: nel PDF tutto
+     &egrave; gi&agrave; aperto, e "aprite una alla volta" manda a cercare un gesto
+     che non c'&egrave; */
+  .schermo-solo { display: none !important; }
+  .stampa-solo { display: block !important; }
+
+  @page { margin: 16mm 14mm; }
+}
+</style>
+</head>
+<body>
+<div class="pagina">
+  <header class="testa">
+    <div class="occhiello">Guida all'uso &middot; SARGest Server</div>
+    <h1>SARGest Server sul campo</h1>
+    <p class="sottotitolo">SARGest tiene il quadro di una ricerca: chi c'&egrave;,
+    con che mezzi, chi sta cercando dove, e cosa &egrave; stato fatto a che ora.
+    Questa guida racconta cosa ci si pu&ograve; fare, cosa no, e dove si inciampa.</p>
+  </header>
+
+  <nav class="barra" role="tablist">
+    <button type="button" data-vai="come" role="tab" aria-selected="true">Come funziona</button>
+    <button type="button" data-vai="serate" role="tab" aria-selected="false">Tre serate vere</button>
+    <button type="button" data-vai="ricette" role="tab" aria-selected="false">Voglio fare una cosa precisa</button>
+    <button type="button" data-vai="schermate" role="tab" aria-selected="false">Le schermate</button>
+    <button type="button" data-vai="accesso" role="tab" aria-selected="false">Chi entra e cosa vede</button>
+    <button type="button" data-vai="dati" role="tab" aria-selected="false">I dati, e dove finiscono</button>
+    <button type="button" data-vai="prima" role="tab" aria-selected="false">Prima di uscire</button>
+  </nav>
+
+  <section class="pannello" role="tabpanel" id="p-come">
+
+  <h2>Un quaderno della ricerca, non una radio</h2>
+  <p class="intro-sez">SARGest tiene il quadro di una ricerca: chi c'&egrave;, con che
+  mezzi, chi sta cercando dove, e cosa &egrave; stato fatto a che ora. Gira su un
+  computer in sala e si apre col browser. Chi lo guarda vede l'intera ricerca in
+  una schermata, e alla fine porta fuori un documento che resta.</p>
+
+    <div class="riquadro"><strong>La cosa da capire per prima</strong> SARGest non parla coi telefoni delle squadre e non segue nessuno sulla mappa da solo. Non &egrave; un sistema di tracciamento: &egrave; il quaderno di chi coordina. Le posizioni e gli spostamenti li inserisce una persona, man mano che arrivano per radio o per telefono. Se nessuno li inserisce, SARGest non lo sa.</div>
+
+  <h3>Cosa fa, in concreto</h3>
+  <ul class="gesti">
+    <li>Tiene l'elenco delle <strong>persone</strong> presenti: nome, telefono, ente di appartenenza.</li>
+    <li>Tiene l'elenco dei <strong>mezzi</strong>: veicoli, unita&#768; cinofile, droni, quello che c'&egrave;.</li>
+    <li>Compone le <strong>squadre</strong> mettendo insieme persone e mezzi, e le schiera sulla mappa.</li>
+    <li>Registra i <strong>dispersi</strong>: dati, fotografia, ultimo avvistamento.</li>
+    <li>Disegna le <strong>zone</strong> da battere e le assegna.</li>
+    <li>Scrive il <strong>diario</strong>: ogni cosa che accade, con l'ora.</li>
+    <li>Alla fine <strong>esporta tutto</strong>: resta l'atto della ricerca.</li>
+  </ul>
+
+    <div class="riquadro"><strong>Una ricerca, un archivio</strong> Ogni ricerca sta in una sessione separata, con un archivio suo. Aprirne una nuova non tocca le altre. Chiuderla non cancella niente: si puo&#768; riaprire. Eliminarla cancella davvero, e quello non si torna indietro.</div>
+
+  <h3>Dove serve la rete, e dove no</h3>
+  <p>Il programma gira sul computer in sala e funziona anche senza Internet: le
+  mappe si possono tenere in locale e l'archivio &egrave; sul disco. La rete serve per
+  due cose sole: aprire la dashboard da un <em>altro</em> dispositivo (un tablet
+  collegato alla stessa rete) e scaricare gli aggiornamenti.</p>
+
+    <div class="rischio">
+      <strong>Chiudere il browser non spegne il server</strong>
+      <p>La finestra del browser &egrave; soltanto la finestra. Chiuderla lascia il server attivo in secondo piano, e la ricerca continua a essere raggiungibile da chi &egrave; in rete. Per spegnerlo davvero c'&egrave; il pulsante nel piede del menu, e funziona solo dal computer dove gira.</p>
+      <p class="nota">Il pulsante non compare dagli altri dispositivi: spegnere richiede di essere davanti alla macchina.</p>
+    </div>
+  </section>
+
+  <section class="pannello" role="tabpanel" id="p-serate" hidden>
+
+  <h2>Tre serate vere</h2>
+  <p class="intro-sez">Situazioni raccontate dall'inizio alla fine, con gli
+  orari. Le prime due sono ricerche; la terza non lo e', e serve a spiegare una
+  cosa che altrimenti sembra un guasto. <span class="schermo-solo">Aprite una
+  alla volta.</span></p>
+
+    <details class="scenario" open>
+      <summary><span class="voglio">Un anziano non &egrave; rientrato<span class="dove-sta">pomeriggio &middot; una squadra, poi tre</span></span><span class="piu">+</span></summary>
+      <div class="corpo">
+        <p class="intro-sez">La chiamata arriva alle 15:40. Un uomo di 78 anni, uscito a camminare la mattina, non &egrave; tornato. Si parte da casa sua.</p>
+        <ol class="passi">
+          <li><span class="ora">15:52</span><span class="passo-corpo"><span class="passo-tit">Si apre la sessione</span>Dalla dashboard, <strong>Nuova Sessione</strong>. Il nome &egrave; il luogo e la data: <em>Alpette 07-12</em>. Si segna la posizione del campo base sulla mappa. Tutto quello che accade da adesso finisce dentro questa sessione, e ci resta anche a ricerca chiusa.</span></li>
+          <li><span class="ora">16:05</span><span class="passo-corpo"><span class="passo-tit">Arrivano i primi</span>Sei volontari e due mezzi. Si registrano uno per uno con nome, telefono ed ente. Se sono molti e il tempo stringe, il QR di registrazione fa fare la coda a loro: si registrano col telefono mentre voi fate altro.</span></li>
+          <li><span class="ora">16:20</span><span class="passo-corpo"><span class="passo-tit">Si compongono le squadre</span>Due squadre da tre, un mezzo ciascuna. Chi &egrave; in squadra passa dallo stato di presente a quello di assegnato: si vede a colpo d'occhio chi &egrave; ancora disponibile.</span></li>
+          <li><span class="ora">16:34</span><span class="passo-corpo"><span class="passo-tit">Si disegnano le zone</span>Due aree sulla mappa, una per squadra. Nel diario finisce l'ora dell'assegnazione: servir&agrave; per sapere da quando quell'area &egrave; coperta.</span></li>
+          <li><span class="ora">17:10</span><span class="passo-corpo"><span class="passo-tit">La prima informazione utile</span>Una squadra segnala per radio un bastone da passeggio a bordo sentiero. Si annota nel diario con l'ora e la posizione. Non &egrave; il disperso, ma da adesso quel punto conta.</span></li>
+          <li><span class="ora">18:45</span><span class="passo-corpo"><span class="passo-tit">Arrivano altri volontari</span>Tre squadre in pi&ugrave;. Si registrano e si schierano: l'area del bastone si batte a maglia stretta.</span></li>
+          <li><span class="ora">19:40</span><span class="passo-corpo"><span class="passo-tit">Trovato</span>Quattrocento metri sotto il bastone, in un canale. Si chiude la sessione e si esporta: elenco di chi c'era, squadre, orari, diario. Serve per il verbale.</span></li>
+        </ol>
+        <div class="esito-r"><strong>Cosa insegna</strong> Il valore non &egrave; nella mappa: &egrave; nel diario con gli orari. Alla fine nessuno ricorda a che ora quell'area &egrave; stata assegnata, e il verbale lo chiede.</div>
+      </div>
+    </details>
+    <details class="scenario" open>
+      <summary><span class="voglio">Due ricerche la stessa notte<span class="dove-sta">notte &middot; due sessioni aperte insieme</span></span><span class="piu">+</span></summary>
+      <div class="corpo">
+        <p class="intro-sez">Alle 22:10 &egrave; in corso una ricerca in valle. Alle 23:30 arriva una seconda chiamata, un'altra zona, altre squadre.</p>
+        <ol class="passi">
+          <li><span class="ora">23:35</span><span class="passo-corpo"><span class="passo-tit">Si apre una SECONDA sessione</span>Non si aggiunge il secondo disperso alla prima ricerca: si apre una sessione nuova. Dalla pagina <strong>Sessioni</strong> si vedono tutte e due, e si passa dall'una all'altra.</span></li>
+          <li><span class="ora">23:40</span><span class="passo-corpo"><span class="passo-tit">Le persone si registrano due volte</span>Chi lavora sulla seconda ricerca va registrato nella seconda sessione. Gli archivi sono separati: una persona presente nella prima non compare nella seconda. &Egrave; voluto, e ha un prezzo in digitazione.</span></li>
+          <li><span class="ora">01:15</span><span class="passo-corpo"><span class="passo-tit">La prima ricerca si chiude</span>Si chiude quella sessione. La seconda resta aperta e non se ne accorge. Il diario della prima &egrave; sigillato con i suoi orari.</span></li>
+          <li><span class="ora">03:50</span><span class="passo-corpo"><span class="passo-tit">Si chiude anche la seconda</span>Due esportazioni distinte, due verbali distinti. Nessuna delle due contiene dati dell'altra.</span></li>
+        </ol>
+        <div class="esito-r"><strong>Cosa insegna</strong> Tenere separate due ricerche non &egrave; una complicazione: &egrave; quello che rende l'esportazione utilizzabile. Un archivio unico con dentro due ricerche non &egrave; un atto di nessuna delle due.</div>
+      </div>
+    </details>
+    <details class="scenario" open>
+      <summary><span class="voglio">Il tablet in sala non vede piu&#768; niente<span class="dove-sta">sera &middot; non &egrave; un guasto</span></span><span class="piu">+</span></summary>
+      <div class="corpo">
+        <p class="intro-sez">Un collaboratore apre la dashboard dal tablet, come ha sempre fatto, e trova la richiesta di accesso invece dei dati.</p>
+        <ol class="passi">
+          <li><span class="ora">20:14</span><span class="passo-corpo"><span class="passo-tit">La schermata di accesso</span>Non &egrave; un guasto: dalla versione 3.0.8 chi apre SARGest da un altro dispositivo deve entrare, anche solo per guardare. Prima no, e chiunque fosse collegato alla stessa rete leggeva i dati delle persone registrate.</span></li>
+          <li><span class="ora">20:15</span><span class="passo-corpo"><span class="passo-tit">Quale ruolo</span>Tre ruoli, tre password. <strong>Operatore</strong> &egrave; quello che serve a chi lavora: registra, compone squadre, scrive il diario. <strong>Ospite</strong> consulta e non modifica. <strong>Amministratore</strong> fa anche le password e gli aggiornamenti.</span></li>
+          <li><span class="ora">20:16</span><span class="passo-corpo"><span class="passo-tit">E se le password non sono state impostate?</span>Allora da un altro dispositivo non si entra affatto. Le password si impostano dal computo del server, in Impostazioni: senza quelle, SARGest funziona solo davanti alla macchina.</span></li>
+          <li><span class="ora">20:20</span><span class="passo-corpo"><span class="passo-tit">Dal computer del server, nulla &egrave; cambiato</span>Chi lavora davanti alla macchina resta amministratore senza inserire password, come prima.</span></li>
+        </ol>
+        <div class="esito-r"><strong>Cosa insegna</strong> Un programma che si apre senza chiedere niente &egrave; comodo finch&egrave; la rete &egrave; solo vostra. I dati di una ricerca sono nomi, telefoni e fotografie di persone: l'accesso &egrave; il prezzo, e si paga una volta.</div>
+      </div>
+    </details>
+  </section>
+
+  <section class="pannello" role="tabpanel" id="p-ricette" hidden>
+
+  <h2>Voglio fare una cosa precisa</h2>
+  <p class="intro-sez">Le operazioni che si fanno davvero, con i gesti nell'ordine
+  e quello che succede dopo. <span class="schermo-solo">Ognuna si apre con un
+  tocco.</span></p>
+
+    <details class="ricetta" open>
+      <summary><span class="voglio">Aprire una ricerca da zero<span class="dove-sta">dashboard</span></span><span class="piu">+</span></summary>
+      <div class="corpo">
+        <ol class="gesti">
+        <li>Aprite SARGest: il programma avvia il server e apre il browser da s&eacute;.</li>
+        <li>Premete <strong>Nuova Sessione</strong>.</li>
+        <li>Scrivete un nome. Il luogo e la data bastano: <em>Alpette 07-12</em>.</li>
+        <li>Segnate la posizione del campo base sulla mappa, o cercatela per indirizzo.</li>
+        <li>Premete <strong>Crea</strong>.</li>
+        </ol>
+        <div class="esito-r"><strong>Cosa vedete dopo</strong> La dashboard si apre vuota, col nome della ricerca in alto. Da questo momento tutto quello che inserite finisce qui dentro, e ci resta anche a ricerca chiusa.</div>
+      </div>
+    </details>
+    <details class="ricetta" open>
+      <summary><span class="voglio">Far registrare i volontari col loro telefono<span class="dove-sta">menu &middot; QR Registrazione</span></span><span class="piu">+</span></summary>
+      <div class="corpo">
+        <ol class="gesti">
+        <li>Aprite <strong>QR Registrazione</strong>.</li>
+        <li>Mostrate il codice QR sullo schermo, o stampatelo e attaccatelo al tavolo.</li>
+        <li>Chi arriva lo inquadra col telefono e compila i suoi dati.</li>
+        </ol>
+        <div class="esito-r"><strong>Cosa vedete dopo</strong> Le persone compaiono nell'elenco man mano che si registrano, senza che nessuno digiti. Utile quando arrivano in venti nello stesso quarto d'ora.</div>
+      <p class="nota">Serve che il telefono sia sulla stessa rete del server.</p>
+      </div>
+    </details>
+    <details class="ricetta" open>
+      <summary><span class="voglio">Comporre una squadra e mandarla in zona<span class="dove-sta">sessione &middot; Squadre</span></span><span class="piu">+</span></summary>
+      <div class="corpo">
+        <ol class="gesti">
+        <li>Premete <strong>Nuova Squadra</strong> e dategli un nome.</li>
+        <li>Aggiungete le persone: chi &egrave; disponibile appare nell'elenco.</li>
+        <li>Aggiungete un mezzo, se la squadra ne ha uno.</li>
+        <li>Trascinate la squadra sulla mappa, nel punto dove opera.</li>
+        </ol>
+        <div class="esito-r"><strong>Cosa vedete dopo</strong> Chi &egrave; in squadra passa da presente ad assegnato, e quando la squadra va in posizione diventa operativo. Guardando l'elenco si sa chi &egrave; ancora al campo base senza chiederlo.</div>
+      </div>
+    </details>
+    <details class="ricetta" open>
+      <summary><span class="voglio">Annotare qualcosa che &egrave; appena accaduto<span class="dove-sta">sessione &middot; Diario</span></span><span class="piu">+</span></summary>
+      <div class="corpo">
+        <ol class="gesti">
+        <li>Aprite il <strong>Diario</strong>.</li>
+        <li>Scrivete cosa &egrave; accaduto, in una riga.</li>
+        <li>Salvate.</li>
+        </ol>
+        <div class="esito-r"><strong>Cosa vedete dopo</strong> La voce si fissa con l'ora. &Egrave; il pezzo che alla fine serve davvero: ricostruire a che ora &egrave; stata presa una decisione.</div>
+      <p class="nota">Molte cose finiscono nel diario da s&eacute;: apertura della sessione, schieramento di una squadra, chiusura. Quelle non vanno riscritte.</p>
+      </div>
+    </details>
+    <details class="ricetta" open>
+      <summary><span class="voglio">Portare fuori tutto a ricerca finita<span class="dove-sta">sessione &middot; Esporta</span></span><span class="piu">+</span></summary>
+      <div class="corpo">
+        <ol class="gesti">
+        <li>Premete <strong>Esporta</strong>.</li>
+        <li>Confermate.</li>
+        <li>Mettete via il file, insieme al resto della documentazione.</li>
+        </ol>
+        <div class="esito-r"><strong>Cosa vedete dopo</strong> Un archivio con dentro l'intera ricerca: chi c'era, squadre, mezzi, zone, diario con gli orari. Si riapre su un altro SARGest con <strong>Importa</strong>.</div>
+      </div>
+    </details>
+    <details class="ricetta" open>
+      <summary><span class="voglio">Riprendere una ricerca chiusa per sbaglio<span class="dove-sta">Sessioni</span></span><span class="piu">+</span></summary>
+      <div class="corpo">
+        <ol class="gesti">
+        <li>Aprite <strong>Gestisci Sessioni</strong>.</li>
+        <li>Trovate la ricerca chiusa nell'elenco.</li>
+        <li>Premete <strong>Riapri</strong>.</li>
+        </ol>
+        <div class="esito-r"><strong>Cosa vedete dopo</strong> Torna attiva con tutto il suo contenuto. Chiudere non cancella mai: sigilla e mette da parte.</div>
+      </div>
+    </details>
+    <details class="ricetta" open>
+      <summary><span class="voglio">Impostare le password per lavorare da piu&#768; dispositivi<span class="dove-sta">Impostazioni &middot; Accesso</span></span><span class="piu">+</span></summary>
+      <div class="corpo">
+        <ol class="gesti">
+        <li>Dal computer dove gira il server, aprite <strong>Impostazioni</strong>.</li>
+        <li>Nella scheda dell'accesso, impostate le tre password: amministratore, operatore, ospite.</li>
+        <li>Da un altro dispositivo, aprite l'indirizzo del server e fate l'accesso.</li>
+        </ol>
+        <div class="esito-r"><strong>Cosa vedete dopo</strong> Da adesso chi apre SARGest da un tablet o da un altro computer deve scegliere un ruolo e inserire la password. Sul computer del server nulla cambia: si resta amministratori senza password.</div>
+      <p class="nota">Finch&egrave; le password non sono impostate, da un altro dispositivo non si entra affatto.</p>
+      </div>
+    </details>
+    <details class="ricetta" open>
+      <summary><span class="voglio">Spegnere il server davvero<span class="dove-sta">menu &middot; piede</span></span><span class="piu">+</span></summary>
+      <div class="corpo">
+        <ol class="gesti">
+        <li>Dal computer dove gira il server, aprite il menu.</li>
+        <li>In basso, premete il pulsante di spegnimento.</li>
+        <li>Confermate.</li>
+        </ol>
+        <div class="esito-r"><strong>Cosa vedete dopo</strong> Il programma si chiude e la ricerca non &egrave; pi&ugrave; raggiungibile da nessuno. I dati restano sul disco: riaprendo SARGest si ritrova tutto.</div>
+      <p class="nota">Il pulsante non compare dagli altri dispositivi, e da quelli non si pu&ograve; spegnere: serve essere davanti alla macchina.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="pannello" role="tabpanel" id="p-schermate" hidden>
+
+  <h2>Le schermate</h2>
+  <p class="intro-sez">Sei posti, e quando si va in ognuno.</p>
+
+  <div class="avvolgi">
+  <table class="quadro">
+    <thead><tr><th>Schermata</th><th>Quando</th><th>A cosa serve</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Dashboard</strong></td><td class="luogo">quando si apre il programma</td><td>Il quadro d'insieme: quante ricerche sono in corso, quante persone e squadre ci sono. Da qui si apre una ricerca nuova o si entra in una esistente.</td></tr>
+      <tr><td><strong>Sessioni</strong></td><td class="luogo">per passare da una ricerca all'altra</td><td>L'elenco di tutte le ricerche, aperte e chiuse. Si chiude, si riapre, si esporta, si elimina. Con due ricerche in corso nella stessa notte, questa &egrave; la schermata su cui si vive.</td></tr>
+      <tr><td><strong>Dentro una ricerca</strong></td><td class="luogo">il lavoro vero</td><td>Persone, mezzi, squadre, dispersi, zone, diario, mappa. E&#768; dove si passa la serata.</td></tr>
+      <tr><td><strong>QR Registrazione</strong></td><td class="luogo">quando arrivano in molti</td><td>Mostra un codice da inquadrare col telefono: chi arriva si registra da s&egrave;, mentre voi fate altro. Si puo&#768; stampare e attaccare al tavolo.</td></tr>
+      <tr><td><strong>Visualizzazione Ospite</strong></td><td class="luogo">per chi deve solo guardare</td><td>Una vista di sola consultazione: squadre e stato della ricerca, senza nessun pulsante che modifichi. Per chi passa a chiedere come va.</td></tr>
+      <tr><td><strong>Impostazioni</strong></td><td class="luogo">una volta, all'inizio</td><td>Password e ruoli, mappe offline, visuale 3D, aggiornamenti. E la scheda Info, da cui si apre questa guida.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+    <div class="riquadro"><strong>Il piede del menu</strong> In basso nel menu, dal computer dove gira il server, c'&egrave; il pulsante di spegnimento. Da un altro dispositivo non compare: quello &egrave; voluto.</div>
+  </section>
+
+  <section class="pannello" role="tabpanel" id="p-accesso" hidden>
+
+  <h2>Chi entra e cosa vede</h2>
+  <p class="intro-sez">Tre ruoli, tre password, e una regola che vale sopra
+  tutte: dal computer dove gira il server si &egrave; amministratori senza inserire
+  nulla.</p>
+
+    <div class="rischio">
+      <strong>Da un altro dispositivo serve sempre l'accesso</strong>
+      <p>Dalla versione 3.0.8 anche la sola consultazione lo richiede. Chi apre l'indirizzo del server da un tablet deve scegliere un ruolo e inserire la password, anche solo per guardare la mappa.</p>
+      <p class="nota">Prima non era cosi&#768;: chiunque fosse collegato alla stessa rete leggeva nome, telefono ed ente delle persone registrate in una ricerca, senza inserire niente. E anche chi restava in ascolto sul canale degli aggiornamenti in tempo reale riceveva i dati di ogni persona inserita.</p>
+    </div>
+
+  <h3>I tre ruoli</h3>
+  <div class="livelli">
+    <div class="livello liv-capo">
+      <strong>Amministratore</strong>
+      <p>Fa tutto: la ricerca, le password, le impostazioni, gli aggiornamenti.</p>
+    </div>
+    <div class="livello liv-p">
+      <strong>Operatore</strong>
+      <p>Fa la ricerca per intero: apre, registra, compone squadre, schiera,
+      scrive il diario, esporta. Non tocca password n&egrave; impostazioni.</p>
+    </div>
+    <div class="livello liv-q">
+      <strong>Ospite</strong>
+      <p>Consulta e non modifica nulla.</p>
+    </div>
+  </div>
+
+    <div class="rischio">
+      <strong>L'ospite vede tutto quello che c'e&#768;, non una parte</strong>
+      <p>Un ospite che entra vede l'intera ricerca: nomi, numeri di telefono e fotografie. Nelle impostazioni compare un elenco di permessi che sembra limitarlo, e non lo limita: nessuna parte del programma lo consulta. <strong>Se un dato non deve uscire, non date l'accesso ospite.</strong></p>
+      <p class="nota">Misurato il 7 dicembre 2026: impostato il permesso delle persone a «no», fatto l'accesso come ospite, i nomi e i telefoni arrivavano comunque. Se un dato non deve uscire, non date l'accesso ospite.</p>
+    </div>
+
+  <h3>Chi pu&ograve; fare cosa</h3>
+  <div class="avvolgi">
+  <table class="quadro">
+    <thead><tr><th>Operazione</th><th>Amministratore</th><th>Operatore</th><th>Ospite</th></tr></thead>
+    <tbody>
+      <tr><td>Consultare la ricerca: mappa, squadre, persone, diario</td><td><span class="ok">si&#768;</span></td><td><span class="ok">si&#768;</span></td><td><span class="ok">si&#768;</span></td></tr>
+      <tr><td>Registrare persone e mezzi</td><td><span class="ok">si&#768;</span></td><td><span class="ok">si&#768;</span></td><td><span class="no">no</span></td></tr>
+      <tr><td>Comporre squadre, schierare e richiamare</td><td><span class="ok">si&#768;</span></td><td><span class="ok">si&#768;</span></td><td><span class="no">no</span></td></tr>
+      <tr><td>Disegnare e assegnare le zone</td><td><span class="ok">si&#768;</span></td><td><span class="ok">si&#768;</span></td><td><span class="no">no</span></td></tr>
+      <tr><td>Inserire dispersi e fotografie</td><td><span class="ok">si&#768;</span></td><td><span class="ok">si&#768;</span></td><td><span class="no">no</span></td></tr>
+      <tr><td>Scrivere nel diario</td><td><span class="ok">si&#768;</span></td><td><span class="ok">si&#768;</span></td><td><span class="no">no</span></td></tr>
+      <tr><td>Aprire, chiudere e riaprire una ricerca</td><td><span class="ok">si&#768;</span></td><td><span class="ok">si&#768;</span></td><td><span class="no">no</span></td></tr>
+      <tr><td>Eliminare una ricerca</td><td><span class="ok">si&#768;</span></td><td><span class="ok">si&#768;</span></td><td><span class="no">no</span></td></tr>
+      <tr><td>Importare ed esportare</td><td><span class="ok">si&#768;</span></td><td><span class="ok">si&#768;</span></td><td><span class="no">no</span></td></tr>
+      <tr><td>Impostare e cambiare le password</td><td><span class="ok">si&#768;</span></td><td><span class="no">no</span></td><td><span class="no">no</span></td></tr>
+      <tr><td>Impostazioni del server e aggiornamenti</td><td><span class="ok">si&#768;</span></td><td><span class="no">no</span></td><td><span class="no">no</span></td></tr>
+      <tr><td>Spegnere il server</td><td>solo dal computer del server</td><td><span class="no">no</span></td><td><span class="no">no</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+    <div class="riquadro"><strong>Senza password non si entra da fuori</strong> Finch&egrave; le tre password non sono impostate, da un altro dispositivo non si entra affatto. Si impostano una volta, dal computer del server, in Impostazioni.</div>
+  </section>
+
+  <section class="pannello" role="tabpanel" id="p-dati" hidden>
+
+  <h2>I dati, e dove finiscono</h2>
+  <p class="intro-sez">Una ricerca contiene nomi di persone, numeri di telefono,
+  fotografie e posizioni. Vale la pena sapere dove stanno e cosa resta.</p>
+
+    <div class="riquadro"><strong>Ogni ricerca e&#768; un archivio separato</strong> I dati di una ricerca stanno in un archivio suo, sul disco del computer dove gira il server. Aprirne una nuova non tocca le altre.</div>
+
+  <h3>Cosa succede quando</h3>
+  <div class="avvolgi">
+  <table class="quadro">
+    <thead><tr><th>Azione</th><th>Cosa accade ai dati</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Chiudere</strong> una ricerca</td>
+          <td>Nulla si cancella. Si sigilla e si mette da parte. Si pu&ograve; riaprire.</td></tr>
+      <tr><td><strong>Esportare</strong></td>
+          <td>Esce un archivio con tutto dentro: persone, squadre, zone, diario con gli orari. L'originale resta.</td></tr>
+      <tr><td><strong>Eliminare</strong></td>
+          <td>I dati vengono rimossi davvero. <strong>Non si torna indietro.</strong></td></tr>
+      <tr><td><strong>Spegnere</strong> il server</td>
+          <td>I dati restano sul disco. Riaprendo si ritrova tutto.</td></tr>
+      <tr><td><strong>Chiudere</strong> il browser</td>
+          <td>Nulla. Il server resta attivo e la ricerca raggiungibile.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+    <div class="rischio">
+      <strong>Non c'e&#768; una copia da nessun'altra parte</strong>
+      <p>SARGest non manda niente fuori dal computer su cui gira: nessun servizio esterno, nessuna copia automatica. E&#768; un vantaggio per i dati di una persona scomparsa, ed &egrave; un rischio per il vostro lavoro: se quel computer si rompe, la ricerca si perde.</p>
+      <p class="nota">Per questo l'esportazione a fine ricerca non &egrave; una formalita&#768; burocratica: &egrave; l'unica copia che esiste.</p>
+    </div>
+
+    <div class="riquadro"><strong>Le password non sono conservate in chiaro</strong> Nel file di configurazione non c'&egrave; la password ma un suo calcolo irreversibile, con un procedimento lento di proposito: chi riuscisse a leggere quel file non potrebbe risalire a una password semplice in tempi brevi.</div>
+  </section>
+
+  <section class="pannello" role="tabpanel" id="p-prima" hidden>
+
+  <h2>Prima di uscire</h2>
+
+  <h3>Le cose da fare una volta, non durante</h3>
+  <ul class="gesti">
+    <li><strong>Impostate le tre password.</strong> Senza, da un altro
+    dispositivo non si entra; e il momento per farlo non &egrave; quando il tablet
+    serve.</li>
+    <li><strong>Scaricate le mappe offline</strong> della vostra zona, se non
+    c'&egrave; linea dove operate.</li>
+    <li><strong>Stampate il QR di registrazione</strong> e mettetelo nella
+    cartella: funziona anche se nessuno si ricorda dov'era nel menu.</li>
+    <li><strong>Provate un'esportazione</strong> su una ricerca finta, una
+    volta, con calma. Scoprire a fine serata che il file non si apre &egrave;
+    peggio che scoprirlo adesso.</li>
+  </ul>
+
+  <div class="dove-sta-resp">
+    <h3>Dove sta la responsabilit&agrave; di chi usa il programma</h3>
+    <p>SARGest tiene il conto e scrive gli orari; non decide niente e non
+    verifica niente. Una squadra segnata in zona &egrave; in zona perch&eacute;
+    qualcuno l'ha scritto: se nessuno aggiorna, la mappa mostra una ricerca che
+    non esiste pi&ugrave;. Il programma non si accorge della differenza, e sulla
+    mappa le due cose hanno lo stesso aspetto.</p>
+    <p>E i dati di una ricerca sono dati di persone. L'accesso ospite mostra
+    tutto: se c'&egrave; qualcosa che non deve uscire, la risposta non &egrave;
+    un'impostazione, &egrave; non dare quell'accesso.</p>
+  </div>
+
+  <div class="dove-sta-resp">
+    <h3>Il principio che torna in tutto il programma</h3>
+    <p>Quello che non viene scritto non esiste. Non c'&egrave; nessun automatismo
+    che recuperi un'informazione non inserita, nessuna ricostruzione a
+    posteriori: il diario vale quanto chi lo tiene. &Egrave; il motivo per cui
+    annotare l'ora di una decisione, quando sembra una perdita di tempo,
+    &egrave; invece l'unica cosa che a fine serata non si pu&ograve; rifare.</p>
+  </div>
+
+  </section>
+
+  <footer class="coda">
+    <p>SARGest Server &middot; guida all'uso. Questa pagina si stampa: in PDF
+    tutte le sezioni compaiono una dopo l'altra, aperte.</p>
+  </footer>
+</div>
+<script>
+(function () {
+  "use strict";
+  var bottoni = Array.prototype.slice.call(document.querySelectorAll('.barra button'));
+  var pannelli = Array.prototype.slice.call(document.querySelectorAll('[role=tabpanel]'));
+  function mostra(slug) {
+    bottoni.forEach(function (b) {
+      b.setAttribute('aria-selected', String(b.dataset.vai === slug));
+    });
+    // hidden e NON display:none: &egrave; l'attributo che la stampa sa riaprire
+    pannelli.forEach(function (p) { p.hidden = (p.id !== 'p-' + slug); });
+    if (history.replaceState) history.replaceState(null, '', '#' + slug);
+  }
+  bottoni.forEach(function (b) {
+    b.addEventListener('click', function () { mostra(b.dataset.vai); });
+  });
+  var iniziale = (location.hash || '').replace('#', '');
+  if (iniziale && document.getElementById('p-' + iniziale)) mostra(iniziale);
+
+  // I <details> nel sorgente sono APERTI, e qui si chiudono. Il verso conta:
+  // nessuna regola CSS puo' aprire un details chiuso, perche' open non e'
+  // presentazione ma stato dell'elemento. Nascendo aperti, chi legge la
+  // pagina senza JS - il PDF, una copia salvata - la trova intera.
+  var apribili = Array.prototype.slice.call(
+      document.querySelectorAll('details.ricetta, details.scenario'));
+  apribili.forEach(function (d) { d.open = false; });
+
+  // e prima di stampare si riaprono. Chrome headless --print-to-pdf non
+  // scatena beforeprint, ma in quel caso il JS non gira affatto e i details
+  // sono gia' aperti: il risultato e' lo stesso per tutte e due le strade.
+  function perStampa(apri) {
+    return function () { apribili.forEach(function (d) { d.open = apri; }); };
+  }
+  if (window.matchMedia) {
+    var mq = window.matchMedia('print');
+    if (mq.addEventListener) {
+      mq.addEventListener('change', function (e) { perStampa(e.matches)(); });
+    }
+  }
+  window.addEventListener('beforeprint', perStampa(true));
+  window.addEventListener('afterprint', perStampa(false));
+})();
+</script>
+</body>
+</html>
