@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SARGest &mdash; Guida Operativa</title>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Design system (tema scuro obbligatorio) ── */
+:root {
+  --bg: #0f1117;
+  --surface: #181b24;
+  --surface2: #1e2230;
+  --border: #2a2e3d;
+  --text: #e2e4ea;
+  --text-dim: #8b90a0;
+  --accent: #5b8af5;
+  --accent-glow: rgba(91, 138, 245, 0.15);
+  --green: #34d399;
+  --amber: #f59e0b;
+  --red: #ef4444;
+  --indigo: #818cf8;
+  --font: 'DM Sans', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── Header ── */
+.header {
+  text-align: center;
+  padding: 48px 24px 32px;
+  border-bottom: 1px solid var(--border);
+}
+.header h1 {
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent), var(--indigo), var(--green));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.header p {
+  color: var(--text-dim);
+  margin-top: 8px;
+  font-size: 15px;
+}
+.header .stack {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.header .stack span {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-family: var(--mono);
+  color: var(--text-dim);
+}
+
+/* ── Tab nav ── */
+.tab-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+  align-items: center;
+}
+.tab-group-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-dim);
+  padding: 8px 8px 4px 4px;
+  align-self: center;
+  white-space: nowrap;
+}
+.tab-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-family: var(--font);
+  transition: all 0.2s;
+}
+.tab-btn:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+.tab-btn.active {
+  background: var(--accent-glow);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ── Content area ── */
+.content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+.tab-panel { display: none; }
+.tab-panel.active { display: block; animation: fadeUp 0.35s ease; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Typography ── */
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--accent);
+}
+.sub-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 28px 0 16px;
+  color: var(--text);
+}
+
+/* ── CSS Flowchart ── */
+.flow-container {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 32px;
+  margin: 20px 0;
+  overflow-x: auto;
+}
+.flowchart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  min-width: fit-content;
+}
+.flow-node {
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  min-width: 180px;
+  border: 2px solid;
+}
+.flow-node.state { background: var(--surface2); }
+
+/* CRITICO: frecce e connettori con #6b7a90, MAI var(--border) */
+.flow-arrow {
+  width: 3px;
+  height: 28px;
+  background: #6b7a90;
+  position: relative;
+  margin: 2px auto;
+}
+.flow-arrow::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 8px solid #6b7a90;
+}
+.flow-label {
+  font-size: 12px;
+  color: var(--text-dim);
+  text-align: center;
+  padding: 2px 8px;
+  font-style: italic;
+}
+.flow-split {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+  justify-content: center;
+  position: relative;
+  padding-top: 20px;
+}
+.flow-split::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 15%;
+  right: 15%;
+  height: 3px;
+  background: #6b7a90;
+  border-radius: 2px;
+}
+.flow-branch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  position: relative;
+}
+.flow-branch::before {
+  content: '';
+  width: 3px;
+  height: 20px;
+  background: #6b7a90;
+  position: absolute;
+  top: -20px;
+}
+
+/* ── Colori stati ── */
+.s-green  { border-color: #10b981; color: #34d399; }
+.s-gray   { border-color: #6b7280; color: #9ca3af; }
+.s-red    { border-color: #ef4444; color: #f87171; }
+.s-amber  { border-color: #f59e0b; color: #fbbf24; }
+.s-blue   { border-color: #3b82f6; color: #60a5fa; }
+.s-indigo { border-color: #818cf8; color: #a5b4fc; }
+
+/* ── Badge ── */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: var(--mono);
+  font-weight: 500;
+}
+.badge-green  { background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.3); }
+.badge-gray   { background: rgba(107,114,128,0.15); color: #9ca3af; border: 1px solid rgba(107,114,128,0.3); }
+.badge-red    { background: rgba(239,68,68,0.15);  color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+.badge-amber  { background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
+.badge-blue   { background: rgba(59,130,246,0.15); color: #60a5fa; border: 1px solid rgba(59,130,246,0.3); }
+.badge-indigo { background: rgba(129,140,248,0.15); color: #a5b4fc; border: 1px solid rgba(129,140,248,0.3); }
+
+/* ── Tabelle ── */
+.state-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+}
+.state-table th {
+  background: var(--surface2);
+  color: var(--text-dim);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 2px solid var(--border);
+}
+.state-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  vertical-align: middle;
+}
+.state-table tr:hover { background: var(--surface); }
+
+/* ── Card informativa ── */
+.flow-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 16px 0;
+}
+.flow-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+.flow-card p, .flow-card li { font-size: 14px; color: var(--text-dim); line-height: 1.7; }
+.flow-card ul { list-style: disc; padding-left: 20px; margin-top: 6px; }
+
+/* ── Legenda ── */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 16px 0;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.legend-item { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.legend-dot  { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+
+/* ── Timeline ── */
+.timeline { position: relative; padding-left: 28px; margin: 20px 0; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 8px; top: 0; bottom: 0;
+  width: 2px;
+  background: var(--border);
+}
+.tl-divider {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--accent);
+  margin: 24px 0 12px;
+  padding-left: 20px;
+}
+.tl-item {
+  position: relative;
+  margin: 12px 0;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.tl-item::before {
+  content: '';
+  position: absolute;
+  left: -24px; top: 16px;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+}
+.tl-title { font-weight: 600; font-size: 14px; }
+.tl-desc  { font-size: 13px; color: var(--text-dim); margin-top: 4px; }
+
+/* ── Swim lanes ── */
+.swim-lanes { display: grid; gap: 12px; margin: 20px 0; }
+.swim-lane {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  min-width: 0;
+}
+.swim-lane-header {
+  font-weight: 700;
+  font-size: 14px;
+  text-align: center;
+  padding: 8px;
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 12px;
+}
+.lane-step {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 8px 0;
+}
+.lane-step .step-title { font-weight: 600; font-size: 13px; }
+.lane-step .step-detail { font-size: 12px; color: var(--text-dim); margin-top: 4px; }
+.lane-arrow {
+  text-align: center;
+  color: #6b7a90;
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* ── Matrice permessi ── */
+.perm-grid {
+  display: grid;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+.perm-grid .hdr {
+  background: var(--surface2);
+  padding: 10px 14px;
+  font-weight: 700;
+  font-size: 13px;
+  text-align: center;
+}
+.perm-grid .cell {
+  background: var(--surface);
+  padding: 8px 14px;
+  font-size: 13px;
+  text-align: center;
+}
+.perm-grid .cell.name { text-align: left; font-weight: 500; }
+.perm-grid .check { color: var(--green); font-weight: 700; }
+.perm-grid .no    { color: #6b7280; }
+.perm-grid .partial { color: var(--amber); font-size: 11px; }
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .header, .tab-nav, .content { padding-left: 16px; padding-right: 16px; }
+  .swim-lanes { min-width: 600px; }
+  .tab-btn { font-size: 12px; padding: 6px 12px; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>SARGest &mdash; Guida Operativa</h1>
+  <p>Guida pratica all'uso del sistema di gestione Ricerca e Soccorso</p>
+  <div class="stack">
+    <span>Ricerca e Soccorso</span><span>Tempo Reale</span><span>Multi-dispositivo</span>
+  </div>
+</div>
+
+<div class="tab-nav" id="tabNav">
+  <span class="tab-group-label">Flussi</span>
+  <button class="tab-btn active" data-tab="come">1. Come Funziona</button>
+  <button class="tab-btn" data-tab="squadre">2. Squadre sul Campo</button>
+  <button class="tab-btn" data-tab="sync">3. Sincronizzazione</button>
+
+  <span class="tab-group-label">Stati</span>
+  <button class="tab-btn" data-tab="sessione">4. Sessione</button>
+  <button class="tab-btn" data-tab="persona">5. Persona</button>
+  <button class="tab-btn" data-tab="mezzo">6. Mezzo</button>
+  <button class="tab-btn" data-tab="disperso">7. Disperso</button>
+
+  <span class="tab-group-label">Operazioni</span>
+  <button class="tab-btn" data-tab="accesso">8. Accesso e Ruoli</button>
+  <button class="tab-btn" data-tab="importexport">9. Importa/Esporta</button>
+  <button class="tab-btn" data-tab="diario">10. Diario Operativo</button>
+  <button class="tab-btn" data-tab="ciclo">11. Ciclo Operativo</button>
+
+  <span class="tab-group-label">Riferimento</span>
+  <button class="tab-btn" data-tab="glossario">12. Glossario</button>
+</div>
+
+<div class="content">
+
+
+<div class="tab-panel active" id="panel-come">
+  <div class="section-title">1. Come Funziona</div>
+
+  <div class="flow-container">
+    <div class="flowchart">
+      <div class="flow-node s-blue">AVVIA IL SERVER<br><small style="color:var(--text-dim)">Il programma si avvia e apre il browser</small></div>
+      <div class="flow-arrow"></div>
+      <div class="flow-node s-blue">CREA UN'OPERAZIONE<br><small style="color:var(--text-dim)">Dai un nome, segna la posizione del campo base</small></div>
+      <div class="flow-arrow"></div>
+      <div class="flow-node s-indigo">REGISTRA LE PERSONE<br><small style="color:var(--text-dim)">Nome, telefono, ente. Anche da import o QR</small></div>
+      <div class="flow-arrow"></div>
+      <div class="flow-node s-indigo">REGISTRA I MEZZI<br><small style="color:var(--text-dim)">Veicoli, droni, unit&agrave; cinofile, ecc.</small></div>
+      <div class="flow-arrow"></div>
+      <div class="flow-node s-blue">INSERISCI I DISPERSI<br><small style="color:var(--text-dim)">Foto, ultimo avvistamento, priorit&agrave;</small></div>
+      <div class="flow-arrow"></div>
+      <div class="flow-node s-blue">CREA LE SQUADRE<br><small style="color:var(--text-dim)">Organizza in gruppi, assegna persone e mezzi</small></div>
+      <div class="flow-arrow"></div>
+      <div class="flow-node s-blue">DISEGNA LE ZONE<br><small style="color:var(--text-dim)">Traccia sulla mappa le aree di ricerca</small></div>
+      <div class="flow-arrow"></div>
+      <div class="flow-node s-green" style="border-width:3px">SCHIERA LE SQUADRE<br><small style="color:var(--text-dim)">Trascina le squadre sulla mappa</small></div>
+      <div class="flow-arrow"></div>
+      <div class="flow-node s-green">MONITORA<br><small style="color:var(--text-dim)">Mappa, diario operativo, aggiornamenti in tempo reale</small></div>
+      <div class="flow-arrow"></div>
+
+      <div class="flow-split">
+        <div class="flow-branch">
+          <div class="flow-label">Disperso trovato</div>
+          <div class="flow-arrow"></div>
+          <div class="flow-node s-green">TROVATO<br><small style="color:var(--text-dim)">Coordinate e note</small></div>
+        </div>
+        <div class="flow-branch">
+          <div class="flow-label">Richiama squadra</div>
+          <div class="flow-arrow"></div>
+          <div class="flow-node s-indigo">AL CAMPO BASE<br><small style="color:var(--text-dim)">Riassegna se necessario</small></div>
+        </div>
+        <div class="flow-branch">
+          <div class="flow-label">Sospendi ricerca</div>
+          <div class="flow-arrow"></div>
+          <div class="flow-node s-amber">SOSPESO<br><small style="color:var(--text-dim)">Temporaneamente</small></div>
+        </div>
+      </div>
+
+      <div class="flow-arrow" style="margin-top:20px"></div>
+      <div class="flow-node s-gray">CHIUDI E ARCHIVIA<br><small style="color:var(--text-dim)">Esporta i dati e chiudi l'operazione</small></div>
+    </div>
+  </div>
+
+  <div class="flow-card">
+    <h3>Tutto in tempo reale</h3>
+    <p>Ogni modifica fatta da qualsiasi dispositivo viene immediatamente visualizzata su tutti gli altri dispositivi connessi, senza bisogno di ricaricare la pagina.</p>
+  </div>
+</div>
+
+
+<div class="tab-panel" id="panel-squadre">
+  <div class="section-title">2. Squadre sul Campo</div>
+
+  <div class="sub-title">Schieramento</div>
+  <div class="flow-container">
+    <div class="flowchart">
+      <div class="flow-node s-gray">SQUADRA AL CAMPO BASE<br><small style="color:var(--text-dim)">I membri sono nello stato "assegnati"</small></div>
+      <div class="flow-arrow"></div>
+      <div class="flow-label">Trascina la squadra sulla mappa (2D o 3D)</div>
+      <div class="flow-arrow"></div>
+      <div class="flow-node s-green" style="border-width:3px">SQUADRA IN POSIZIONE<br><small style="color:var(--text-dim)">I membri diventano automaticamente "operativi"</small></div>
+    </div>
+  </div>
+
+  <div class="sub-title">Richiamo</div>
+  <div class="flow-container">
+    <div class="flowchart">
+      <div class="flow-node s-green">SQUADRA IN POSIZIONE</div>
+      <div class="flow-arrow"></div>
+      <div class="flow-label">Premi "Richiama"</div>
+      <div class="flow-arrow"></div>
+      <div class="flow-node s-gray">SQUADRA AL CAMPO BASE<br><small style="color:var(--text-dim)">I membri tornano automaticamente "assegnati"</small></div>
+    </div>
+  </div>
+
+  <div class="sub-title">Regole importanti</div>
+  <div class="flow-card">
+    <ul>
+      <li>Non puoi <strong>eliminare</strong> una squadra gi&agrave; schierata &mdash; prima richiamala</li>
+      <li>Non puoi <strong>rimuovere l'ultimo membro</strong> di una squadra schierata</li>
+      <li><strong>Disattivare</strong> una squadra schierata la richiama automaticamente</li>
+      <li>Puoi <strong>spostare</strong> una squadra gi&agrave; schierata trascinandola sulla mappa 2D</li>
+    </ul>
+  </div>
+</div>
+
+
+<div class="tab-panel" id="panel-sync">
+  <div class="section-title">3. Sincronizzazione in Tempo Reale</div>
+
+  <div class="flow-card" style="border-left: 3px solid var(--accent); margin-bottom: 24px">
+    <h3>Come funziona</h3>
+    <p>Quando qualcuno fa una modifica, <strong>tutti i dispositivi connessi</strong> vedono il cambiamento in tempo reale, senza bisogno di ricaricare la pagina.</p>
+  </div>
+
+  <div class="flow-container">
+    <div class="swim-lanes" style="grid-template-columns: 1fr 1fr 1fr">
+      <div class="swim-lane">
+        <div class="swim-lane-header">Dispositivo A</div>
+        <div class="lane-step"><div class="step-title">L'operatore fa una modifica</div><div class="step-detail">Es: schiera una squadra, registra una persona, segna un ritrovamento</div></div>
+      </div>
+      <div class="swim-lane">
+        <div class="swim-lane-header">Server SARGest</div>
+        <div class="lane-step"><div class="step-title">Salva la modifica</div><div class="step-detail">Il dato viene salvato e inviato a tutti i dispositivi</div></div>
+      </div>
+      <div class="swim-lane">
+        <div class="swim-lane-header">Tutti gli altri dispositivi</div>
+        <div class="lane-step"><div class="step-title">Si aggiornano automaticamente</div><div class="step-detail">Mappa, liste, contatori: tutto si aggiorna senza toccare nulla</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flow-card">
+    <h3>Funziona ovunque</h3>
+    <ul>
+      <li>Su <strong>computer</strong> (Windows, Mac, Linux)</li>
+      <li>Su <strong>tablet</strong> e <strong>smartphone</strong> (Android, iOS)</li>
+      <li>Basta aprire il browser e collegarsi all'indirizzo del server</li>
+      <li>Funziona anche senza connessione internet, basta la rete locale</li>
+    </ul>
+  </div>
+</div>
+
+
+<div class="tab-panel" id="panel-sessione">
+  <div class="section-title">4. Stato dell'Operazione</div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#34d399"></div> Aperta (operazioni in corso)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#6b7280"></div> Chiusa (operazione terminata)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#ef4444"></div> Eliminata (irreversibile)</div>
+  </div>
+
+  <div class="flow-container">
+    <div class="flowchart">
+      <div class="flow-node s-blue">NUOVA OPERAZIONE<br><small style="color:var(--text-dim)">L'amministratore crea un'operazione</small></div>
+      <div class="flow-arrow"></div>
+      <div class="flow-node s-green" style="border-width:3px">APERTA<br><small style="color:var(--text-dim)">Operazioni in corso</small></div>
+
+      <div class="flow-split">
+        <div class="flow-branch">
+          <div class="flow-label">Chiudi l'operazione</div>
+          <div class="flow-arrow"></div>
+          <div class="flow-node s-gray">CHIUSA<br><small style="color:var(--text-dim)">Operazione terminata</small></div>
+          <div class="flow-arrow"></div>
+          <div class="flow-label">Riapri se necessario</div>
+          <div class="flow-arrow"></div>
+          <div class="flow-node s-green">APERTA</div>
+        </div>
+        <div class="flow-branch">
+          <div class="flow-label">Elimina definitivamente</div>
+          <div class="flow-arrow"></div>
+          <div class="flow-node s-red" style="border-style:dashed">ELIMINATA<br><small style="color:var(--text-dim)">Non recuperabile</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flow-card">
+    <h3>Ogni operazione &egrave; indipendente</h3>
+    <p>Ogni operazione ha il suo database separato. Le operazioni non si influenzano tra loro. Puoi averne pi&ugrave; di una contemporaneamente.</p>
+  </div>
+</div>
+
+
+<div class="tab-panel" id="panel-persona">
+  <div class="section-title">5. Stato della Persona</div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#818cf8"></div> In attesa (non assegnata)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#3b82f6"></div> Assegnata (in squadra, al campo base)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#f59e0b"></div> Operativa (in squadra, sul campo)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#34d399"></div> Entrata (check-in manuale)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#6b7280"></div> Uscita (check-out manuale)</div>
+  </div>
+
+  <div class="flow-container">
+    <div class="flowchart">
+      <div class="flow-node s-indigo">IN ATTESA<br><small style="color:var(--text-dim)">Appena registrata, senza squadra</small></div>
+      <div class="flow-arrow"></div>
+
+      <div class="flow-split">
+        <div class="flow-branch">
+          <div class="flow-label">Assegna a una squadra</div>
+          <div class="flow-arrow"></div>
+          <div class="flow-node s-blue">ASSEGNATA<br><small style="color:var(--text-dim)">In squadra, al campo base</small></div>
+          <div class="flow-arrow"></div>
+          <div class="flow-label">La squadra viene schierata (automatico)</div>
+          <div class="flow-arrow"></div>
+          <div class="flow-node s-amber" style="border-width:3px">OPERATIVA<br><small style="color:var(--text-dim)">In squadra, sul campo</small></div>
+          <div class="flow-arrow"></div>
+          <div class="flow-label">La squadra viene richiamata (automatico)</div>
+          <div class="flow-arrow"></div>
+          <div class="flow-node s-blue">ASSEGNATA</div>
+        </div>
+        <div class="flow-branch">
+          <div class="flow-label">Cambio manuale</div>
+          <div class="flow-arrow"></div>
+          <div class="flow-node s-green">ENTRATA<br><small style="color:var(--text-dim)">Check-in registrato</small></div>
+          <div class="flow-arrow"></div>
+          <div class="flow-label">Cambio manuale</div>
+          <div class="flow-arrow"></div>
+          <div class="flow-node s-gray">USCITA<br><small style="color:var(--text-dim)">Check-out registrato</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flow-card">
+    <h3>Operazioni disponibili</h3>
+    <ul>
+      <li>Puoi <strong>spostare pi&ugrave; persone insieme</strong> in una squadra (operazione di gruppo)</li>
+      <li>Puoi <strong>cambiare lo stato</strong> a pi&ugrave; persone contemporaneamente</li>
+      <li>Puoi vedere la <strong>cronologia completa</strong> di ogni persona</li>
+    </ul>
+  </div>
+</div>
+
+
+<div class="tab-panel" id="panel-mezzo">
+  <div class="section-title">6. Stato del Mezzo</div>
+
+  <div class="flow-card" style="border-left: 3px solid var(--accent); margin-bottom: 24px">
+    <h3>Funziona come le persone</h3>
+    <p>I mezzi seguono <strong>lo stesso ciclo di stati</strong> delle persone: in attesa &rarr; assegnato &rarr; operativo. Il passaggio avviene automaticamente quando la squadra viene schierata o richiamata.</p>
+  </div>
+
+  <div class="sub-title">Tipi di mezzo disponibili</div>
+  <table class="state-table">
+    <thead><tr><th>Tipo</th><th>Descrizione</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge badge-blue">Veicolo</span></td><td>Veicolo terrestre (auto, fuoristrada, quad, ecc.)</td></tr>
+      <tr><td><span class="badge badge-indigo">Drone</span></td><td>Drone / APR (Aeromobile a Pilotaggio Remoto)</td></tr>
+      <tr><td><span class="badge badge-amber">Unit&agrave; cinofila</span></td><td>Cane da ricerca con conduttore</td></tr>
+      <tr><td><span class="badge badge-red">Elicottero</span></td><td>Elicottero per sorvolo e trasporto</td></tr>
+      <tr><td><span class="badge badge-blue">Imbarcazione</span></td><td>Imbarcazione per ricerca in acqua</td></tr>
+      <tr><td><span class="badge badge-indigo">Aeromobile</span></td><td>Aeromobile ad ala fissa</td></tr>
+      <tr><td><span class="badge badge-green">Dispositivo</span></td><td>Dispositivo elettronico (radio, GPS tracker, ecc.)</td></tr>
+      <tr><td><span class="badge badge-gray">Altro</span></td><td>Qualsiasi altro tipo di risorsa</td></tr>
+    </tbody>
+  </table>
+
+  <div class="flow-card">
+    <h3>Funzionalit&agrave; aggiuntive dei mezzi</h3>
+    <ul>
+      <li>Ogni mezzo pu&ograve; avere un <strong>responsabile</strong> (una persona assegnata come referente)</li>
+      <li>I veicoli possono avere una <strong>targa</strong> per l'identificazione</li>
+      <li>Come per le persone, puoi fare <strong>operazioni di gruppo</strong></li>
+    </ul>
+  </div>
+</div>
+
+
+<div class="tab-panel" id="panel-disperso">
+  <div class="section-title">7. Stato del Disperso</div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#3b82f6"></div> Ricerca in corso</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#34d399"></div> Trovato</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#f59e0b"></div> Sospeso</div>
+  </div>
+
+  <div class="flow-container">
+    <div class="flowchart">
+      <div class="flow-node s-blue" style="border-width:3px">RICERCA IN CORSO<br><small style="color:var(--text-dim)">Stato iniziale del disperso</small></div>
+      <div class="flow-arrow"></div>
+
+      <div class="flow-split">
+        <div class="flow-branch">
+          <div class="flow-label">Ricerca sospesa</div>
+          <div class="flow-arrow"></div>
+          <div class="flow-node s-amber">SOSPESO<br><small style="color:var(--text-dim)">Temporaneamente</small></div>
+          <div class="flow-arrow"></div>
+          <div class="flow-label">Riprendi la ricerca</div>
+          <div class="flow-arrow"></div>
+          <div class="flow-node s-blue">RICERCA IN CORSO</div>
+        </div>
+        <div class="flow-branch">
+          <div class="flow-label">Disperso trovato!</div>
+          <div class="flow-arrow"></div>
+          <div class="flow-node s-green" style="border-width:3px">TROVATO<br><small style="color:var(--text-dim)">Coordinate e note del ritrovamento</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-title">Informazioni del disperso</div>
+  <div class="flow-card">
+    <ul>
+      <li><strong>Anagrafica</strong>: nome, descrizione, et&agrave;, altezza, peso, abbigliamento</li>
+      <li><strong>Condizioni mediche</strong>: patologie, farmaci, allergie</li>
+      <li><strong>Ultimo avvistamento</strong>: luogo, coordinate GPS, orario</li>
+      <li><strong>Contatti</strong>: informazioni di contatto dei familiari</li>
+      <li><strong>Foto</strong>: foto del disperso (caricabile dal dispositivo)</li>
+      <li><strong>Priorit&agrave;</strong>: livello di urgenza della ricerca</li>
+      <li><strong>Stampa</strong>: scheda stampabile con tutti i dati e la foto</li>
+    </ul>
+  </div>
+</div>
+
+
+<div class="tab-panel" id="panel-accesso">
+  <div class="section-title">8. Accesso e Ruoli</div>
+
+  <div class="sub-title">Come si accede</div>
+  <div class="flow-container">
+    <div class="flowchart">
+      <div class="flow-node s-blue">APRI IL BROWSER<br><small style="color:var(--text-dim)">Collegati all'indirizzo del server</small></div>
+      <div class="flow-arrow"></div>
+      <div class="flow-node s-amber">Stai usando il computer del server?</div>
+
+      <div class="flow-split">
+        <div class="flow-branch">
+          <div class="flow-label">S&Igrave;</div>
+          <div class="flow-arrow"></div>
+          <div class="flow-node s-green" style="border-width:3px">ACCESSO AUTOMATICO<br><small style="color:var(--text-dim)">Sei Amministratore, senza password</small></div>
+        </div>
+        <div class="flow-branch">
+          <div class="flow-label">NO (altro dispositivo in rete)</div>
+          <div class="flow-arrow"></div>
+          <div class="flow-node s-indigo">PAGINA DI ACCESSO<br><small style="color:var(--text-dim)">Scegli il tuo ruolo e inserisci la password</small></div>
+          <div class="flow-arrow"></div>
+          <div class="flow-node s-green">ACCESSO EFFETTUATO</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-title">I tre ruoli</div>
+  <div class="flow-container" style="padding:20px">
+    <div style="display:flex; flex-wrap:wrap; gap:24px; justify-content:center">
+      <div style="text-align:center; flex:1; min-width:200px">
+        <div class="flow-node s-green" style="margin-bottom:12px; border-width:3px">AMMINISTRATORE</div>
+        <div style="font-size:13px; color:var(--text-dim); line-height:1.8">
+          Pu&ograve; fare <strong>tutto</strong>:<br>
+          gestire operazioni,<br>
+          impostare password,<br>
+          configurare i permessi
+        </div>
+      </div>
+      <div style="text-align:center; flex:1; min-width:200px">
+        <div class="flow-node s-blue" style="margin-bottom:12px">OPERATORE</div>
+        <div style="font-size:13px; color:var(--text-dim); line-height:1.8">
+          Pu&ograve; gestire:<br>
+          persone, mezzi, squadre,<br>
+          zone, dispersi, diario
+        </div>
+      </div>
+      <div style="text-align:center; flex:1; min-width:200px">
+        <div class="flow-node s-gray" style="margin-bottom:12px">OSPITE</div>
+        <div style="font-size:13px; color:var(--text-dim); line-height:1.8">
+          Solo lettura<br>
+          (l'admin sceglie<br>
+          cosa pu&ograve; vedere)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-title">Chi pu&ograve; fare cosa</div>
+  <div class="perm-grid" style="grid-template-columns: 1fr 120px 120px 120px">
+    <div class="hdr">Funzionalit&agrave;</div>
+    <div class="hdr">Amministratore</div>
+    <div class="hdr">Operatore</div>
+    <div class="hdr">Ospite</div>
+
+    <div class="cell name">Creare / chiudere / eliminare operazioni</div>
+    <div class="cell"><span class="check">&#x2713;</span></div>
+    <div class="cell"><span class="no">&mdash;</span></div>
+    <div class="cell"><span class="no">&mdash;</span></div>
+
+    <div class="cell name">Impostare e cambiare le password</div>
+    <div class="cell"><span class="check">&#x2713;</span></div>
+    <div class="cell"><span class="no">&mdash;</span></div>
+    <div class="cell"><span class="no">&mdash;</span></div>
+
+    <div class="cell name">Gestire persone e mezzi</div>
+    <div class="cell"><span class="check">&#x2713;</span></div>
+    <div class="cell"><span class="check">&#x2713;</span></div>
+    <div class="cell"><span class="partial">configurabile</span></div>
+
+    <div class="cell name">Gestire squadre, schierare e richiamare</div>
+    <div class="cell"><span class="check">&#x2713;</span></div>
+    <div class="cell"><span class="check">&#x2713;</span></div>
+    <div class="cell"><span class="partial">configurabile</span></div>
+
+    <div class="cell name">Gestire zone di ricerca</div>
+    <div class="cell"><span class="check">&#x2713;</span></div>
+    <div class="cell"><span class="check">&#x2713;</span></div>
+    <div class="cell"><span class="partial">configurabile</span></div>
+
+    <div class="cell name">Gestire dispersi e foto</div>
+    <div class="cell"><span class="check">&#x2713;</span></div>
+    <div class="cell"><span class="check">&#x2713;</span></div>
+    <div class="cell"><span class="no">&mdash;</span></div>
+
+    <div class="cell name">Gestire il diario operativo</div>
+    <div class="cell"><span class="check">&#x2713;</span></div>
+    <div class="cell"><span class="check">&#x2713;</span></div>
+    <div class="cell"><span class="no">&mdash;</span></div>
+
+    <div class="cell name">Importare / esportare dati</div>
+    <div class="cell"><span class="check">&#x2713;</span></div>
+    <div class="cell"><span class="check">&#x2713;</span></div>
+    <div class="cell"><span class="no">&mdash;</span></div>
+
+    <div class="cell name">Vedere la mappa (sola lettura)</div>
+    <div class="cell"><span class="check">&#x2713;</span></div>
+    <div class="cell"><span class="check">&#x2713;</span></div>
+    <div class="cell"><span class="check">&#x2713;</span></div>
+  </div>
+</div>
+
+
+<div class="tab-panel" id="panel-importexport">
+  <div class="section-title">9. Importa / Esporta</div>
+
+  <div class="sub-title">Operazione completa</div>
+  <div class="flow-container">
+    <div class="flowchart">
+      <div class="flow-node s-blue">ESPORTA OPERAZIONE<br><small style="color:var(--text-dim)">Salva tutto come file ZIP</small></div>
+      <div class="flow-arrow"></div>
+      <div class="flow-node s-indigo">Database completo, foto dei dispersi, icone delle squadre</div>
+      <div class="flow-arrow"></div>
+      <div class="flow-node s-green">FILE ZIP SCARICATO<br><small style="color:var(--text-dim)">Conservalo come archivio o importalo in un altro server</small></div>
+    </div>
+  </div>
+
+  <div class="sub-title">Cosa si pu&ograve; importare ed esportare</div>
+  <table class="state-table">
+    <thead><tr><th>Elemento</th><th>Formato</th><th>Esporta</th><th>Importa</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Operazione completa</strong></td>
+        <td><span class="badge badge-blue">ZIP</span></td>
+        <td style="color:var(--green)">&#x2713;</td>
+        <td style="color:var(--green)">&#x2713;</td>
+        <td>Tutto: dati, foto, icone</td>
+      </tr>
+      <tr>
+        <td><strong>Persone e mezzi</strong></td>
+        <td><span class="badge badge-indigo">JSON</span></td>
+        <td style="color:var(--green)">&#x2713;</td>
+        <td style="color:var(--green)">&#x2713;</td>
+        <td>Trasferibili tra operazioni. I duplicati vengono riconosciuti</td>
+      </tr>
+      <tr>
+        <td><strong>Squadre</strong></td>
+        <td><span class="badge badge-indigo">JSON</span></td>
+        <td style="color:var(--green)">&#x2713;</td>
+        <td style="color:var(--green)">&#x2713;</td>
+        <td>Solo nomi e colori</td>
+      </tr>
+      <tr>
+        <td><strong>Zone di ricerca</strong></td>
+        <td><span class="badge badge-green">GeoJSON</span> <span class="badge badge-blue">GPX</span> <span class="badge badge-amber">KML</span> <span class="badge badge-indigo">KMZ</span></td>
+        <td style="color:var(--green)">&#x2713;</td>
+        <td style="color:var(--green)">&#x2713;</td>
+        <td>GPX compatibile SarDroid, KML compatibile Google Earth</td>
+      </tr>
+      <tr>
+        <td><strong>Diario operativo</strong></td>
+        <td><span class="badge badge-indigo">JSON</span> <span class="badge badge-gray">CSV</span></td>
+        <td style="color:var(--green)">&#x2713;</td>
+        <td style="color:#6b7280">&mdash;</td>
+        <td>Solo esportazione per archiviazione</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+<div class="tab-panel" id="panel-diario">
+  <div class="section-title">10. Diario Operativo</div>
+
+  <div class="flow-card" style="border-left: 3px solid var(--accent); margin-bottom: 24px">
+    <h3>Cos'&egrave; il diario operativo</h3>
+    <p>Il diario operativo &egrave; il <strong>registro cronologico</strong> di tutto ci&ograve; che accade durante l'operazione.</p>
+  </div>
+
+  <div class="sub-title">Categorie delle note</div>
+  <table class="state-table">
+    <thead><tr><th>Categoria</th><th>Quando usarla</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="badge badge-blue">Nota</span></td>
+        <td>Appunti e osservazioni generali</td>
+        <td>&ldquo;Meteo in peggioramento, prevista pioggia dalle 15:00&rdquo;</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-green">Avvistamento</span></td>
+        <td>Segnalazioni rilevanti</td>
+        <td>&ldquo;Segnalato zaino rosso vicino al sentiero 12&rdquo;</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-indigo">Comunicazione</span></td>
+        <td>Messaggi importanti</td>
+        <td>&ldquo;Confermato elicottero per sorvolo ore 14:30&rdquo;</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-amber">Decisione</span></td>
+        <td>Decisioni operative</td>
+        <td>&ldquo;Ampliare l'area di ricerca verso nord-est&rdquo;</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-red">Incidente</span></td>
+        <td>Problemi e situazioni critiche</td>
+        <td>&ldquo;Membro Squadra Bravo con distorsione, rientrato&rdquo;</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="flow-card">
+    <h3>Funzioni disponibili</h3>
+    <ul>
+      <li><strong>Fissa in cima</strong> &mdash; le note importanti restano sempre visibili</li>
+      <li><strong>Filtra per categoria</strong> &mdash; visualizza solo un tipo di nota</li>
+      <li><strong>Posizione GPS</strong> &mdash; ogni nota pu&ograve; avere una posizione associata</li>
+      <li><strong>Esporta</strong> &mdash; scarica il diario completo in JSON o CSV</li>
+    </ul>
+  </div>
+</div>
+
+
+<div class="tab-panel" id="panel-ciclo">
+  <div class="section-title">11. Ciclo Operativo &mdash; Passo per Passo</div>
+
+  <div class="timeline">
+    <div class="tl-divider">Preparazione</div>
+
+    <div class="tl-item">
+      <div class="tl-title">1. Avvio del sistema</div>
+      <div class="tl-desc">Il responsabile avvia il programma SARGest. Il browser si apre automaticamente. Chi usa il computer del server &egrave; automaticamente amministratore.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-title">2. Creazione dell'operazione</div>
+      <div class="tl-desc">L'amministratore crea una nuova operazione: nome dell'evento, coordinate del luogo, nome del campo base. Ogni operazione &egrave; indipendente.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-title">3. Configurazione degli accessi</div>
+      <div class="tl-desc">L'amministratore imposta le password per operatori e ospiti. Decide quali permessi dare a ciascun ruolo.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-title">4. Registrazione delle risorse</div>
+      <div class="tl-desc">Persone e mezzi vengono registrati: manualmente, importati da file, o tramite scansione QR da smartphone. Stato iniziale: <span class="badge badge-indigo">In attesa</span>.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-title">5. Inserimento dei dispersi</div>
+      <div class="tl-desc">I dispersi vengono inseriti con tutti i dettagli: nome, foto, ultimo avvistamento, condizioni mediche, priorit&agrave;. Stato: <span class="badge badge-blue">Ricerca in corso</span>.</div>
+    </div>
+
+    <div class="tl-divider">Organizzazione</div>
+
+    <div class="tl-item">
+      <div class="tl-title">6. Creazione di gruppi e squadre</div>
+      <div class="tl-desc">Si organizzano i gruppi e le squadre. Ogni squadra ha nome, colore e icona personalizzabile.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-title">7. Assegnazione alle squadre</div>
+      <div class="tl-desc">Persone e mezzi vengono assegnati alle squadre. Stato: <span class="badge badge-indigo">In attesa</span> &rarr; <span class="badge badge-blue">Assegnata</span>.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-title">8. Zone di ricerca</div>
+      <div class="tl-desc">Si disegnano sulla mappa le aree di ricerca. Si possono importare da file GPX, GeoJSON o KML.</div>
+    </div>
+
+    <div class="tl-divider">Operazioni sul campo</div>
+
+    <div class="tl-item">
+      <div class="tl-title">9. Schieramento</div>
+      <div class="tl-desc">Le squadre vengono schierate trascinandole sulla mappa 2D o 3D. I membri diventano <span class="badge badge-amber">Operativi</span>.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-title">10. Monitoraggio</div>
+      <div class="tl-desc">La mappa mostra le squadre. Il diario registra gli eventi. Tutto si aggiorna in tempo reale su ogni dispositivo.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-title">11. Ritrovamento</div>
+      <div class="tl-desc">Disperso trovato: coordinate GPS, note. Stato: <span class="badge badge-blue">Ricerca in corso</span> &rarr; <span class="badge badge-green">Trovato</span>.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-title">12. Richiamo e rischieramento</div>
+      <div class="tl-desc">Le squadre vengono richiamate e rischerate se necessario.</div>
+    </div>
+
+    <div class="tl-divider">Chiusura</div>
+
+    <div class="tl-item">
+      <div class="tl-title">13. Esportazione dati</div>
+      <div class="tl-desc">Si esportano zone, operazione completa (ZIP) o risorse (JSON) per archiviazione.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-title">14. Chiusura</div>
+      <div class="tl-desc">L'amministratore chiude l'operazione. Pu&ograve; essere riaperta se necessario.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-title">15. Archiviazione</div>
+      <div class="tl-desc">L'operazione resta consultabile. L'eliminazione definitiva &egrave; irreversibile.</div>
+    </div>
+  </div>
+</div>
+
+
+<div class="tab-panel" id="panel-glossario">
+  <div class="section-title">12. Glossario e Legenda</div>
+
+  <div class="sub-title">Glossario dei termini</div>
+  <table class="state-table">
+    <thead><tr><th>Termine</th><th>Significato</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Sessione / Operazione</strong></td><td>Un evento di ricerca e soccorso. Ogni operazione ha i suoi dati separati</td></tr>
+      <tr><td><strong>Campo base</strong></td><td>Il punto di coordinamento, visibile sulla mappa</td></tr>
+      <tr><td><strong>Schieramento</strong></td><td>Posizionare una squadra sul campo trascinandola sulla mappa</td></tr>
+      <tr><td><strong>Richiamo</strong></td><td>Richiamare una squadra al campo base</td></tr>
+      <tr><td><strong>In attesa</strong></td><td>Persona/mezzo registrato ma non assegnato a una squadra</td></tr>
+      <tr><td><strong>Assegnata</strong></td><td>Persona/mezzo in una squadra ancora al campo base</td></tr>
+      <tr><td><strong>Operativa</strong></td><td>Persona/mezzo in una squadra schierata sul campo</td></tr>
+      <tr><td><strong>Disperso</strong></td><td>La persona da cercare</td></tr>
+      <tr><td><strong>Zona</strong></td><td>Area di ricerca disegnata sulla mappa</td></tr>
+      <tr><td><strong>Gruppo</strong></td><td>Contenitore per organizzare le squadre</td></tr>
+      <tr><td><strong>Diario operativo</strong></td><td>Registro cronologico di note, comunicazioni e decisioni</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sub-title">Colori degli stati</div>
+  <div class="legend" style="flex-direction:column; gap:12px">
+    <div class="legend-item"><div class="legend-dot" style="background:#10b981"></div> <strong>Verde</strong> &mdash; attivo, trovato, completato</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#3b82f6"></div> <strong>Blu</strong> &mdash; ricerca in corso, assegnato, azione</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#818cf8"></div> <strong>Indigo</strong> &mdash; in attesa, registrato</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#f59e0b"></div> <strong>Ambra</strong> &mdash; operativo, sospeso, attenzione</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#ef4444"></div> <strong>Rosso</strong> &mdash; eliminato, errore, emergenza</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#6b7280"></div> <strong>Grigio</strong> &mdash; chiuso, uscito, inattivo</div>
+  </div>
+
+  <div class="sub-title">Nodi dei diagrammi</div>
+  <div class="flow-container" style="padding:20px">
+    <div style="display:flex; flex-wrap:wrap; gap:24px; align-items:center; justify-content:center">
+      <div style="text-align:center">
+        <div class="flow-node s-blue" style="margin-bottom:8px">AZIONE</div>
+        <div style="font-size:12px; color:var(--text-dim)">Azione dell'operatore</div>
+      </div>
+      <div style="text-align:center">
+        <div class="flow-node s-green" style="margin-bottom:8px; border-width:3px">STATO IMPORTANTE</div>
+        <div style="font-size:12px; color:var(--text-dim)">Bordo spesso</div>
+      </div>
+      <div style="text-align:center">
+        <div class="flow-node s-amber" style="margin-bottom:8px">DECISIONE</div>
+        <div style="font-size:12px; color:var(--text-dim)">Punto di scelta</div>
+      </div>
+      <div style="text-align:center">
+        <div class="flow-node s-gray" style="margin-bottom:8px; border-style:dashed">FINALE</div>
+        <div style="font-size:12px; color:var(--text-dim)">Irreversibile</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-title">Tipi di mezzo</div>
+  <div class="flow-container" style="padding:20px">
+    <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center">
+      <span class="badge badge-blue">Veicolo</span>
+      <span class="badge badge-indigo">Drone</span>
+      <span class="badge badge-amber">Unit&agrave; cinofila</span>
+      <span class="badge badge-red">Elicottero</span>
+      <span class="badge badge-blue">Imbarcazione</span>
+      <span class="badge badge-indigo">Aeromobile</span>
+      <span class="badge badge-green">Dispositivo</span>
+      <span class="badge badge-gray">Altro</span>
+    </div>
+  </div>
+</div>
+
+
+</div> <!-- /content -->
+
+<script>
+  var META = {
+    "app": "SARGest",
+    "version": "2.3.7",
+    "type": "guida_operativa",
+    "generated": "2026-02-15",
+    "tabs": 12,
+    "audience": "operatori sul campo"
+  };
+
+  var tabNav = document.getElementById('tabNav');
+  tabNav.addEventListener('click', function(e) {
+    var btn = e.target.closest('.tab-btn');
+    if (!btn) return;
+    document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+    document.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
+    btn.classList.add('active');
+    var panel = document.getElementById('panel-' + btn.dataset.tab);
+    if (panel) panel.classList.add('active');
+    window.location.hash = btn.dataset.tab;
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+
+  function activateFromHash() {
+    var hash = window.location.hash.replace('#', '');
+    if (!hash) return;
+    var btn = tabNav.querySelector('.tab-btn[data-tab="' + hash + '"]');
+    if (btn) {
+      document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+      document.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
+      btn.classList.add('active');
+      var panel = document.getElementById('panel-' + hash);
+      if (panel) panel.classList.add('active');
+    }
+  }
+  activateFromHash();
+  window.addEventListener('hashchange', activateFromHash);
+</script>
+</body>
+</html>
