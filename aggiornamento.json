@@ -1,7 +1,15 @@
 {
-    "versione":  "3.0.5",
+    "versione":  "3.0.6",
     "url":  "https://github.com/pompierecattivo/sargest_server-update/releases/latest/download/SargestServer.exe",
     "note":  [
-                 "Nessuna modifica al programma: secondo collaudo del ciclo di pubblicazione"
+                 "Nuovo pulsante per spegnere il server dall'interfaccia, nel piede del menu:",
+                 "chiudere la finestra del browser non spegne il servizio, che resta attivo in",
+                 "secondo piano. Il pulsante compare solo sul computer dove gira il server.",
+                 "Le password non sono piu' conservate con un solo passaggio di SHA-256 ma con",
+                 "PBKDF2 a 600.000 iterazioni: chi riuscisse a leggere il file di",
+                 "configurazione non puo' piu' risalire a una password semplice in tempi brevi.",
+                 "La riconversione avviene da sola al primo accesso, senza reimpostare nulla.",
+                 "Il file di configurazione distribuito con l'installazione non contiene piu'",
+                 "le password di sviluppo che vi erano rimaste per errore."
              ]
 }
