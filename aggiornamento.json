@@ -1,8 +1,11 @@
 {
-    "versione":  "3.0.7",
+    "versione":  "3.0.8",
     "url":  "https://github.com/pompierecattivo/sargest_server-update/releases/latest/download/SargestServer.exe",
     "note":  [
-                 "La versione mostrata nell'interfaccia era sbagliata. Dopo un aggiornamento il programma continuava a dichiarare 3.0.2, la versione di maggio, anche se il nuovo era stato installato correttamente: il numero di versione non viaggiava dentro l'eseguibile e al suo posto compariva un valore di ripiego vecchio. Ora la versione e' quella vera. Chi legge ancora 3.0.2 dopo aver installato questa non deve fare nulla: era solo il numero visualizzato, il programma era aggiornato.",
-                 "Le note di questo elenco arrivavano spezzate a meta' nell'avviso di aggiornamento, con frasi interrotte. Ora si leggono intere."
+                 "Le operazioni sulle sessioni ora richiedono di avere fatto l'accesso. Fino a questa versione chiunque fosse collegato alla stessa rete del server poteva creare una sessione, rinominarla, chiuderla o cancellarla senza inserire nessuna password, anche con le password impostate: il controllo esisteva solo nelle schermate del programma, e bastava non passare da quelle. Ora creare, modificare, chiudere, riaprire, eliminare, importare ed esportare una sessione e' riservato all'amministratore e agli operatori. Chi entra come ospite continua a vedere le sessioni ma non puo' piu' modificarle, e riceve un messaggio che glielo spiega.",
+                 "Lo stesso vale ora per persone, squadre, mezzi, obiettivi, zone e diario: tutte le operazioni richiedono l'accesso. Anche la sola consultazione: fino a questa versione chi era collegato alla rete del server poteva leggere nome, telefono e appartenenza delle persone registrate in una ricerca senza inserire nessuna password. Ora per guardare serve almeno l'accesso come ospite.",
+                 "Anche la sincronizzazione in tempo reale richiede l'accesso. Era la seconda via agli stessi dati: chi restava in ascolto sul canale di aggiornamento riceveva i dati di ogni persona inserita, senza essere mai entrato.",
+                 "Le impostazioni del server (mappe offline, visuale 3D) e gli aggiornamenti del programma sono riservati all'amministratore.",
+                 "Dal computer dove gira il server non cambia nulla: si resta amministratori senza dover inserire password, come prima."
              ]
 }
