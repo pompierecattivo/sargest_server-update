@@ -1,8 +1,8 @@
 {
-    "versione":  "3.1.1",
+    "versione":  "3.1.2",
     "url":  "https://github.com/pompierecattivo/sargest_server-update/releases/latest/download/SargestServer.exe",
     "note":  [
-                 "Il telefono scanner ora funziona anche nella versione installata. Nella 3.1.0 la sua pagina non finiva nel programma: il telefono che inquadrava il QR arrivava alla richiesta di password invece che allo scanner.",
-                 "L'avviso di aggiornamento sta dentro lo schermo. Con note lunghe la finestra cresceva oltre il bordo e i pulsanti restavano irraggiungibili, senza modo di scorrere."
+                 "Eliminando un gruppo, le sue squadre non spariscono piu'. Restavano nei dati ma non si vedevano da nessuna parte: il contatore diceva quante erano e l'elenco era vuoto. Ora tornano fra le squadre senza gruppo, come l'avviso promette.",
+                 "Le squadre gia' sparite in questo modo ricompaiono da sole aggiornando: non serve rifarle ne' sistemare niente a mano."
              ]
 }
