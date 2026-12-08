@@ -1,13 +1,11 @@
 {
-    "versione":  "3.1.0",
-    "url":  "https://github.com/pompierecattivo/sargest_server-update/releases/latest/download/SargestServer.exe",
-    "note":  [
-                 "Si accreditano persone e mezzi col telefono. Il computer mostra un codice da inquadrare; da quel momento il telefono legge i QR di chi arriva e li manda al computer, che si porta da solo sulla ricerca in uso e apre la scheda gia' compilata. Serve perche' le telecamere dei portatili i QR spesso non li leggono, mentre quella di un telefono si'. Il telefono legge e basta: non registra niente da solo, e finche' non si conferma sul computer non e' stato scritto nulla.",
-                 "Una ricerca alla volta e' quella IN USO, e si vede sempre. Finora \"aperta\" era l'unica parola: di ricerche aperte ce ne possono essere tante, e il programma non aveva modo di sapere su quale si stesse lavorando - cosa che serve per sapere dove finiscono le letture del telefono. Adesso il nome sta nel menu a sinistra su ogni schermata, nell'elenco la ricerca in uso ha il fondo viola e le chiuse il fondo grigio. Entrare in una ricerca non la mette in uso: ci vuole il pulsante, serve essere amministratori, la ricerca dev'essere aperta, e c'e' una conferma. Cambiare ricerca in uso non e' un gesto da fare per sbaglio.",
-                 "Il collegamento con Sardroid: dove sono davvero le squadre. Una schermata nuova mostra i dispositivi Android in campo e li accoppia alle squadre; sulla mappa una linea tratteggiata unisce dove la squadra e' stata messa a dove il dispositivo si trova adesso. Chi entra come ospite lo vede sotto un interruttore suo, perche' una posizione reale e' un dato diverso da una posizione decisa: dice dov'e' una persona adesso, con un errore di pochi metri.",
-                 "Il codice di registrazione e il codice del telefono non aprono piu' finestre separate del browser. Erano finestre che restavano aperte in sottofondo se nessuno le chiudeva a mano; ora sono due voci del menu come le altre. Si stampano lo stesso, dal browser.",
-                 "Trascinare una persona su una squadra funziona su tutto il riquadro. Il rettangolo verde di una squadra si allarga fino all'altezza della squadra piu' alta della riga, ma la zona che accettava il rilascio restava piccola: si vedeva verde e il browser mostrava il divieto. Si poteva mollare la risorsa solo sopra chi c'era gia'.",
-                 "I permessi dell'ospite non si scrivono piu' a mano in quattro punti diversi del programma. Erano quattro elenchi da tenere allineati, e dimenticarne uno non dava nessun errore: il permesso nasceva a meta' - impossibile da salvare, oppure tornava acceso da solo dopo un riavvio. Nessuno dei due casi si vede guardando: si vede l'ospite che vede cio' che non deve, quando e' tardi.",
-                 "La guida all'uso spiega il telefono scanner e la differenza fra una ricerca aperta e la ricerca in uso, con i passi da fare e cosa si vede dopo. Fra le cose da preparare prima di uscire c'e' ora accreditare il telefono e provarlo una volta: il permesso della fotocamera si da' una volta sola, e non e' il momento di scoprirlo col piazzale pieno."
-             ]
+    "versione": "3.1.0",
+    "url": "https://github.com/pompierecattivo/sargest_server-update/releases/latest/download/SargestServer.exe",
+    "note": [
+        "Si accreditano persone e mezzi col telefono: inquadra i QR e il computer apre la scheda gia' compilata, sulla ricerca in uso. Conferma sempre tu.",
+        "Una ricerca alla volta e' quella IN USO, e il nome si vede sempre nel menu. E' li' che finiscono le letture del telefono.",
+        "Il collegamento con Sardroid mostra dove sono davvero le squadre: i dispositivi in campo, accoppiati alle squadre, anche sulla mappa.",
+        "Trascinare una persona su una squadra ora funziona su tutto il riquadro, non solo sopra chi c'era gia'.",
+        "I codici QR non aprono piu' finestre separate del browser. Tutte le novita' sono spiegate nella guida all'uso."
+    ]
 }
