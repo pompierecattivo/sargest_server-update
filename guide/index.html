@@ -146,9 +146,9 @@ table.quadro tbody tr:last-child td { border-bottom: none; }
 .stampa-solo { display: none; }
 
 /* ══════════════════════════════════════════════════════════════════
-   STAMPA E PDF
+   STAMPA SU CARTA
    Questo blocco esiste dall'inizio e non &egrave; un ripensamento: la guida
-   si stampa e si tiene sul telefono, quindi il PDF &egrave; un prodotto, non
+   si stampa, quindi il foglio e' un esito previsto, non
    un sottoprodotto.
 
    LA RIGA CHE COSTA PIU' CARA &egrave; la prima. [hidden] va scritto NEL
@@ -156,7 +156,7 @@ table.quadro tbody tr:last-child td { border-bottom: none; }
    [hidden]:not([hidden=until-found i]){display:none!important}, e una
    regola senza [hidden] non lo batte per specificita'. Misurato il 7
    dicembre 2026 sul documento precedente: avevo scritto
-   .tab-panel{display:block!important} e il PDF usciva con 6 schede su
+   .tab-panel{display:block!important} e la stampa usciva con 6 schede su
    12. Chrome ed Edge tagliavano allo stesso punto con byte quasi
    identici: due motori che sbagliano identico non assolvono il CSS, lo
    accusano.
@@ -174,8 +174,8 @@ table.quadro tbody tr:last-child td { border-bottom: none; }
 /* ── DIAGRAMMI A BLOCCHI ──────────────────────────────────────────────
    SVG scritto a mano. Nessuna libreria, per tre ragioni:
    - la guida e' un file solo e deve aprirsi da disco senza rete;
-   - cio' che disegna JavaScript NON arriva nel PDF, perche' il PDF nasce da
-     Chrome che stampa la pagina: Mermaid e simili danno pagina giusta e PDF
+   - cio' che disegna JavaScript NON arriva sulla carta, perche' la stampa
+     parte dal DOM come lo trova: Mermaid e simili danno pagina giusta e foglio
      vuoto;
    - i testi restano testo, quindi si cercano, si copiano e si traducono.
    I colori vengono SOLO da variabili: il diagramma segue chiaro, scuro e
@@ -277,7 +277,7 @@ table.quadro tbody tr:last-child td { border-bottom: none; }
   .avvolgi { overflow: visible; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
-  /* un invito che a schermo &egrave; giusto e su carta &egrave; falso: nel PDF tutto
+  /* un invito che a schermo &egrave; giusto e su carta &egrave; falso: stampato, tutto
      &egrave; gi&agrave; aperto, e "aprite una alla volta" manda a cercare un gesto
      che non c'&egrave; */
   .schermo-solo { display: none !important; }
@@ -335,6 +335,13 @@ table.quadro tbody tr:last-child td { border-bottom: none; }
   mappe si possono tenere in locale e l'archivio &egrave; sul disco. La rete serve per
   due cose sole: aprire la dashboard da un <em>altro</em> dispositivo (un tablet
   collegato alla stessa rete) e scaricare gli aggiornamenti.</p>
+
+  <p><strong>Anche questa guida si apre senza rete.</strong> Il pulsante
+  <em>Guida all'uso</em> nelle impostazioni apre la copia che viaggia dentro il
+  programma, non una pagina su Internet. Fino alla versione 3.0.8 andava
+  online, e senza linea non si apriva: era il momento in cui serve di
+  pi&ugrave;. Una copia resta pubblicata in rete, per chi vuole leggerla da un
+  dispositivo dove SARGest non &egrave; installato.</p>
 
     <div class="rischio">
       <strong>Chiudere il browser non spegne il server</strong>
@@ -567,6 +574,63 @@ table.quadro tbody tr:last-child td { border-bottom: none; }
   negli elenchi, ma se un operatore ne inseriva uno in quel momento, il nome
   compariva comunque.</p>
 
+
+  <figure class="schema">
+    <figcaption>Chi entra, e cosa vede. La prima domanda non &egrave; chi
+    siete ma <strong>da dove aprite</strong>; i sei interruttori agiscono solo
+    sull'ultimo ramo.</figcaption>
+    <svg viewBox="0 0 760 330" role="img"
+         aria-label="Aprendo SARGest dal computer del server si e'
+         amministratore senza password. Da un altro dispositivo serve la
+         password, e il ruolo scelto decide cosa si puo' fare: amministratore
+         e operatore modificano, l'ospite consulta soltanto. I sei
+         interruttori agiscono solo sull'ospite e decidono cosa vede.">
+
+      <rect class="nodo" x="276" y="14" width="208" height="46" rx="6"/>
+      <text class="et" x="380" y="33" text-anchor="middle">Aprite SARGest</text>
+      <text class="et-p" x="380" y="50" text-anchor="middle">da dove?</text>
+
+      <path class="via" d="M 276 37 L 170 37 L 170 74"/>
+      <polygon class="punta" points="170,84 165,72 175,72"/>
+      <path class="via" d="M 484 37 L 590 37 L 590 74"/>
+      <polygon class="punta" points="590,84 585,72 595,72"/>
+
+      <rect class="nodo" x="56" y="84" width="228" height="52" rx="6"/>
+      <text class="et" x="170" y="104" text-anchor="middle">Dal computer del server</text>
+      <text class="et-p" x="170" y="122" text-anchor="middle">nessuna password: amministratore</text>
+
+      <rect class="nodo" x="476" y="84" width="228" height="52" rx="6"/>
+      <text class="et" x="590" y="104" text-anchor="middle">Da un altro dispositivo</text>
+      <text class="et-p" x="590" y="122" text-anchor="middle">serve la password, anche per guardare</text>
+
+      <path class="via" d="M 590 136 L 590 168"/>
+      <polygon class="punta" points="590,178 585,166 595,166"/>
+
+      <rect class="nodo" x="476" y="178" width="228" height="44" rx="6"/>
+      <text class="et" x="590" y="196" text-anchor="middle">Quale ruolo</text>
+      <text class="et-p" x="590" y="213" text-anchor="middle">tre password diverse</text>
+
+      <path class="via" d="M 476 200 L 404 200 L 404 240"/>
+      <polygon class="punta" points="404,250 399,238 409,238"/>
+      <path class="via-r" d="M 590 222 L 590 240"/>
+      <polygon class="punta-r" points="590,250 585,238 595,238"/>
+
+      <rect class="nodo" x="276" y="250" width="256" height="52" rx="6"/>
+      <text class="et" x="404" y="270" text-anchor="middle">Operatore</text>
+      <text class="et-p" x="404" y="288" text-anchor="middle">registra, compone squadre, scrive</text>
+
+      <rect class="nodo-r" x="548" y="250" width="204" height="72" rx="6"/>
+      <text class="et-r" x="650" y="270" text-anchor="middle">Ospite</text>
+      <text class="et-p" x="650" y="288" text-anchor="middle">consulta e non modifica mai</text>
+      <text class="et-r" x="650" y="308" text-anchor="middle">i sei interruttori agiscono qui</text>
+
+      <path class="via" d="M 170 136 L 170 274 L 276 274"/>
+      <polygon class="punta" points="286,274 274,269 274,279"/>
+      <text class="et-p" x="180" y="180">fa anche le password</text>
+      <text class="et-p" x="180" y="196">e gli aggiornamenti</text>
+    </svg>
+  </figure>
+
     <div class="rischio">
       <strong>Gli interruttori dicono cosa si VEDE, non chi &egrave; entrato</strong>
       <p>Spegnere una voce nasconde il dato; non impedisce a nessuno di collegarsi. Chi conosce la password ospite entra comunque, e vede tutto quello che avete lasciato acceso. <strong>Se un dato non deve uscire dalla stanza, la voce che lo riguarda va spenta prima di dare la password, non dopo.</strong></p>
@@ -724,11 +788,8 @@ table.quadro tbody tr:last-child td { border-bottom: none; }
   </section>
 
   <footer class="coda">
-    <p class="scarica schermo-solo"><a href="SARGest-guida.pdf" download>Scarica
-    questa guida in PDF</a> &mdash; da tenere sul telefono: si legge senza rete,
-    ed &egrave; il modo in cui serve davvero quando si &egrave; fuori.</p>
-    <p>SARGest Server &middot; guida all'uso. Questa pagina si stampa: in PDF
-    tutte le sezioni compaiono una dopo l'altra, aperte.</p>
+    <p>SARGest Server &middot; guida all'uso. Questa pagina si
+    stampa dal browser, se serve una copia su carta.</p>
   </footer>
 </div>
 <script>
@@ -753,12 +814,12 @@ table.quadro tbody tr:last-child td { border-bottom: none; }
   // I <details> nel sorgente sono APERTI, e qui si chiudono. Il verso conta:
   // nessuna regola CSS puo' aprire un details chiuso, perche' open non e'
   // presentazione ma stato dell'elemento. Nascendo aperti, chi legge la
-  // pagina senza JS - il PDF, una copia salvata - la trova intera.
+  // pagina senza JS - una copia salvata, un lettore senza script - la trova intera.
   var apribili = Array.prototype.slice.call(
       document.querySelectorAll('details.ricetta, details.scenario'));
   apribili.forEach(function (d) { d.open = false; });
 
-  // e prima di stampare si riaprono. Chrome headless --print-to-pdf non
+  // e prima di stampare si riaprono. La stampa del browser non
   // scatena beforeprint, ma in quel caso il JS non gira affatto e i details
   // sono gia' aperti: il risultato e' lo stesso per tutte e due le strade.
   function perStampa(apri) {
