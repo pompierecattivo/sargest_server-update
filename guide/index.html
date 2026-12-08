@@ -167,7 +167,77 @@ table.quadro tbody tr:last-child td { border-bottom: none; }
    il bianco sopra. Si vincola solo cio' che &egrave; davvero corto: una riga
    di tabella, un passo di elenco.
    ══════════════════════════════════════════════════════════════════ */
+  .coda .scarica { margin-bottom: .7rem; font-size: .95rem; }
+  .coda .scarica a { color: var(--rosso); font-weight: 600;
+                     text-decoration: underline; }
+
+/* ── DIAGRAMMI A BLOCCHI ──────────────────────────────────────────────
+   SVG scritto a mano. Nessuna libreria, per tre ragioni:
+   - la guida e' un file solo e deve aprirsi da disco senza rete;
+   - cio' che disegna JavaScript NON arriva nel PDF, perche' il PDF nasce da
+     Chrome che stampa la pagina: Mermaid e simili danno pagina giusta e PDF
+     vuoto;
+   - i testi restano testo, quindi si cercano, si copiano e si traducono.
+   I colori vengono SOLO da variabili: il diagramma segue chiaro, scuro e
+   stampa senza una riga in piu'. */
+.schema {
+  margin: 1.4rem 0;
+  padding: .9rem .6rem .6rem;
+  background: var(--carta-alta);
+  border: 1px solid var(--tratto);
+  border-radius: 6px;
+  /* Questa riga impedisce al diagramma di spezzarsi fra due pagine. Un
+     diagramma tagliato a meta' e' peggio di nessun diagramma: la seconda
+     meta' sembra un altro schema. */
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.schema figcaption {
+  font-size: .9rem;
+  color: var(--inchiostro-tenue);
+  margin-bottom: .7rem;
+  padding: 0 .4rem;
+}
+.schema svg { width: 100%%; height: auto; display: block; }
+.schema .telaio { fill: var(--carta-alta); stroke: var(--tratto); stroke-width: 1.5; }
+.schema .nodo   { fill: var(--carta-alta); stroke: var(--inchiostro); stroke-width: 1.6; }
+.schema .nodo-g { fill: var(--carta-alta); stroke: var(--verde);      stroke-width: 1.8; }
+.schema .nodo-r { fill: var(--carta-alta); stroke: var(--rosso);      stroke-width: 1.8; }
+.schema .via    { stroke: var(--inchiostro); stroke-width: 1.6; fill: none; }
+.schema .via-r  { stroke: var(--rosso); stroke-width: 1.8; fill: none; }
+.schema .punta  { fill: var(--inchiostro); stroke: none; }
+.schema .punta-r{ fill: var(--rosso); stroke: none; }
+.schema .et     { fill: var(--inchiostro); font-size: 13px; font-weight: 600; }
+.schema .et-p   { fill: var(--inchiostro-tenue); font-size: 11.5px; font-weight: 400; }
+.schema .et-r   { fill: var(--rosso); font-size: 11.5px; font-weight: 600; }
+.schema .et-g   { fill: var(--verde); font-size: 11.5px; font-weight: 600; }
+
+/* Sotto i 560px si scorre invece di rimpicciolire: un diagramma ridotto
+   al 40%% ha i testi illeggibili, e un testo illeggibile non e' un testo. */
+@media (max-width: 560px) {
+  .schema { overflow-x: auto; }
+  .schema svg { min-width: 520px; }
+}
+
 @media print {
+  /* In stampa il grigio tenue sparisce e i colori diventano grigi chiari:
+     si forzano i valori. Senza queste righe il diagramma esce a schermo
+     giusto e sulla carta mezzo invisibile, ed e' un difetto che si vede
+     SOLO stampando. */
+  .schema { border-color: #000; background: #fff; }
+  .schema .telaio { fill: #fff; stroke: #777; }
+  .schema .nodo, .schema .nodo-g { fill: #fff; stroke: #000; }
+  /* La via che PERDE resta distinguibile anche su una stampante in
+     bianco e nero: il colore da solo non basta, perche la didascalia
+     promette "la via rossa" e su carta grigia non ce ne sarebbe
+     nessuna. Il tratteggio si vede comunque. */
+  .schema .nodo-r { fill: #fff; stroke: #000; stroke-width: 2.4; stroke-dasharray: 6 3; }
+  .schema .via { stroke: #000; }
+  .schema .via-r { stroke: #000; stroke-width: 2.4; stroke-dasharray: 6 3; }
+  .schema .punta, .schema .punta-r { fill: #000; }
+  .schema .et, .schema .et-p, .schema .et-g { fill: #000; }
+  .schema .et-r { fill: #000; font-weight: 700; }
+  .schema figcaption { color: #000; }
   :root { --carta: #fff; --carta-alta: #fff; --inchiostro: #000;
           --inchiostro-tenue: #444; --tratto: #bbb; color-scheme: light; }
   body { background: #fff; color: #000; font-size: 10.5pt; }
@@ -481,10 +551,26 @@ table.quadro tbody tr:last-child td { border-bottom: none; }
     </div>
   </div>
 
+    <div class="riquadro"><strong>Cosa vede l'ospite: lo scegliete voi, sei voci</strong> Nelle impostazioni, sotto la password ospite, ci sono sei interruttori: <strong>persone</strong> (nomi, telefoni, ente), <strong>squadre</strong>, <strong>aree di ricerca</strong>, <strong>posizioni schierate</strong>, <strong>dispersi</strong> (con le loro fotografie) e <strong>diario</strong> (le decisioni e le ore). Partono tutti accesi. Spegnerne uno nasconde quel dato a chi entra come ospite, e <strong>solo</strong> a lui: amministratore e operatore continuano a vedere tutto.</div>
+
+  <p>Quando spegnete una voce, chi entra come ospite non trova un messaggio di
+  errore: trova la sezione <strong>vuota</strong>, come se non ci fossero
+  dati. &Egrave; voluto. Un avviso rosso somiglia a un guasto, e chi guarda da
+  fuori penserebbe che il programma non funziona invece che a una vostra
+  scelta.</p>
+
+  <p>Lo spegnimento vale su <strong>tutte</strong> le vie con cui quel dato
+  potrebbe uscire: le schermate, gli elenchi, le schede di dettaglio, le
+  esportazioni e anche l'aggiornamento automatico che fa comparire le novit&agrave;
+  sullo schermo senza ricaricare la pagina. Quest'ultima era la via rimasta
+  aperta fino all'8 dicembre 2026: chi aveva spento i dispersi non li vedeva
+  negli elenchi, ma se un operatore ne inseriva uno in quel momento, il nome
+  compariva comunque.</p>
+
     <div class="rischio">
-      <strong>L'ospite vede tutto quello che c'e&#768;, non una parte</strong>
-      <p>Un ospite che entra vede l'intera ricerca: nomi, numeri di telefono e fotografie. Nelle impostazioni compare un elenco di permessi che sembra limitarlo, e non lo limita: nessuna parte del programma lo consulta. <strong>Se un dato non deve uscire, non date l'accesso ospite.</strong></p>
-      <p class="nota">Misurato il 7 dicembre 2026: impostato il permesso delle persone a «no», fatto l'accesso come ospite, i nomi e i telefoni arrivavano comunque. Se un dato non deve uscire, non date l'accesso ospite.</p>
+      <strong>Gli interruttori dicono cosa si VEDE, non chi &egrave; entrato</strong>
+      <p>Spegnere una voce nasconde il dato; non impedisce a nessuno di collegarsi. Chi conosce la password ospite entra comunque, e vede tutto quello che avete lasciato acceso. <strong>Se un dato non deve uscire dalla stanza, la voce che lo riguarda va spenta prima di dare la password, non dopo.</strong></p>
+      <p class="nota">Misurato l'8 dicembre 2026, con tre persone collegate nello stesso istante: spenti persone, squadre, dispersi e diario, l'ospite ha ricevuto 727 byte - la sola area di ricerca, che era rimasta accesa - mentre l'operatore e l'amministratore ne ricevevano 2806 con tutto dentro. A interruttori accesi l'ospite rivede tutto.</p>
     </div>
 
   <h3>Chi pu&ograve; fare cosa</h3>
@@ -538,6 +624,55 @@ table.quadro tbody tr:last-child td { border-bottom: none; }
   </table>
   </div>
 
+
+  <figure class="schema">
+    <figcaption>Che cosa perde i dati, e che cosa no. Le due vie laterali non
+    perdono niente; la via in basso, tratteggiata, &egrave; l'unica che perde, ed &egrave;
+    l'unica che non si pu&ograve; annullare.</figcaption>
+    <svg viewBox="0 0 760 300" role="img"
+         aria-label="I dati stanno sul disco del computer che fa da server.
+         Chiudere il browser non perde niente. Spegnere il server non perde
+         niente: riaprendo si ritrova tutto. Se il disco si rompe si perde
+         tutto, tranne quello che e' stato esportato.">
+
+      <rect class="nodo" x="286" y="20" width="188" height="54" rx="6"/>
+      <text class="et" x="380" y="43" text-anchor="middle">La ricerca in corso</text>
+      <text class="et-p" x="380" y="61" text-anchor="middle">persone, squadre, dispersi, diario</text>
+
+      <path class="via" d="M 380 74 L 380 108"/>
+      <polygon class="punta" points="380,118 375,106 385,106"/>
+
+      <rect class="nodo" x="256" y="118" width="248" height="58" rx="6"/>
+      <text class="et" x="380" y="141" text-anchor="middle">Il disco di questo computer</text>
+      <text class="et-p" x="380" y="160" text-anchor="middle">e nessun altro posto: niente va fuori</text>
+
+      <path class="via" d="M 256 147 L 150 147"/>
+      <polygon class="punta" points="140,147 152,142 152,152"/>
+      <rect class="nodo-g" x="8" y="120" width="132" height="54" rx="6"/>
+      <text class="et-g" x="74" y="142" text-anchor="middle">Chiudi il browser</text>
+      <text class="et-p" x="74" y="160" text-anchor="middle">non perdi niente</text>
+
+      <path class="via" d="M 504 147 L 610 147"/>
+      <polygon class="punta" points="620,147 608,142 608,152"/>
+      <rect class="nodo-g" x="620" y="120" width="132" height="54" rx="6"/>
+      <text class="et-g" x="686" y="142" text-anchor="middle">Spegni il server</text>
+      <text class="et-p" x="686" y="160" text-anchor="middle">riapri e c'&egrave; tutto</text>
+
+      <path class="via-r" d="M 380 176 L 380 212"/>
+      <polygon class="punta-r" points="380,222 375,210 385,210"/>
+      <text class="et-r" x="392" y="200">il disco si rompe</text>
+
+      <rect class="nodo-r" x="196" y="222" width="368" height="56" rx="6"/>
+      <text class="et-r" x="380" y="245" text-anchor="middle">La ricerca &egrave; persa</text>
+      <text class="et-p" x="380" y="264" text-anchor="middle">tranne quello che avete esportato</text>
+
+      <path class="via" d="M 196 250 L 150 250"/>
+      <polygon class="punta" points="140,250 152,245 152,255"/>
+      <rect class="nodo" x="8" y="222" width="132" height="56" rx="6"/>
+      <text class="et" x="74" y="245" text-anchor="middle">L'esportazione</text>
+      <text class="et-p" x="74" y="264" text-anchor="middle">l'unica copia</text>
+    </svg>
+  </figure>
     <div class="rischio">
       <strong>Non c'e&#768; una copia da nessun'altra parte</strong>
       <p>SARGest non manda niente fuori dal computer su cui gira: nessun servizio esterno, nessuna copia automatica. E&#768; un vantaggio per i dati di una persona scomparsa, ed &egrave; un rischio per il vostro lavoro: se quel computer si rompe, la ricerca si perde.</p>
@@ -589,6 +724,9 @@ table.quadro tbody tr:last-child td { border-bottom: none; }
   </section>
 
   <footer class="coda">
+    <p class="scarica schermo-solo"><a href="SARGest-guida.pdf" download>Scarica
+    questa guida in PDF</a> &mdash; da tenere sul telefono: si legge senza rete,
+    ed &egrave; il modo in cui serve davvero quando si &egrave; fuori.</p>
     <p>SARGest Server &middot; guida all'uso. Questa pagina si stampa: in PDF
     tutte le sezioni compaiono una dopo l'altra, aperte.</p>
   </footer>
