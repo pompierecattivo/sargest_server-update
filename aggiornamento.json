@@ -1,11 +1,8 @@
 {
-    "versione": "3.1.0",
-    "url": "https://github.com/pompierecattivo/sargest_server-update/releases/latest/download/SargestServer.exe",
-    "note": [
-        "Si accreditano persone e mezzi col telefono: inquadra i QR e il computer apre la scheda gia' compilata, sulla ricerca in uso. Conferma sempre tu.",
-        "Una ricerca alla volta e' quella IN USO, e il nome si vede sempre nel menu. E' li' che finiscono le letture del telefono.",
-        "Il collegamento con Sardroid mostra dove sono davvero le squadre: i dispositivi in campo, accoppiati alle squadre, anche sulla mappa.",
-        "Trascinare una persona su una squadra ora funziona su tutto il riquadro, non solo sopra chi c'era gia'.",
-        "I codici QR non aprono piu' finestre separate del browser. Tutte le novita' sono spiegate nella guida all'uso."
-    ]
+    "versione":  "3.1.1",
+    "url":  "https://github.com/pompierecattivo/sargest_server-update/releases/latest/download/SargestServer.exe",
+    "note":  [
+                 "Il telefono scanner ora funziona anche nella versione installata. Nella 3.1.0 la sua pagina non finiva nel programma: il telefono che inquadrava il QR arrivava alla richiesta di password invece che allo scanner.",
+                 "L'avviso di aggiornamento sta dentro lo schermo. Con note lunghe la finestra cresceva oltre il bordo e i pulsanti restavano irraggiungibili, senza modo di scorrere."
+             ]
 }
