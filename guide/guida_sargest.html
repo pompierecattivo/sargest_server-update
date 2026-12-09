@@ -438,13 +438,24 @@ table.quadro tbody tr:last-child td { border-bottom: none; }
       <summary><span class="voglio">Accreditare persone e mezzi col telefono, invece che a mano<span class="dove-sta">menu &middot; Telefono scanner</span></span><span class="piu">+</span></summary>
       <div class="corpo">
         <ol class="gesti">
-        <li>Aprite <strong>Telefono scanner</strong>: compare un codice QR.</li>
-        <li>Inquadratelo col telefono. Si apre una pagina: premete <strong>Avvia la fotocamera</strong> e date il permesso.</li>
-        <li>Entrate nella ricerca su cui volete lavorare e premete <strong>Metti in uso</strong>: &egrave; l&igrave; che finir&agrave; quello che leggete.</li>
-        <li>Inquadrate il QR di una persona o di un mezzo.</li>
+        <li>Sul telefono serve l&rsquo;app <strong>SARGest Scanner</strong>: si scarica dal Play Store cercandola per nome, e si installa una volta per tutte. Serve Android.</li>
+        <li>Sul computer aprite <strong>Telefono scanner</strong> e premete <strong>Collega un&rsquo;app</strong>: compare un codice QR che vale pochi minuti.</li>
+        <li>Sul telefono aprite l&rsquo;app e inquadrate quel codice. Da quel momento i due si conoscono: non si ripete a ogni turno.</li>
+        <li>Entrate nella ricerca su cui volete lavorare e premete <strong>Metti in uso</strong>: &egrave; l&igrave; che finir&agrave; quello che accreditate.</li>
+        <li>Sul telefono premete <strong>Accredita</strong> e inquadrate il QR di chi arriva.</li>
         </ol>
-        <div class="esito-r"><strong>Cosa vedete dopo</strong> Il computer si porta da solo sulla ricerca in uso e apre la scheda gi&agrave; compilata, con una fascia viola che dice in quale ricerca state scrivendo. Controllate e confermate: finch&eacute; non confermate, non &egrave; registrato niente.</div>
-      <p class="nota">Il telefono &egrave; un occhio, non una mano: legge e basta. Tenete <strong>una sola scheda aperta</strong> sul telefono, altrimenti la fotocamera resta nera - Android la d&agrave; a una pagina sola.</p>
+        <div class="esito-r"><strong>Cosa vedete dopo</strong> Il telefono mostra i dati letti e, se somiglia a qualcuno gi&agrave; dentro, ve lo dice <em>spiegando perch&eacute;</em>. Premete <strong>Registra</strong> e la persona entra nella ricerca in uso. In cima allo schermo del telefono c&rsquo;&egrave; sempre scritto in quale ricerca state scrivendo.</div>
+      <p class="nota">Il collegamento <strong>finisce a ogni riavvio del programma</strong>: &egrave; voluto, e si rif&agrave; in dieci secondi. Se qualcuno cambia la ricerca in uso mentre accreditate, il telefono <strong>si ferma e ve lo chiede</strong>, invece di scrivere nel posto sbagliato.</p>
+      </div>
+    </details>
+    <details class="ricetta" open>
+      <summary><span class="voglio">Capire se quello che ho accreditato col telefono &egrave; arrivato<span class="dove-sta">sul telefono, dopo aver premuto Registra</span></span><span class="piu">+</span></summary>
+      <div class="corpo">
+        <ol class="gesti">
+        <li>Guardate cosa scrive il telefono subito dopo.</li>
+        </ol>
+        <div class="esito-r"><strong>Cosa vedete dopo</strong> Se compare <strong>Registrato</strong> col nome, &egrave; dentro: lo trovate sul computer nella ricerca in uso. Se compare <strong>IL SERVER NON RISPONDE</strong>, non &egrave; stato registrato e potete ripremere <strong>Registra</strong> appena il computer torna raggiungibile. Se compare <strong>QUESTA APP NON &Egrave; PI&Ugrave; COLLEGATA</strong>, rifate il collegamento col QR e riprovate.</div>
+      <p class="nota">C&rsquo;&egrave; un solo caso in cui il telefono non pu&ograve; sapere com&rsquo;&egrave; andata: se la rete cade <em>mentre</em> sta scrivendo. In quel caso ve lo dice, e chiede di <strong>guardare sul computer prima di riprovare</strong> - altrimenti rischiate di registrare due volte la stessa persona.</p>
       </div>
     </details>
     <details class="ricetta" open>
@@ -541,7 +552,7 @@ table.quadro tbody tr:last-child td { border-bottom: none; }
     <tbody>
       <tr><td><strong>Dashboard</strong></td><td class="luogo">quando si apre il programma</td><td>Il quadro d'insieme: quante ricerche sono in corso, quante persone e squadre ci sono. Da qui si apre una ricerca nuova o si entra in una esistente.</td></tr>
       <tr><td><strong>Sessioni</strong></td><td class="luogo">per passare da una ricerca all'altra</td><td>L'elenco di tutte le ricerche, aperte e chiuse. Si chiude, si riapre, si esporta, si elimina. Con due ricerche in corso nella stessa notte, questa &egrave; la schermata su cui si vive.</td></tr>
-      <tr><td><strong>Telefono scanner</strong></td><td class="luogo">quando si accredita in molti</td><td>Mostra un codice da inquadrare col telefono di chi sta al tavolo. Da quel momento il telefono legge i QR di persone e mezzi e li manda al computer, che apre la scheda gi&agrave; compilata.</td></tr>
+      <tr><td><strong>Telefono scanner</strong></td><td class="luogo">quando si accredita in molti</td><td>Collega l&rsquo;app <strong>SARGest Scanner</strong> a questo computer: mostra un codice da inquadrare una volta sola. Da quel momento il telefono accredita da s&eacute; chi arriva, nella ricerca in uso.</td></tr>
       <tr><td><strong>Dentro una ricerca</strong></td><td class="luogo">il lavoro vero</td><td>Persone, mezzi, squadre, dispersi, zone, diario, mappa. E&#768; dove si passa la serata.</td></tr>
       <tr><td><strong>QR Registrazione</strong></td><td class="luogo">quando arrivano in molti</td><td>Mostra un codice da inquadrare col telefono: chi arriva si registra da s&egrave;, mentre voi fate altro. Si puo&#768; stampare e attaccare al tavolo.</td></tr>
       <tr><td><strong>Visualizzazione Ospite</strong></td><td class="luogo">per chi deve solo guardare</td><td>Una vista di sola consultazione: squadre e stato della ricerca, senza nessun pulsante che modifichi. Per chi passa a chiedere come va.</td></tr>
@@ -769,6 +780,49 @@ table.quadro tbody tr:last-child td { border-bottom: none; }
     </div>
 
     <div class="riquadro"><strong>Le password non sono conservate in chiaro</strong> Nel file di configurazione non c'&egrave; la password ma un suo calcolo irreversibile, con un procedimento lento di proposito: chi riuscisse a leggere quel file non potrebbe risalire a una password semplice in tempi brevi.</div>
+
+  <h3>Quando il programma dice &laquo;c'&egrave; gi&agrave; uno simile&raquo;</h3>
+
+  <p>La stessa persona registrata due volte non &egrave; un fastidio burocratico:
+  significa che a fine serata non sapete se &egrave; rientrata, perch&eacute; una
+  delle due schede dice di s&igrave; e l'altra no. Succede facilmente quando si
+  accredita in due, o quando qualcuno si registra col proprio telefono e poi
+  si presenta anche al tavolo.</p>
+
+  <p>Per questo, prima di registrare qualcuno, il programma guarda chi
+  c'&egrave; gi&agrave; e avvisa se somiglia. <strong>Non decide lui</strong>:
+  mostra chi ha trovato e lascia la scelta a voi.</p>
+
+  <p>L'avviso <em>dice anche perch&eacute;</em>, e il perch&eacute; cambia cosa
+  conviene fare:</p>
+
+  <div class="avvolgi">
+  <table class="quadro">
+    <thead><tr><th>Cosa dice</th><th>Cosa vuol dire</th></tr></thead>
+    <tbody>
+      <tr><td>Telefono identico, e stesso nome</td>
+        <td>&Egrave; la stessa persona. Quasi sempre &egrave; gi&agrave; dentro:
+        non registratela di nuovo.</td></tr>
+    <tr><td>Telefono identico. Una parola &egrave; diversa<br>
+        <span class="luogo">(FERRARO / FERRERO)</span></td>
+        <td>Probabilmente un <strong>errore di battitura</strong> su qualcuno
+        gi&agrave; dentro. Guardate quale dei due &egrave; scritto giusto.</td></tr>
+    <tr><td>Telefono identico. Attenzione: cambia solo l'ultima lettera<br>
+        <span class="luogo">(Mario / Maria)</span></td>
+        <td>Possono essere <strong>due persone diverse</strong> - marito e
+        moglie, due fratelli - oppure un refuso. Da guardare.</td></tr>
+    <tr><td>Telefono identico, ma nome diverso</td>
+        <td>Spesso il <strong>numero di famiglia</strong>, o quello del
+        caposquadra dato per tutti. Due persone vere: registratele entrambe.</td></tr>
+      <tr><td>Targa identica</td>
+        <td>Il mezzo &egrave; gi&agrave; in questa ricerca.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+    <div class="riquadro"><strong>Non suona sempre, ed &egrave; il punto</strong> Due cognomi che si somigliano ma con numeri diversi passano senza avviso. Un controllo che suona a ogni registrazione lo si impara a ignorare in mezz'ora, e il primo doppione vero passa inosservato: per questo avvisa solo quando ha una ragione, e ve la dice.</div>
+
+    <div class="riquadro"><strong>Vale anche per i mezzi</strong> Due esemplari dello stesso tipo numerati - <em>Fuoristrada 1</em> e <em>Fuoristrada 2</em> - non vengono segnalati come uguali: sono due mezzi, e il programma li tratta cos&igrave;.</div>
   </section>
 
   <section class="pannello" role="tabpanel" id="p-prima" hidden>
@@ -787,11 +841,15 @@ table.quadro tbody tr:last-child td { border-bottom: none; }
     <li><strong>Provate un'esportazione</strong> su una ricerca finta, una
     volta, con calma. Scoprire a fine serata che il file non si apre &egrave;
     peggio che scoprirlo adesso.</li>
-    <li><strong>Accreditate il telefono che user&agrave; la fotocamera</strong>,
-    se contate di accreditare col QR. Si fa da <em>Telefono scanner</em>, e si
-    fa una volta: il telefono resta accreditato. Provatelo su una persona
-    finta, perch&eacute; il permesso della fotocamera si d&agrave; una volta
-    sola e non &egrave; il momento di scoprirlo col piazzale pieno.</li>
+    <li><strong>Installate l&rsquo;app sul telefono e collegatela</strong>, se
+    contate di accreditare col QR. L&rsquo;app si chiama
+    <strong>SARGest Scanner</strong> e sta sul Play Store; il collegamento si fa
+    da <em>Telefono scanner</em>.
+    Da sapere: il collegamento <strong>finisce ogni volta che il programma si
+    riavvia</strong> - &egrave; voluto, e si rif&agrave; in dieci secondi
+    inquadrando di nuovo il codice. Provatelo su una persona finta, perch&eacute;
+    il permesso della fotocamera si d&agrave; una volta sola e non &egrave; il
+    momento di scoprirlo col piazzale pieno.</li>
   </ul>
 
   <div class="dove-sta-resp">
