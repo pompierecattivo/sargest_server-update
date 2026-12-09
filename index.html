@@ -7,7 +7,33 @@
     <meta name="color-scheme" content="light dark">
     <meta name="description" content="SARGest - Registrazione Risorse per Search and Rescue">
     <title>SARGest - Registra Risorsa</title>
+
+    <!--  I percorsi qui sotto sono RELATIVI, non assoluti: lo stesso
+          file deve funzionare sia servito da SARGest sotto /register/
+          sia da GitHub Pages sotto la radice del sito. Era
+          "/register/manifest.json", e su GitHub non si trovava.
+          Perche' il relativo funzioni, l'indirizzo nel QR deve finire
+          con la BARRA (/register/): senza, il browser risolve contro
+          la radice e SARGest risponde con l'applicazione al posto del
+          manifest, senza dare errore.  -->
     <link rel="manifest" href="manifest.json">
+
+    <!--  iPhone e iPad non leggono le icone del manifest: leggono
+          questa, e vuole un PNG (un SVG viene ignorato). Senza,
+          l'icona sulla schermata Home e' uno scatto sbiadito della
+          pagina.  -->
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+
+    <!--  Su iOS dice a Safari di aprirla a tutto schermo, senza la
+          barra degli indirizzi, quando e' stata aggiunta alla
+          schermata Home. E' il corrispettivo di "display: standalone"
+          del manifest, che iOS non guarda.  -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SARGest">
     <style>
         * {
             box-sizing: border-box;
@@ -1497,6 +1523,35 @@
                 closeQrModal();
             }
         });
+
+        /*  Il service worker: fa funzionare la pagina SENZA RETE.
+         *
+         *  Il volontario inquadra il QR quando arriva al campo base,
+         *  dove il campo telefonico spesso non c'e'. Alla prima
+         *  apertura questo mette da parte pagina e icone; dalla
+         *  seconda, la pagina si apre anche in mezzo a un bosco.
+         *
+         *  Su Android serve anche per poterla INSTALLARE: Chrome non
+         *  propone "Aggiungi a schermata Home" a una pagina che non
+         *  ne ha uno, e infatti l'evento beforeinstallprompt qui sopra
+         *  non scattava mai (misurato il 9 dicembre 2026).
+         *
+         *  Il percorso e' relativo, perche' lo stesso file vive sotto
+         *  /register/ su SARGest e sulla radice su GitHub Pages.
+         *
+         *  Vuole un contesto sicuro: funziona su https e su localhost,
+         *  non su http verso un indirizzo di rete. Dove non si puo',
+         *  non succede niente e la pagina resta quella di prima.
+         */
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js', { scope: './' })
+                    .catch(() => {
+                        // Niente allarmi all'utente: senza, la pagina
+                        // funziona lo stesso finche' c'e' rete.
+                    });
+            });
+        }
     </script>
 </body>
 </html>
