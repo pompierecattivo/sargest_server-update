@@ -302,6 +302,7 @@ table.quadro tbody tr:last-child td { border-bottom: none; }
     <button type="button" data-vai="serate" role="tab" aria-selected="false">Tre serate vere</button>
     <button type="button" data-vai="ricette" role="tab" aria-selected="false">Voglio fare una cosa precisa</button>
     <button type="button" data-vai="schermate" role="tab" aria-selected="false">Le schermate</button>
+    <button type="button" data-vai="sardroid" role="tab" aria-selected="false">Dove sono davvero</button>
     <button type="button" data-vai="accesso" role="tab" aria-selected="false">Chi entra e cosa vede</button>
     <button type="button" data-vai="dati" role="tab" aria-selected="false">I dati, e dove finiscono</button>
     <button type="button" data-vai="prima" role="tab" aria-selected="false">Prima di uscire</button>
@@ -315,7 +316,7 @@ table.quadro tbody tr:last-child td { border-bottom: none; }
   computer in sala e si apre col browser. Chi lo guarda vede l'intera ricerca in
   una schermata, e alla fine porta fuori un documento che resta.</p>
 
-    <div class="riquadro"><strong>La cosa da capire per prima</strong> SARGest non parla coi telefoni delle squadre e non segue nessuno sulla mappa da solo. Non &egrave; un sistema di tracciamento: &egrave; il quaderno di chi coordina. Le posizioni e gli spostamenti li inserisce una persona, man mano che arrivano per radio o per telefono. Se nessuno li inserisce, SARGest non lo sa.</div>
+    <div class="riquadro"><strong>La cosa da capire per prima</strong> SARGest non segue nessuno sulla mappa da solo. Non &egrave; un sistema di tracciamento: &egrave; il quaderno di chi coordina. Le posizioni e gli spostamenti li inserisce una persona, man mano che arrivano per radio o per telefono. Se nessuno li inserisce, SARGest non lo sa. L'unica eccezione &egrave; il collegamento con <strong>Sardroid</strong>, che &egrave; un altro programma e va acceso apposta: la scheda <em>Dove sono davvero</em> racconta come.</div>
 
   <h3>Cosa fa, in concreto</h3>
   <ul class="gesti">
@@ -544,7 +545,7 @@ table.quadro tbody tr:last-child td { border-bottom: none; }
   <section class="pannello" role="tabpanel" id="p-schermate" hidden>
 
   <h2>Le schermate</h2>
-  <p class="intro-sez">Sette posti, e quando si va in ognuno.</p>
+  <p class="intro-sez">Otto posti, e quando si va in ognuno.</p>
 
   <div class="avvolgi">
   <table class="quadro">
@@ -553,6 +554,7 @@ table.quadro tbody tr:last-child td { border-bottom: none; }
       <tr><td><strong>Dashboard</strong></td><td class="luogo">quando si apre il programma</td><td>Il quadro d'insieme: quante ricerche sono in corso, quante persone e squadre ci sono. Da qui si apre una ricerca nuova o si entra in una esistente.</td></tr>
       <tr><td><strong>Sessioni</strong></td><td class="luogo">per passare da una ricerca all'altra</td><td>L'elenco di tutte le ricerche, aperte e chiuse. Si chiude, si riapre, si esporta, si elimina. Con due ricerche in corso nella stessa notte, questa &egrave; la schermata su cui si vive.</td></tr>
       <tr><td><strong>Telefono scanner</strong></td><td class="luogo">quando si accredita in molti</td><td>Collega l&rsquo;app <strong>SARGest Scanner</strong> a questo computer: mostra un codice da inquadrare una volta sola. Da quel momento il telefono accredita da s&eacute; chi arriva, nella ricerca in uso.</td></tr>
+      <tr><td><strong>Sardroid</strong></td><td class="luogo">se si usano le posizioni reali</td><td>Abbina i telefoni visti da <strong>Sardroid</strong> alle persone, alle squadre e ai mezzi della ricerca in uso, e dice se il collegamento regge. Gli abbinamenti valgono per quella ricerca e finiscono con lei.</td></tr>
       <tr><td><strong>Dentro una ricerca</strong></td><td class="luogo">il lavoro vero</td><td>Persone, mezzi, squadre, dispersi, zone, diario, mappa. E&#768; dove si passa la serata.</td></tr>
       <tr><td><strong>QR Registrazione</strong></td><td class="luogo">quando arrivano in molti</td><td>Mostra un codice da inquadrare col telefono: chi arriva si registra da s&egrave;, mentre voi fate altro. Si puo&#768; stampare e attaccare al tavolo.</td></tr>
       <tr><td><strong>Visualizzazione Ospite</strong></td><td class="luogo">per chi deve solo guardare</td><td>Una vista di sola consultazione: squadre e stato della ricerca, senza nessun pulsante che modifichi. Per chi passa a chiedere come va.</td></tr>
@@ -562,6 +564,61 @@ table.quadro tbody tr:last-child td { border-bottom: none; }
   </div>
 
     <div class="riquadro"><strong>Aperta non vuol dire in uso</strong> Sono due cose diverse e si somigliano abbastanza da confondere. <strong>Aperta</strong> vuol dire che la ricerca non &egrave; stata chiusa: di aperte ce ne possono essere quante volete, e ci si entra liberamente. <strong>In uso</strong> &egrave; una sola, ed &egrave; quella dove finiscono le letture del telefono scanner. Il nome sta nel menu a sinistra, sotto il titolo, su ogni schermata; nell'elenco delle ricerche quella in uso ha il fondo viola, e le chiuse il fondo grigio. Entrare in una ricerca non la mette in uso - ci vuole il pulsante, e una conferma.</div>    <div class="riquadro"><strong>Il piede del menu</strong> In basso nel menu, dal computer dove gira il server, c'&egrave; il pulsante di spegnimento. Da un altro dispositivo non compare: quello &egrave; voluto.</div>
+  </section>
+
+  <section class="pannello" role="tabpanel" id="p-sardroid" hidden>
+
+  <h2>Dove sono davvero</h2>
+  <p class="intro-sez">SARGest sa dove avete <em>deciso</em> di mandare una
+  squadra. <strong>Sardroid</strong> &egrave; un altro programma, che riceve
+  le posizioni reali dei telefoni in campo. Collegandoli, sulla mappa compare
+  una linea tratteggiata fra le due cose: dove dovrebbe essere, e dove
+  &egrave;.</p>
+
+    <div class="riquadro"><strong>La linea &egrave; la domanda, non la risposta</strong> Una linea corta vuol dire che la squadra &egrave; dove pensavate. Una linea lunga non vuol dire che qualcuno ha sbagliato: vuol dire che vale la pena chiedere alla radio. Magari hanno spostato il punto di partenza e nessuno l'ha scritto; magari il telefono &egrave; in tasca a chi &egrave; tornato al campo base. La linea fa venire la domanda, la risposta arriva dalle persone.</div>
+
+  <h3>Che cosa si abbina a che cosa</h3>
+  <p>Ogni telefono visto da Sardroid si abbina a <strong>una</strong> cosa sola
+  della ricerca in corso. Quale, dipende da chi ha quel telefono in mano:</p>
+  <ul class="gesti">
+    <li><strong>Telefono personale</strong> &rarr; abbinatelo alla
+    <strong>persona</strong>. La segue anche se stanotte cambia squadra: la
+    linea si sposta con lei.</li>
+    <li><strong>Telefono di servizio</strong>, quello che gira fra i turni
+    &rarr; abbinatelo alla <strong>squadra</strong>. Domani sera lo avr&agrave;
+    in mano qualcun altro, e attribuirlo a una persona vorrebbe dire mettere
+    sulla mappa chi quella sera &egrave; a casa.</li>
+    <li><strong>Apparato a bordo di un veicolo</strong> &rarr; abbinatelo al
+    <strong>mezzo</strong>.</li>
+  </ul>
+
+    <div class="rischio">
+      <strong>Gli abbinamenti vivono dentro la ricerca</strong>
+      <p>Non sono un'impostazione del computer: stanno nella ricerca in uso, e alla sua chiusura finiscono con lei. Una ricerca nuova riparte senza nessun abbinamento, anche con gli stessi telefoni e le stesse persone.</p>
+      <p class="nota">Non &egrave; una dimenticanza: la squadra &laquo;AIB 01&raquo; di stasera non &egrave; la stessa di marted&igrave; scorso, e portarsi dietro i legami vecchi metterebbe sulla mappa gente che non c'&egrave;.</p>
+    </div>
+
+  <h3>Quando la linea non compare</h3>
+  <p>Un'assenza di linea &egrave; un'informazione, non un guasto: vuol dire che
+  quel collegamento <em>adesso</em> non si sa. I motivi sono quattro, e
+  conviene conoscerli perch&eacute; si assomigliano:</p>
+  <ul class="gesti">
+    <li>Il telefono <strong>non manda la posizione da troppo tempo</strong>:
+    oltre la soglia sparisce dalla mappa invece di restarci fermo a mentire.</li>
+    <li>La squadra <strong>non &egrave; schierata</strong>: senza un punto di
+    partenza non c'&egrave; nessuna linea da disegnare.</li>
+    <li>Il <strong>collegamento con Sardroid &egrave; spento</strong>, o
+    Sardroid non risponde.</li>
+    <li>Nessuno ha ancora fatto <strong>l'abbinamento</strong>.</li>
+  </ul>
+
+  <h3>Le posizioni non restano</h3>
+  <p>SARGest non conserva nessuna coordinata che arrivi da Sardroid. Le
+  posizioni si vedono finch&eacute; sono fresche e poi spariscono: non finiscono
+  nell'archivio della ricerca e non escono nell'esportazione. Quello che resta
+  scritto &egrave; solo <strong>chi era abbinato a che cosa</strong>.</p>
+
+    <div class="riquadro"><strong>Collegare e provare sono due cose diverse</strong> Nelle impostazioni, scheda <em>Sardroid</em>, si scrivono indirizzo, porta e password: si fa <strong>una volta per computer</strong> e vale per tutte le ricerche. Il pulsante <em>Prova il collegamento</em> bussa con quello che avete appena scritto, <strong>senza salvarlo</strong> e senza accendere niente: serve a sapere se i valori sono giusti mentre si possono ancora correggere. L'interruttore che fa partire il collegamento sta invece nella pagina <em>Sardroid</em>, accanto allo stato, perch&eacute; si accende guardando se i dispositivi arrivano.</div>
   </section>
 
   <section class="pannello" role="tabpanel" id="p-accesso" hidden>
