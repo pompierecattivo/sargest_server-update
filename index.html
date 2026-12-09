@@ -919,17 +919,14 @@
                 banner.classList.remove('hidden');
             });
 
-            // If no beforeinstallprompt after 2 seconds, show manual instructions
-            setTimeout(() => {
-                if (!deferredInstallPrompt && !banner.classList.contains('hidden') === false) {
-                    // Show banner for iOS/other browsers
-                    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-                    const isAndroid = /Android/.test(navigator.userAgent);
-                    if (isIOS || isAndroid || true) { // Show for all
-                        banner.classList.remove('hidden');
-                    }
-                }
-            }, 2000);
+            //  Qui c'era un secondo timer che non faceva nulla: la sua
+            //  condizione era "!x === false", due negazioni che si
+            //  annullano, cioe' "se il banner e' GIA' nascosto", e
+            //  dentro aveva "if (isIOS || isAndroid || true)", dove il
+            //  "|| true" rendeva inutili i due controlli davanti.
+            //  Il banner compariva lo stesso grazie al timer in fondo,
+            //  quindi il guasto non si vedeva. Tolto: il lavoro lo fa
+            //  quello sotto, che e' corretto.
 
             // Install button click
             installBtn.addEventListener('click', async () => {
@@ -955,20 +952,58 @@
 
             // Show banner after a short delay
             setTimeout(() => {
-                if (!window.matchMedia('(display-mode: standalone)').matches) {
+                //  navigator.standalone e' l'unico modo su iOS di sapere
+                //  se la pagina gira dalla schermata Home: iOS non
+                //  risponde a display-mode. Senza, chi l'ha gia'
+                //  installata su iPhone si rivede l'invito a installarla.
+                const gia = window.matchMedia('(display-mode: standalone)').matches ||
+                            window.navigator.standalone === true;
+                if (!gia) {
+                    //  Su iPhone questo pulsante NON installa: Safari non
+                    //  lo permette a una pagina. Apre le istruzioni. Dirlo
+                    //  nel testo, se no si tocca e "non succede niente".
+                    if (isIOSdevice()) {
+                        const t = document.querySelector('.install-banner-title');
+                        const d = document.querySelector('.install-banner-text');
+                        if (t) t.textContent = 'Aggiungi alla schermata Home';
+                        if (d) d.textContent = 'Tocca per vedere come fare';
+                        if (installBtn) installBtn.textContent = 'Come fare';
+                    }
                     banner.classList.remove('hidden');
                 }
             }, 3000);
+        }
+
+        //  Un solo posto che sa riconoscere iPhone e iPad, usato sia
+        //  dal banner sia dalle istruzioni: due copie divergono.
+        function isIOSdevice() {
+            const ua = navigator.userAgent;
+            return /iPad|iPhone|iPod/.test(ua) ||
+                   (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
         }
 
         function showInstallModal() {
             const modal = document.getElementById('install-modal');
             const stepsList = document.getElementById('install-steps');
 
-            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-            const isSafari = /Safari/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent);
-            const isChrome = /Chrome/.test(navigator.userAgent);
-            const isAndroid = /Android/.test(navigator.userAgent);
+            const ua = navigator.userAgent;
+            //  iPad dal 2019 si dichiara "Macintosh": si riconosce
+            //  perche' e' l'unico Mac con lo schermo tattile.
+            const isIOS = isIOSdevice();
+            //  Su iPhone OGNI browser usa il motore di Safari, ma solo
+            //  Safari sa installare. Gli altri si firmano con una sigla
+            //  propria PRIMA di "Safari": CriOS = Chrome, FxiOS =
+            //  Firefox, EdgiOS = Edge, OPT = Opera.
+            //
+            //  Il controllo era !/Chrome/: Chrome su iPhone non scrive
+            //  mai "Chrome", scrive "CriOS", quindi passava per Safari
+            //  e si vedeva "tocca Condividi" -- che li' non installa
+            //  nulla. L'avviso di passare a Safari non compariva mai.
+            //  (misurato il 9 dicembre 2026)
+            const altroSuIOS = /CriOS|FxiOS|EdgiOS|OPT\/|YaBrowser|DuckDuckGo/.test(ua);
+            const isSafari = /Safari/.test(ua) && !/Chrome|Chromium/.test(ua) && !altroSuIOS;
+            const isChrome = /Chrome|CriOS/.test(ua);
+            const isAndroid = /Android/.test(ua);
 
             // SVG icons for install instructions (inline for offline support)
             const iconShare = '<span class="install-step-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg></span>';
