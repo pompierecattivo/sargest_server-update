@@ -1,14 +1,15 @@
 {
-    "versione":  "3.1.3",
+    "versione":  "3.1.4",
     "url":  "https://github.com/pompierecattivo/sargest_server-update/releases/latest/download/SargestServer.exe",
     "note":  [
-                 "**L'app SARGest Scanner accredita dal telefono.** Si collega al computer una volta sola, inquadrando un codice, e da li' legge i QR di chi arriva e lo registra direttamente nella ricerca in uso. Prima il telefono leggeva e basta, e la conferma restava al computer: ora chi sta al cancello fa tutto da li'.",
-                 "**Il telefono non puo' scrivere nella ricerca sbagliata.** Se sul computer si cambia la ricerca in uso mentre il telefono e' aperto, l'app se ne accorge, lo dice e chiede conferma invece di continuare zitta. E il programma accetta gli accreditamenti dal telefono SOLO nella ricerca che e' davvero in uso in quel momento.",
-                 "**L'avviso sui doppioni dice anche perche'.** Quando due persone hanno lo stesso numero, l'avviso spiega cosa cambia nei nomi: se e' una lettera sola (FERRARO / FERRERO) probabilmente e' un refuso su qualcuno gia' dentro; se i nomi sono diversi puo' essere un numero di famiglia, cioe' due persone davvero. Prima diceva solo \"Telefono identico\" e il dato piu' utile non arrivava sullo schermo di nessuno.",
-                 "Il controllo sui doppioni dei mezzi non segnala piu' come uguali gli esemplari numerati dello stesso tipo: \"Fuoristrada 1\" e \"Fuoristrada 2\" sono due mezzi, e ora li tratta cosi'.",
-                 "Il tasto per collegare un telefono si vede che e' un tasto. Era una scritta uguale alle altre, e nessuno ci pensava a premerla.",
-                 "La finestra col codice da inquadrare si chiude da sola appena il telefono si e' collegato, invece di continuare il conto alla rovescia a vuoto.",
-                 "Il QR per registrarsi dal telefono porta all'indirizzo giusto del computer anche quando la rete cambia: prima in certi casi indicava un indirizzo che il telefono non sapeva raggiungere.",
-                 "La pagina per registrarsi si installa sul telefono anche da iPhone, con le istruzioni per farlo: Safari non ha il tasto di installazione e serviva spiegarlo. Ogni rilascio della guida ripubblica anche questa pagina, cosi' le due copie non restano indietro una sull'altra."
+                 "**Si vede piu' pagina.** La colonna di sinistra e la testata della ricerca occupavano spazio per cose che non lo meritavano: il nome del sito, lo stato del server ripetuto due volte, quattro riquadri per quattro numeri. Ora i numeri stanno su una riga, versione e stato sono in cima alla colonna e si vedono da ogni schermata, e il cambio tema e' una sola icona. Lo spazio recuperato va dove si lavora: squadre e risorse.",
+                 "**La ricerca in uso si riconosce a colpo d'occhio.** Nella colonna di sinistra ha una fascia propria, col bordo azzurro - rosso quando nessuna ricerca e' in uso, perche' in quel caso gli accreditamenti dal telefono non hanno dove andare.",
+                 "**La pagina della ricerca non ha piu' due barre di scorrimento.** L'area delle squadre si misura da sola invece di avere un'altezza decisa a tavolino: non dipende piu' dallo zoom del browser, dalla lunghezza della descrizione o dai pannelli aperti.",
+                 "**La mappa apre la ricerca giusta.** Entrando senza indicazioni mostrava la prima ricerca aperta dell'elenco, che poteva non essere quella in uso: ora mostra quella in uso. La voce \"Operazioni\" esce dal menu, dove non sapeva quale ricerca aprire; alla mappa si arriva dal pulsante \"Mappa\", che la ricerca la sa.",
+                 "**Le zone puntiformi si vedono.** Sulla mappa piana il nome copriva il punto che doveva indicare; ora gli sta sopra. Sulla mappa in rilievo il pallino attraversava le montagne e spariva dentro il terreno avvicinandosi, e il nome non si leggeva: ora l'altezza del suolo viene misurata davvero, invece di essere stimata.",
+                 "**Il volo verso una zona non finisce sottoterra.** Cliccando una zona nell'elenco, sulla mappa in rilievo la vista poteva atterrare sotto il suolo in montagna. E in rilievo quel volo prima non avveniva affatto.",
+                 "**Si chiede conferma prima di richiamare una squadra dal territorio.** La posizione sul territorio viene cancellata, e non si recupera: prima bastava un clic. Conferma anche quando si sposta una squadra o il Campo Base trascinandoli sulla mappa, perche' un gesto storto non sposti niente senza che nessuno se ne accorga.",
+                 "**Il Campo Base si imposta dove manca.** L'avviso \"la ricerca non ha coordinate del Campo Base\" ora e' un collegamento che porta al modulo gia' aperto, invece di dire soltanto che manca.",
+                 "**La mappa per scegliere la posizione non resta bianca.** Nel modulo della ricerca a volte si apriva vuota."
              ]
 }
