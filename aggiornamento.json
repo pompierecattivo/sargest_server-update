@@ -1,8 +1,14 @@
 {
-    "versione":  "3.1.2",
+    "versione":  "3.1.3",
     "url":  "https://github.com/pompierecattivo/sargest_server-update/releases/latest/download/SargestServer.exe",
     "note":  [
-                 "Eliminando un gruppo, le sue squadre non spariscono piu'. Restavano nei dati ma non si vedevano da nessuna parte: il contatore diceva quante erano e l'elenco era vuoto. Ora tornano fra le squadre senza gruppo, come l'avviso promette.",
-                 "Le squadre gia' sparite in questo modo ricompaiono da sole aggiornando: non serve rifarle ne' sistemare niente a mano."
+                 "**L'app SARGest Scanner accredita dal telefono.** Si collega al computer una volta sola, inquadrando un codice, e da li' legge i QR di chi arriva e lo registra direttamente nella ricerca in uso. Prima il telefono leggeva e basta, e la conferma restava al computer: ora chi sta al cancello fa tutto da li'.",
+                 "**Il telefono non puo' scrivere nella ricerca sbagliata.** Se sul computer si cambia la ricerca in uso mentre il telefono e' aperto, l'app se ne accorge, lo dice e chiede conferma invece di continuare zitta. E il programma accetta gli accreditamenti dal telefono SOLO nella ricerca che e' davvero in uso in quel momento.",
+                 "**L'avviso sui doppioni dice anche perche'.** Quando due persone hanno lo stesso numero, l'avviso spiega cosa cambia nei nomi: se e' una lettera sola (FERRARO / FERRERO) probabilmente e' un refuso su qualcuno gia' dentro; se i nomi sono diversi puo' essere un numero di famiglia, cioe' due persone davvero. Prima diceva solo \"Telefono identico\" e il dato piu' utile non arrivava sullo schermo di nessuno.",
+                 "Il controllo sui doppioni dei mezzi non segnala piu' come uguali gli esemplari numerati dello stesso tipo: \"Fuoristrada 1\" e \"Fuoristrada 2\" sono due mezzi, e ora li tratta cosi'.",
+                 "Il tasto per collegare un telefono si vede che e' un tasto. Era una scritta uguale alle altre, e nessuno ci pensava a premerla.",
+                 "La finestra col codice da inquadrare si chiude da sola appena il telefono si e' collegato, invece di continuare il conto alla rovescia a vuoto.",
+                 "Il QR per registrarsi dal telefono porta all'indirizzo giusto del computer anche quando la rete cambia: prima in certi casi indicava un indirizzo che il telefono non sapeva raggiungere.",
+                 "La pagina per registrarsi si installa sul telefono anche da iPhone, con le istruzioni per farlo: Safari non ha il tasto di installazione e serviva spiegarlo. Ogni rilascio della guida ripubblica anche questa pagina, cosi' le due copie non restano indietro una sull'altra."
              ]
 }
