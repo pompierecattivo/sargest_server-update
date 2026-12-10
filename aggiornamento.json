@@ -1,22 +1,9 @@
 {
-    "versione":  "3.1.5",
+    "versione":  "3.1.6",
     "url":  "https://github.com/pompierecattivo/sargest_server-update/releases/latest/download/SargestServer.exe",
     "note":  [
-                 "**Gli accoppiamenti Sardroid guardavano la ricerca sbagliata.** La pagina mostrava le persone, le squadre e i mezzi della prima ricerca aperta dell'elenco, mentre il programma scriveva gli accoppiamenti dentro quella IN USO. Con piu' ricerche aperte le tendine risultavano vuote o elencavano soggetti di un'altra ricerca. Ora la pagina e il programma guardano la stessa.",
-                 "**I dispositivi spariti non bloccano piu' nessuno.** Un telefono che non si fa piu' vedere lasciava la sua squadra occupata: la pagina diceva \"gia' impegnata\" senza mostrare da chi, e non c'era nessun modo di liberarla. Ora quei legami compaiono in un riquadro a parte, ciascuno col suo pulsante per scioglierlo.",
-                 "**Il soggetto da abbinare si cerca scrivendo.** Con molte persone in ricerca l'elenco a discesa era lungo da scorrere: si digita il nome e le voci si restringono.",
-                 "**Si puo' provare il collegamento a Sardroid prima di salvarlo.** Un pulsante bussa con l'indirizzo, la porta e la password scritti nei campi, senza salvarli e senza accendere il collegamento: se la porta e' sbagliata, salvarla significherebbe sovrascrivere quella buona. Dice se Sardroid risponde, se ha rifiutato la password e se l'ospite ha il permesso di vedere i dispositivi.",
-                 "**La configurazione di Sardroid ha una sua scheda nelle Impostazioni.** Indirizzo, porta e password si impostano una volta per computer e valgono per tutte le ricerche; gli accoppiamenti nascono e muoiono con la singola ricerca. Stavano nella stessa pagina, col gesto di ogni giorno sotto quello che si fa una volta sola. Ora la pagina Sardroid mostra lo stato del collegamento e gli accoppiamenti, e dice dentro quale ricerca si sta accoppiando.",
-                 "**Molti pulsanti erano senza sfondo.** Trentadue pulsanti sparsi fra Sardroid, Impostazioni, Diario e Obiettivi usavano un nome di stile che non esisteva, e si vedevano come semplice testo.",
-                 "**La zona puntiforme si vede di nuovo.** Sulla mappa piana il nome della zona copriva il punto; ora gli sta sopra.",
-                 "**Nella mappa in rilievo le zone non affondano piu' nel terreno.** Punto e nome stavano a un'altezza fissa sopra un suolo che si fa piu' dettagliato mentre ci si avvicina: in montagna il terreno li raggiungeva e li inghiottiva. Ora l'altezza si misura sul terreno vero.",
-                 "**Il volo verso una zona non atterra piu' sottoterra.** La quota era contata dal livello del mare: su una zona in quota la telecamera finiva dentro la montagna.",
-                 "**Cliccando una zona nell'elenco, anche la mappa in rilievo ci vola.** Prima funzionava solo sulla mappa piana.",
-                 "**Si chiede conferma prima di richiamare una squadra dal territorio.** La posizione sul territorio veniva cancellata subito, senza chiedere niente.",
-                 "**Si chiede conferma dopo aver trascinato una squadra o il Campo Base sulla mappa.** Uno spostamento involontario si annulla e il segnaposto torna dov'era. Per il Campo Base conta di piu': da li' si misurano le distanze di tutta la ricerca.",
-                 "**L'avviso del Campo Base mancante porta dove si imposta.** Prima diceva soltanto che mancava.",
-                 "**La mappa per scegliere un punto non resta piu' vuota.** Nella finestra di modifica della ricerca compariva un riquadro grigio al posto della mappa.",
-                 "**La voce Operazioni esce dal menu.** Ci si arriva dai pulsanti Mappa, che portano sempre alla ricerca giusta, e la pagina ora si chiama Mappa come il pulsante da cui si apre.",
-                 "**Sparisce lo stato del server dalla pagina iniziale.** E' sempre visibile in cima alla colonna di sinistra, da ogni schermata."
+                 "**Si vede sempre con che livello si sta lavorando.** In cima alla colonna di sinistra, sotto il numero di versione, compare il livello d'accesso - <em>Admin</em> o <em>User</em> - e se si sta guardando dal computer dove gira il programma oppure da un altro in rete. Il programma cambia faccia a seconda di chi e' entrato, e prima l'unico modo di saperlo era accorgersi di cosa mancava: un'assenza non si nota.",
+                 "**Lo Scanner si usa anche da un altro computer.** Collegare un telefono era riservato alla macchina dove gira SARGest, e chi coordinava da un tablet in piazzale non poteva farlo. Ora possono amministratore e operatore da qualunque postazione. L'ospite no, come prima.",
+                 "**L'Autoregistrazione si apre da qualunque postazione.** Il QR che i volontari inquadrano per registrarsi da soli si mostra o si stampa dove arriva la gente, e chi lo mostra non sempre e' al banco."
              ]
 }
