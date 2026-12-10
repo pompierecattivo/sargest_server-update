@@ -1,9 +1,10 @@
 {
-    "versione":  "3.1.6",
+    "versione":  "3.1.7",
     "url":  "https://github.com/pompierecattivo/sargest_server-update/releases/latest/download/SargestServer.exe",
     "note":  [
-                 "**Si vede sempre con che livello si sta lavorando.** In cima alla colonna di sinistra, sotto il numero di versione, compare il livello d'accesso - <em>Admin</em> o <em>User</em> - e se si sta guardando dal computer dove gira il programma oppure da un altro in rete. Il programma cambia faccia a seconda di chi e' entrato, e prima l'unico modo di saperlo era accorgersi di cosa mancava: un'assenza non si nota.",
-                 "**Lo Scanner si usa anche da un altro computer.** Collegare un telefono era riservato alla macchina dove gira SARGest, e chi coordinava da un tablet in piazzale non poteva farlo. Ora possono amministratore e operatore da qualunque postazione. L'ospite no, come prima.",
-                 "**L'Autoregistrazione si apre da qualunque postazione.** Il QR che i volontari inquadrano per registrarsi da soli si mostra o si stampa dove arriva la gente, e chi lo mostra non sempre e' al banco."
+                 "**Nel menu a sinistra c'e' l'ora.** Una riga sotto l'alba e il tramonto, che scorre coi secondi. E' l'ora del <em>server</em>, cioe' della macchina dove gira il programma, non del computer da cui si guarda: e' la stessa con cui vengono registrati il diario, gli orari di schieramento e gli accreditamenti dal telefono. Da una postazione in rete con l'orologio sfasato, un'ora presa dal computer locale e il diario direbbero cose diverse, e il diario e' l'atto della ricerca. L'ora si vede sempre, anche quando la sessione non ha ancora le coordinate del Campo Base - a differenza dell'alba e del tramonto, che senza quelle non si possono calcolare. Se il server non risponde l'ora sparisce, invece di continuare a scorrere sembrando giusta.",
+                 "**I gruppi si possono modificare.** Nella pagina della sessione, accanto a ogni gruppo di squadre c'e' ora la matita per cambiargli nome e colore. Prima si poteva soltanto crearlo ed eliminarlo: per correggere un nome scritto male bisognava cancellare il gruppo - perdendo l'appartenenza di tutte le sue squadre - e rifarlo da capo.",
+                 "**Il colore del gruppo si sceglie.** Alla creazione e alla modifica, come per le squadre, con l'anteprima del nome nel colore scelto. Prima tutti i gruppi nascevano dello stesso azzurro e non c'era modo di distinguerli a colpo d'occhio.",
+                 "**Il cestino al posto della x.** I pulsanti per eliminare una squadra, una persona, un mezzo o un gruppo portavano una <em>x</em> minuscola, poco riconoscibile accanto alla matita della modifica. Ora portano il cestino, lo stesso simbolo che il programma usa gia' nella Mappa."
              ]
 }
