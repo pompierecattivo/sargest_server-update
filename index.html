@@ -840,7 +840,28 @@
             <div class="modal-body">
                 <p id="qr-profile-name" style="text-align: center; margin-bottom: 1rem; color: #90a4ae;"></p>
                 <div class="qr-container" style="background:#ffffff !important;background-color:#ffffff !important;color-scheme:only light !important;" data-theme="light">
+                    <!--  IL MARCHIO STA FUORI DA #qr-canvas, E NON PER VEZZO.
+                          Dentro #qr-canvas vive un MutationObserver che
+                          rimuove ogni <img> aggiunto, e poco dopo un ciclo
+                          JavaScript forza il fondo bianco su TUTTI i figli:
+                          un marchio messo la' dentro verrebbe ritoccato o
+                          rimosso da codice scritto per un altro scopo.
+                          Qui fuori il JavaScript non lo tocca. Il CSS si':
+                          la regola @media (prefers-color-scheme: dark) piu'
+                          su colpisce '.qr-container *', quindi anche questi
+                          due div, e gli impone il fondo bianco. Va bene cosi'
+                          -- e' il fondo che si vuole -- ma il colore del
+                          TESTO non lo impone: i grigi qui sotto restano, e
+                          su bianco si leggono. Se un giorno quella regola
+                          imponesse anche 'color', questo marchio sparirebbe
+                          senza che nessuno tocchi queste righe.
+                          Nemmeno DENTRO il quadrato del codice: il QR e'
+                          generato con correctLevel M (~15% di ridondanza) e
+                          coprire dei moduli al centro richiede H (~30%).
+                          Sopra e sotto si legge sempre e non costa un modulo. -->
+                    <div style="font:700 0.95rem/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;color:#37474f;letter-spacing:0.02em;margin-bottom:0.45rem;">SARGest</div>
                     <div id="qr-canvas" style="display:inline-block;background:#ffffff !important;background-color:#ffffff !important;color-scheme:only light !important;"></div>
+                    <div style="font:400 0.78rem/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;color:#78909c;margin-top:0.35rem;">sardroid.it</div>
                     <img id="qr-image" alt="QR Code" style="max-width:280px;display:none;">
                     <div id="qr-loading" style="padding:2rem;color:#666;">Generazione QR...</div>
                     <div id="qr-error" style="display:none;padding:2rem;color:#ef5350;"></div>
