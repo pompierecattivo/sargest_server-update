@@ -23,7 +23,7 @@
  *  vecchia. E' l'unica manutenzione che questo file richiede.
  */
 
-const VERSIONE = 'sargest-registrazione-v3';
+const VERSIONE = 'sargest-registrazione-v4';
 
 /*  I file da tenere da parte. Percorsi RELATIVI: lo stesso file deve
  *  valere sia servito da SARGest sotto /register/ sia da GitHub Pages

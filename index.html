@@ -424,21 +424,16 @@
             display: block !important;
         }
 
-        /*  L'IMMAGINE SI MOSTRA, IL CANVAS NO.
-         *  Era il contrario; e' cambiato il 12 dicembre 2026 perche' il
-         *  forced dark di Android inverte i <canvas> e non le <img>, e
-         *  nell'app installata sulla schermata Home il QR usciva bianco
-         *  su nero. Nessun !important qui: il JavaScript decide quale
-         *  dei due mostrare, e con !important non potrebbe piu' tornare
-         *  al canvas quando l'immagine non viene fuori.  */
+        /* qrcodejs creates both canvas AND img - hide img to avoid duplicate */
         #qr-canvas img {
-            background: #ffffff;
-            background-color: #ffffff;
-            max-width: 100%;
+            display: none !important;
         }
 
         /* Force light mode for QR section regardless of system preference */
         @media (prefers-color-scheme: dark) {
+            #qr-canvas img {
+                display: none !important;
+            }
             .qr-container,
             .qr-container *,
             #qr-canvas,
@@ -1385,26 +1380,20 @@
                     container.setAttribute('data-theme', 'light');
                 }
 
-                //  SI MOSTRA L'IMMAGINE, NON IL CANVAS: e' una scelta,
-                //  e la ragione e' misurata sul campo il 12 dicembre 2026.
-                //  Aperta in Chrome la pagina mostrava il QR nero su
-                //  bianco; aperta dall'APP INSTALLATA sulla schermata
-                //  Home (WebAPK) lo mostrava INVERTITO, bianco su nero,
-                //  e certe fotocamere non leggono un QR invertito.
-                //  Non e' il CSS a perdere: la pagina impone gia'
-                //  'background:#ffffff !important' in quattro punti,
-                //  'filter:none', 'forced-color-adjust:none' e
-                //  'color-scheme:only light'. Un !important che non vince
-                //  vuol dire che qualcuno ridipinge DOPO il CSS: e' il
-                //  forced dark di Android, che inverte i <canvas> ma
-                //  NON tocca le <img>.
-                //  qrcodejs genera gia' tutti e due. Prima si teneva il
-                //  canvas e si buttava l'immagine; ora si fa l'opposto.
-                //  Il canvas resta come ripiego se l'immagine non c'e'.
-                //
-                //  L'osservatore qui sotto RIMUOVEVA ogni <img> aggiunta:
-                //  lasciandolo, cancellerebbe proprio cio' che vogliamo
-                //  mostrare. Resta disattivato apposta.
+                // MutationObserver to remove img elements as soon as they are added
+                var observer = new MutationObserver(function(mutations) {
+                    mutations.forEach(function(mutation) {
+                        mutation.addedNodes.forEach(function(node) {
+                            if (node.tagName === 'IMG') {
+                                console.log('Removing duplicate img element');
+                                node.remove();
+                            }
+                        });
+                    });
+                });
+                observer.observe(qrCanvas, { childList: true, subtree: true });
+                // Stop observing after 1 second
+                setTimeout(function() { observer.disconnect(); }, 1000);
 
                 // Use qrcodejs library (constructor-based API)
                 new QRCode(qrCanvas, {
@@ -1416,8 +1405,12 @@
                     correctLevel: QRCode.CorrectLevel.M
                 });
 
-                //  L'immagine NON si rimuove piu': e' quella che si
-                //  mostra. Vedi la nota sopra.
+                // Immediately remove any img elements (qrcodejs creates both canvas and img)
+                var imgToRemove = qrCanvas.querySelector('img');
+                if (imgToRemove) {
+                    console.log('Removing img immediately after QRCode creation');
+                    imgToRemove.remove();
+                }
 
                 // Hide loading after a short delay and ensure white background on generated elements
                 setTimeout(function() {
@@ -1431,28 +1424,18 @@
                     });
                     var innerCanvas = qrCanvas.querySelector('canvas');
                     var innerImg = qrCanvas.querySelector('img');
-                    //  L'IMMAGINE VINCE SUL CANVAS, non il contrario.
-                    //  qrcodejs li produce tutti e due e uno va nascosto,
-                    //  se no il QR si vede doppio. Si tiene l'immagine
-                    //  perche' il forced dark di Android non la inverte;
-                    //  il canvas si'. Vedi la nota piu' su.
-                    //  Il canvas NON si cancella: si nasconde soltanto,
-                    //  cosi' se un giorno l'immagine non venisse fuori
-                    //  (qrcodejs la costruisce da toDataURL, che su un
-                    //  canvas 'sporco' puo' fallire) il ripiego e' li'.
-                    if (innerImg) {
-                        innerImg.style.backgroundColor = '#ffffff';
-                        innerImg.style.background = '#ffffff';
-                        innerImg.style.display = 'block';
-                        innerImg.style.maxWidth = '100%';
-                        if (innerCanvas) {
-                            innerCanvas.style.display = 'none';
-                        }
-                    } else if (innerCanvas) {
-                        //  Ripiego: senza immagine si mostra il canvas,
-                        //  che e' esattamente il comportamento di prima.
+                    // qrcodejs creates both canvas AND img - remove img completely to avoid duplicates
+                    if (innerCanvas) {
                         innerCanvas.style.backgroundColor = '#ffffff';
                         innerCanvas.style.display = 'block';
+                        // Remove the img element completely since canvas is working
+                        if (innerImg) {
+                            innerImg.remove();
+                        }
+                    } else if (innerImg) {
+                        // Fallback: show img only if canvas doesn't exist
+                        innerImg.style.backgroundColor = '#ffffff';
+                        innerImg.style.display = 'block';
                     }
                     console.log('QR generated successfully');
                 }, 100);
