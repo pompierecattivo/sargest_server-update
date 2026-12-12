@@ -322,6 +322,7 @@ table.quadro tbody tr:last-child td { border-bottom: none; }
   <ul class="gesti">
     <li>Tiene l'elenco delle <strong>persone</strong> presenti: nome, telefono, ente di appartenenza.</li>
     <li>Tiene l'elenco dei <strong>mezzi</strong>: veicoli, unita&#768; cinofile, droni, quello che c'&egrave;.</li>
+    <li>Segna chi <strong>risponde</strong> di ogni mezzo: il suo gestore.</li>
     <li>Compone le <strong>squadre</strong> mettendo insieme persone e mezzi, e le schiera sulla mappa.</li>
     <li>Registra i <strong>dispersi</strong>: dati, fotografia, ultimo avvistamento.</li>
     <li>Disegna le <strong>zone</strong> da battere e le assegna.</li>
@@ -329,7 +330,7 @@ table.quadro tbody tr:last-child td { border-bottom: none; }
     <li>Alla fine <strong>esporta tutto</strong>: resta l'atto della ricerca.</li>
   </ul>
 
-    <div class="riquadro"><strong>Una ricerca, un archivio</strong> Ogni ricerca sta in una sessione separata, con un archivio suo. Aprirne una nuova non tocca le altre. Chiuderla non cancella niente: si puo&#768; riaprire. Eliminarla cancella davvero, e quello non si torna indietro.</div>
+    <div class="riquadro"><strong>Il gestore di un mezzo &egrave; chi ne risponde, non chi gli sta accanto</strong> A ogni mezzo si pu&ograve; assegnare una persona come <strong>gestore</strong>: &egrave; chi risponde di quel mezzo e che a fine giornata lo riporta a casa. Non deve essere nella stessa squadra del mezzo, e di solito non lo &egrave;: se un volontario arriva col gommone che il suo comando gli ha affidato, resta lui il gestore del gommone anche quando il gommone viene messo in una squadra dove lui non c'&egrave;. Per questo sganciare un gestore <em>non</em> toglie nessuno dalla squadra: cambia solo chi ne risponde. E un mezzo <strong>senza gestore</strong> &egrave; una situazione normale, non un errore: capita in mezzo a un passaggio di consegne, quando non &egrave; piu&#768; di uno e non &egrave; ancora di un altro. Si riconosce a vista nell'elenco.</div>    <div class="riquadro"><strong>Una ricerca, un archivio</strong> Ogni ricerca sta in una sessione separata, con un archivio suo. Aprirne una nuova non tocca le altre. Chiuderla non cancella niente: si puo&#768; riaprire. Eliminarla cancella davvero, e quello non si torna indietro.</div>
 
   <h3>Dove serve la rete, e dove no</h3>
   <p>Il programma gira sul computer in sala e funziona anche senza Internet: le
@@ -424,10 +425,10 @@ table.quadro tbody tr:last-child td { border-bottom: none; }
       </div>
     </details>
     <details class="ricetta" open>
-      <summary><span class="voglio">Far registrare i volontari col loro telefono<span class="dove-sta">menu &middot; QR Registrazione</span></span><span class="piu">+</span></summary>
+      <summary><span class="voglio">Far registrare i volontari col loro telefono<span class="dove-sta">menu &middot; Autoregistrazione</span></span><span class="piu">+</span></summary>
       <div class="corpo">
         <ol class="gesti">
-        <li>Aprite <strong>QR Registrazione</strong>.</li>
+        <li>Aprite <strong>Autoregistrazione</strong>, in basso nel menu.</li>
         <li>Mostrate il codice QR sullo schermo, o stampatelo e attaccatelo al tavolo.</li>
         <li>Chi arriva lo inquadra col telefono e compila i suoi dati.</li>
         </ol>
@@ -436,11 +437,11 @@ table.quadro tbody tr:last-child td { border-bottom: none; }
       </div>
     </details>
     <details class="ricetta" open>
-      <summary><span class="voglio">Accreditare persone e mezzi col telefono, invece che a mano<span class="dove-sta">menu &middot; Telefono scanner</span></span><span class="piu">+</span></summary>
+      <summary><span class="voglio">Accreditare persone e mezzi col telefono, invece che a mano<span class="dove-sta">menu &middot; Scanner</span></span><span class="piu">+</span></summary>
       <div class="corpo">
         <ol class="gesti">
         <li>Sul telefono serve l&rsquo;app <strong>SARGest Scanner</strong>: si installa una volta per tutte e serve Android. Sta per uscire sul Play Store; fino ad allora la chiedete a chi vi ha dato il programma.</li>
-        <li>Sul computer aprite <strong>Telefono scanner</strong> e premete <strong>Collega un&rsquo;app</strong>: compare un codice QR che vale pochi minuti.</li>
+        <li>Sul computer aprite <strong>Scanner</strong> e premete <strong>Collega un&rsquo;app</strong>: compare un codice QR che vale pochi minuti.</li>
         <li>Sul telefono aprite l&rsquo;app e inquadrate quel codice. Da quel momento i due si conoscono: non si ripete a ogni turno.</li>
         <li>Entrate nella sessione su cui volete lavorare e premete <strong>Metti in uso</strong>: &egrave; l&igrave; che finir&agrave; quello che accreditate.</li>
         <li>Sul telefono premete <strong>Accredita</strong> e inquadrate il QR di chi arriva.</li>
@@ -483,6 +484,42 @@ table.quadro tbody tr:last-child td { border-bottom: none; }
       </div>
     </details>
     <details class="ricetta" open>
+      <summary><span class="voglio">Dire chi risponde di un mezzo<span class="dove-sta">sessione &middot; Risorse</span></span><span class="piu">+</span></summary>
+      <div class="corpo">
+        <ol class="gesti">
+        <li>Trovate il mezzo, nella colonna gialla delle risorse non assegnate oppure dentro la squadra dove sta.</li>
+        <li>Premete <strong>Assegna</strong> se non ha ancora un gestore, <strong>Cambia</strong> se ne ha gi&agrave; uno.</li>
+        <li>Scegliete la persona dall'elenco.</li>
+        </ol>
+        <div class="esito-r"><strong>Cosa vedete dopo</strong> Il nome del gestore compare sotto quello del mezzo, in viola. Da quel momento si sa a chi chiedere conto di quel mezzo, anche se &egrave; in una squadra diversa dalla sua.</div>
+      <p class="nota">Si pu&ograve; fare anche dal telefono, con l'app SARGest Scanner: <em>Accoppia risorse</em>. Se due persone lo fanno nello stesso momento sullo stesso mezzo, la seconda viene avvisata di chi l'ha preso invece di sovrascrivere in silenzio.</p>
+      </div>
+    </details>
+    <details class="ricetta" open>
+      <summary><span class="voglio">Togliere il gestore di un mezzo, anche se il mezzo &egrave; in squadra<span class="dove-sta">sessione &middot; Risorse</span></span><span class="piu">+</span></summary>
+      <div class="corpo">
+        <ol class="gesti">
+        <li>Premete <strong>Cambia</strong> sul mezzo.</li>
+        <li>In fondo alla finestra premete <strong>Sgancia</strong>, col nome della persona.</li>
+        </ol>
+        <div class="esito-r"><strong>Cosa vedete dopo</strong> Il mezzo resta esattamente dov'era - nella sua squadra, schierato se era schierato - e nell'elenco si legge <em>Senza gestore</em>. Nessuno viene tolto dalla squadra: cambia solo chi ne risponde.</div>
+      <p class="nota">Fino alla versione 3.1.8 il programma lo vietava, chiedendo di togliere prima il mezzo dalla squadra. Era un divieto sbagliato: il gestore non c'entra con la squadra.</p>
+      </div>
+    </details>
+    <details class="ricetta" open>
+      <summary><span class="voglio">Raggruppare le squadre per settore<span class="dove-sta">sessione &middot; Squadre</span></span><span class="piu">+</span></summary>
+      <div class="corpo">
+        <ol class="gesti">
+        <li>Premete <strong>Nuovo Gruppo</strong>.</li>
+        <li>Dategli un nome che dica la zona: <em>Settore Nord</em>, <em>Versante est</em>.</li>
+        <li>Scegliete un colore: serve a distinguerlo a vista nell'elenco e sulla mappa.</li>
+        <li>Assegnate le squadre al gruppo.</li>
+        </ol>
+        <div class="esito-r"><strong>Cosa vedete dopo</strong> Le squadre si vedono raccolte per settore invece che in un elenco unico. Con quattro squadre non cambia niente; con quindici &egrave; la differenza fra sapere e cercare.</div>
+      <p class="nota">Il nome e il colore di un gruppo si cambiano dopo, con la matita accanto al nome: non serve cancellarlo e rifarlo.</p>
+      </div>
+    </details>
+    <details class="ricetta" open>
       <summary><span class="voglio">Annotare qualcosa che &egrave; appena accaduto<span class="dove-sta">sessione &middot; Diario</span></span><span class="piu">+</span></summary>
       <div class="corpo">
         <ol class="gesti">
@@ -495,6 +532,31 @@ table.quadro tbody tr:last-child td { border-bottom: none; }
       </div>
     </details>
     <details class="ricetta" open>
+      <summary><span class="voglio">Stampare i cartellini col codice QR<span class="dove-sta">Impostazioni &middot; Crea QR</span></span><span class="piu">+</span></summary>
+      <div class="corpo">
+        <ol class="gesti">
+        <li>Aprite <strong>Impostazioni</strong> e poi la scheda <strong>Crea QR</strong>.</li>
+        <li>Premete <strong>Nuova lista</strong> e dategli un nome: <em>Volontari Rivoli</em>, <em>Mezzi del distaccamento</em>.</li>
+        <li>Aggiungete le voci una per una, persone o mezzi, con gli stessi campi di <em>Aggiungi risorsa</em>.</li>
+        <li>Premete <strong>Genera PDF</strong>.</li>
+        </ol>
+        <div class="esito-r"><strong>Cosa vedete dopo</strong> Si scarica un PDF coi cartellini, tre per riga: ognuno porta il nome, i dati e il codice QR, con <em>SARGest</em> sopra e <em>sardroid.it</em> sotto. Si stampa, si taglia e si distribuisce: chi ha il cartellino si fa accreditare mostrandolo, senza digitare niente.</div>
+      <p class="nota">Le liste non appartengono a nessuna ricerca: restano su questo computer e valgono per tutte. Si preparano con calma prima, non la sera stessa. Accanto al nome di ogni lista ci sono le icone per rinominarla, <strong>duplicarla</strong> - utile per farne una variante senza ribattere tutto - esportarla in un file o eliminarla.</p>
+      </div>
+    </details>
+    <details class="ricetta" open>
+      <summary><span class="voglio">Fare i cartellini di chi &egrave; gi&agrave; in una ricerca<span class="dove-sta">sessione &middot; Risorse</span></span><span class="piu">+</span></summary>
+      <div class="corpo">
+        <ol class="gesti">
+        <li>Dentro la sessione, in fondo alla colonna gialla delle risorse non assegnate, premete <strong>Crea lista QR</strong>.</li>
+        <li>Controllate il nome proposto, che &egrave; quello della ricerca.</li>
+        <li>Premete <strong>Crea</strong>.</li>
+        </ol>
+        <div class="esito-r"><strong>Cosa vedete dopo</strong> Tutte le persone e tutti i mezzi della ricerca finiscono in una lista nuova in <em>Impostazioni &middot; Crea QR</em>, da cui si stampa il PDF. Serve quando la gente &egrave; gi&agrave; stata accreditata e si vuole dare a ognuno il suo cartellino per le volte successive.</div>
+      <p class="nota">Se una lista si chiama gi&agrave; come la ricerca, il programma avvisa prima di crearne una seconda e lascia cambiare nome.</p>
+      </div>
+    </details>
+    <details class="ricetta" open>
       <summary><span class="voglio">Portare fuori tutto a ricerca finita<span class="dove-sta">sessione &middot; Esporta</span></span><span class="piu">+</span></summary>
       <div class="corpo">
         <ol class="gesti">
@@ -503,6 +565,7 @@ table.quadro tbody tr:last-child td { border-bottom: none; }
         <li>Mettete via il file, insieme al resto della documentazione.</li>
         </ol>
         <div class="esito-r"><strong>Cosa vedete dopo</strong> Un archivio con dentro l'intera ricerca: chi c'era, squadre, mezzi, zone, diario con gli orari. Si riapre su un altro SARGest con <strong>Importa</strong>.</div>
+      <p class="nota">Accanto c'&egrave; <strong>Excel</strong>, che fa una cosa diversa: un foglio di calcolo con l'elenco degli accreditamenti, da stampare o allegare a un rapporto. L'archivio serve al programma, il foglio serve alle persone.</p>
       </div>
     </details>
     <details class="ricetta" open>
@@ -545,7 +608,8 @@ table.quadro tbody tr:last-child td { border-bottom: none; }
   <section class="pannello" role="tabpanel" id="p-schermate" hidden>
 
   <h2>Le schermate</h2>
-  <p class="intro-sez">Otto posti, e quando si va in ognuno.</p>
+  <p class="intro-sez">Cinque voci di menu, e tre posti dove si finisce
+  senza premerle.</p>
 
   <div class="avvolgi">
   <table class="quadro">
@@ -553,17 +617,17 @@ table.quadro tbody tr:last-child td { border-bottom: none; }
     <tbody>
       <tr><td><strong>Dashboard</strong></td><td class="luogo">quando si apre il programma</td><td>Il quadro d'insieme: quante sessioni sono in corso, quante persone e squadre ci sono. Da qui si apre una sessione nuova o si entra in una esistente.</td></tr>
       <tr><td><strong>Sessioni</strong></td><td class="luogo">per passare da una sessione all'altra</td><td>L'elenco di tutte le sessioni, aperte e chiuse. Si chiude, si riapre, si esporta, si elimina. Con due ricerche in corso nella stessa notte, questa &egrave; la schermata su cui si vive.</td></tr>
-      <tr><td><strong>Telefono scanner</strong></td><td class="luogo">quando si accredita in molti</td><td>Collega l&rsquo;app <strong>SARGest Scanner</strong> a questo computer: mostra un codice da inquadrare una volta sola. Da quel momento il telefono accredita da s&eacute; chi arriva, nella sessione in uso.</td></tr>
+      <tr><td><strong>Scanner</strong></td><td class="luogo">quando si accredita in molti</td><td>Collega l&rsquo;app <strong>SARGest Scanner</strong> a questo computer: mostra un codice da inquadrare una volta sola. Da quel momento il telefono accredita da s&eacute; chi arriva, nella sessione in uso.</td></tr>
       <tr><td><strong>Sardroid</strong></td><td class="luogo">se si usano le posizioni reali</td><td>Abbina i telefoni visti da <strong>Sardroid</strong> alle persone, alle squadre e ai mezzi della sessione in uso, e dice se il collegamento regge. Gli abbinamenti valgono per quella sessione e finiscono con lei.</td></tr>
       <tr><td><strong>Dentro una ricerca</strong></td><td class="luogo">il lavoro vero</td><td>Persone, mezzi, squadre, dispersi, zone, diario, mappa. E&#768; dove si passa la serata.</td></tr>
-      <tr><td><strong>QR Registrazione</strong></td><td class="luogo">quando arrivano in molti</td><td>Mostra un codice da inquadrare col telefono: chi arriva si registra da s&egrave;, mentre voi fate altro. Si puo&#768; stampare e attaccare al tavolo.</td></tr>
-      <tr><td><strong>Visualizzazione Ospite</strong></td><td class="luogo">per chi deve solo guardare</td><td>Una vista di sola consultazione: squadre e stato della ricerca, senza nessun pulsante che modifichi. Per chi passa a chiedere come va.</td></tr>
-      <tr><td><strong>Impostazioni</strong></td><td class="luogo">una volta, all'inizio</td><td>Password e ruoli, mappe offline, visuale 3D, aggiornamenti. E la scheda Info, da cui si apre questa guida.</td></tr>
+      <tr><td><strong>Autoregistrazione</strong></td><td class="luogo">quando arrivano in molti</td><td>Mostra un codice da inquadrare col telefono: chi arriva si registra da s&egrave;, mentre voi fate altro. Si puo&#768; stampare e attaccare al tavolo.</td></tr>
+      <tr><td><strong>Vista dell&rsquo;ospite</strong></td><td class="luogo">per chi deve solo guardare</td><td>Una vista di sola consultazione: squadre e stato della ricerca, senza nessun pulsante che modifichi. Per chi passa a chiedere come va.</td></tr>
+      <tr><td><strong>Impostazioni</strong></td><td class="luogo">una volta, all'inizio</td><td>Otto schede. <strong>Sicurezza</strong>: password e permessi. <strong>Mappe</strong>: mappe da portare offline e visuale 3D. <strong>Sardroid</strong>: il collegamento alle posizioni reali. <strong>Crea QR</strong>: i cartellini da stampare. <strong>Aggiornamenti</strong>, <strong>IA</strong>, <strong>Sistema</strong>, e <strong>Info</strong> da cui si apre questa guida.</td></tr>
     </tbody>
   </table>
   </div>
 
-    <div class="riquadro"><strong>Aperta non vuol dire in uso</strong> Sono due cose diverse e si somigliano abbastanza da confondere. <strong>Aperta</strong> vuol dire che la sessione non &egrave; stata chiusa: di aperte ce ne possono essere quante volete, e ci si entra liberamente. <strong>In uso</strong> &egrave; una sola, ed &egrave; quella dove finiscono le letture del telefono scanner. Il nome sta nel menu a sinistra, sotto il titolo, su ogni schermata; nell'elenco delle sessioni quella in uso ha il fondo viola, e le chiuse il fondo grigio. Entrare in una sessione non la mette in uso - ci vuole il pulsante, e una conferma.</div>    <div class="riquadro"><strong>Il piede del menu</strong> In basso nel menu, dal computer dove gira il server, c'&egrave; il pulsante di spegnimento. Da un altro dispositivo non compare: quello &egrave; voluto.</div>
+    <div class="riquadro"><strong>Aperta non vuol dire in uso</strong> Sono due cose diverse e si somigliano abbastanza da confondere. <strong>Aperta</strong> vuol dire che la sessione non &egrave; stata chiusa: di aperte ce ne possono essere quante volete, e ci si entra liberamente. <strong>In uso</strong> &egrave; una sola, ed &egrave; quella dove finiscono le letture del telefono scanner. Il nome sta nel menu a sinistra, sotto il titolo, su ogni schermata; nell'elenco delle sessioni quella in uso ha il fondo viola, e le chiuse il fondo grigio. Entrare in una sessione non la mette in uso - ci vuole il pulsante, e una conferma.</div>    <div class="riquadro"><strong>Cosa si legge in cima al menu</strong> Sotto il titolo, accanto al numero di versione, c'&egrave; una targhetta che dice con che permessi state lavorando: <strong>amministratore</strong>, <strong>operatore</strong> oppure <strong>ospite</strong>. Se state lavorando da un altro computer compare anche <strong>da remoto</strong>. Serve a non scoprire per tentativi cosa si pu&ograve; fare: dal computer dove gira il server si &egrave; sempre amministratori, da fuori dipende da come si &egrave; entrati.</div>    <div class="riquadro"><strong>L'orologio e le effemeridi</strong> Sotto le voci di menu c'&egrave; l'ora con i secondi, e quando la ricerca ha un campo base anche l'alba e il tramonto di quel punto. <strong>L'ora &egrave; quella del server</strong>, non del dispositivo da cui guardate: su un tablet con l'orologio sbagliato le due differiscono, e quella che conta per il diario e per i verbali &egrave; la prima. Alba e tramonto servono a decidere quando richiamare le squadre: compaiono soltanto se la sessione ha le coordinate del campo base.</div>    <div class="riquadro"><strong>Il piede del menu</strong> In basso nel menu, dal computer dove gira il server, c'&egrave; il pulsante di spegnimento. Da un altro dispositivo non compare: quello &egrave; voluto. Sopra, <strong>Autoregistrazione</strong>: la pagina col codice QR da mostrare a chi arriva.</div>
   </section>
 
   <section class="pannello" role="tabpanel" id="p-sardroid" hidden>
@@ -901,7 +965,7 @@ table.quadro tbody tr:last-child td { border-bottom: none; }
     <li><strong>Installate l&rsquo;app sul telefono e collegatela</strong>, se
     contate di accreditare col QR. L&rsquo;app si chiama
     <strong>SARGest Scanner</strong>; il collegamento si fa
-    da <em>Telefono scanner</em>.
+    da <em>Scanner</em>.
     Da sapere: il collegamento <strong>finisce ogni volta che il programma si
     riavvia</strong> - &egrave; voluto, e si rif&agrave; in dieci secondi
     inquadrando di nuovo il codice. Provatelo su una persona finta, perch&eacute;
