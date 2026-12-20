@@ -1,7 +1,8 @@
 {
-    "versione":  "3.2.4",
+    "versione":  "3.2.5",
     "url":  "https://github.com/pompierecattivo/sargest_server-update/releases/latest/download/SargestServer.exe",
     "note":  [
-                 "**Nella pagina Scanner c'e' il codice per installare l'app.** Le istruzioni per collegare il telefono cominciavano da \"apri l'app SARGest\": chi non ce l'aveva non trovava da nessuna parte come procurarsela. Adesso in fondo alla pagina, sempre visibile anche scorrendo, c'e' un codice da inquadrare che apre il Play Store alla pagina dell'app."
+                 "**Durante un aggiornamento si vede sempre a che punto e'.** Quando le novita' da leggere erano molte, la barra di avanzamento finiva sotto il bordo della finestra: si premeva Aggiorna e sembrava che non succedesse niente. Adesso la barra sta fissa in fondo alla finestra e resta in vista comunque.",
+                 "**Il controllo degli aggiornamenti chiede sempre la versione piu' recente.** In certi casi il programma poteva ricevere una risposta vecchia di qualche minuto e dire che non c'erano novita' quando invece c'erano."
              ]
 }
