@@ -1,9 +1,7 @@
 {
-    "versione":  "3.2.3",
+    "versione":  "3.2.4",
     "url":  "https://github.com/pompierecattivo/sargest_server-update/releases/latest/download/SargestServer.exe",
     "note":  [
-                 "**La mappa 3D non raddrizza piu' la vista a ogni clic.** Chi aveva inclinato la mappa con il mouse se la vedeva tornare a piombo, come una cartina vista dall'alto, ogni volta che cliccava una squadra, una zona o delle coordinate. Adesso il volo conserva l'angolo e la quota di chi guarda, e sposta soltanto il centro: la squadra finisce al centro dello schermo senza perdere la prospettiva. Vale anche per la mappa della vista ospite, dove il punto finiva addirittura sotto il bordo inferiore.",
-                 "**Nella vista ospite i componenti stanno a sinistra.** Le prime due colonne si sono scambiate di posto: adesso da sinistra ci sono prima le squadre con i loro componenti, poi le schede delle squadre, poi la mappa. Le larghezze non cambiano.",
-                 "**L'aggiornamento adesso si fa in due passi, e l'installazione si vede.** Prima il tasto scaricava e installava di seguito: durante i dieci secondi dell'installazione la finestra sembrava bloccata, senza niente che si muovesse. Adesso, a scaricamento finito, il tasto diventa \"Installa ora\" e aspetta; una volta premuto, la finestra mostra che l'installazione e' in corso con un conto alla rovescia, e la pagina si ricarica da sola quando il programma e' tornato disponibile - non dopo un tempo fisso."
+                 "**Nella pagina Scanner c'e' il codice per installare l'app.** Le istruzioni per collegare il telefono cominciavano da \"apri l'app SARGest\": chi non ce l'aveva non trovava da nessuna parte come procurarsela. Adesso in fondo alla pagina, sempre visibile anche scorrendo, c'e' un codice da inquadrare che apre il Play Store alla pagina dell'app."
              ]
 }
