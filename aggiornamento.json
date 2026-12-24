@@ -1,8 +1,8 @@
 {
-    "versione":  "3.2.5",
+    "versione":  "3.2.6",
     "url":  "https://github.com/pompierecattivo/sargest_server-update/releases/latest/download/SargestServer.exe",
     "note":  [
-                 "**Durante un aggiornamento si vede sempre a che punto e'.** Quando le novita' da leggere erano molte, la barra di avanzamento finiva sotto il bordo della finestra: si premeva Aggiorna e sembrava che non succedesse niente. Adesso la barra sta fissa in fondo alla finestra e resta in vista comunque.",
-                 "**Il controllo degli aggiornamenti chiede sempre la versione piu' recente.** In certi casi il programma poteva ricevere una risposta vecchia di qualche minuto e dire che non c'erano novita' quando invece c'erano."
+                 "**I telefoni collegati si vedono anche lavorando da un altro computer.** Chi entrava in SARGest dalla rete, come amministratore o come operatore, poteva collegare un telefono - l'app diceva che il collegamento era riuscito - ma nella pagina Scanner il telefono non compariva fra quelli collegati, e sembrava che non avesse funzionato niente. Adesso l'elenco si vede, e i telefoni si possono staccare, da qualunque postazione: chi puo' creare il collegamento puo' anche vederlo e toglierlo. Vale sia per l'app SARGest Scanner sia per la riserva via browser. L'ospite resta fuori, come prima.",
+                 "**La pagina Scanner avvisa invece di restare in silenzio.** Quando il server rifiutava una richiesta, la pagina non mostrava niente e si limitava a lasciare l'elenco vuoto: era il motivo per cui il difetto qui sopra sembrava un collegamento non riuscito. Adesso il motivo del rifiuto viene scritto a schermo. Anche staccare un telefono, se non riesce, lo dice invece di far finta di esserci riuscito."
              ]
 }
