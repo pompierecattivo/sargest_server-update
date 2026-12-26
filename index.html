@@ -1011,18 +1011,28 @@
             //  iPad dal 2019 si dichiara "Macintosh": si riconosce
             //  perche' e' l'unico Mac con lo schermo tattile.
             const isIOS = isIOSdevice();
-            //  Su iPhone OGNI browser usa il motore di Safari, ma solo
-            //  Safari sa installare. Gli altri si firmano con una sigla
-            //  propria PRIMA di "Safari": CriOS = Chrome, FxiOS =
-            //  Firefox, EdgiOS = Edge, OPT = Opera.
+            //  SI RICONOSCE SAFARI PER CIO' CHE HA, NON PER CHI NON E'.
             //
-            //  Il controllo era !/Chrome/: Chrome su iPhone non scrive
-            //  mai "Chrome", scrive "CriOS", quindi passava per Safari
-            //  e si vedeva "tocca Condividi" -- che li' non installa
-            //  nulla. L'avviso di passare a Safari non compariva mai.
-            //  (misurato il 9 dicembre 2026)
-            const altroSuIOS = /CriOS|FxiOS|EdgiOS|OPT\/|YaBrowser|DuckDuckGo/.test(ua);
-            const isSafari = /Safari/.test(ua) && !/Chrome|Chromium/.test(ua) && !altroSuIOS;
+            //  Su iPhone ogni browser usa il motore di Safari, ma solo
+            //  Safari sa aggiungere alla schermata Home. Fino al
+            //  26 dicembre 2026 qui c'era l'elenco di chi NON e' Safari:
+            //  CriOS, FxiOS, EdgiOS, OPT, YaBrowser, DuckDuckGo.
+            //  Un elenco scritto a mano tace su chi non ci hanno messo, e
+            //  tace DANDO VERDE: chi non era in lista passava per Safari
+            //  e riceveva "tocca Condividi", voce che nel suo browser non
+            //  c'e'. Mancava l'app Google (si firma GSA), quella con cui
+            //  Lens apre i link inquadrati: il caso piu' comune di tutti.
+            //  (Facebook, Instagram e WhatsApp finivano gia' fra i
+            //  non-Safari, ma solo perche' non scrivono affatto la
+            //  parola "Safari": un caso fortunato, non una regola.)
+            //
+            //  Safari vero scrive sempre "Version/<numero>" prima di
+            //  "Safari"; nessuna app che incorpora il motore lo fa. Cosi'
+            //  un browser mai visto finisce fra i non-Safari e riceve
+            //  l'avviso di passare a Safari, che su iPhone e' sempre un
+            //  buon consiglio. Il difetto cade dalla parte giusta.
+            const isSafari = /Version\/[\d.]+.*Safari/.test(ua) &&
+                             !/Chrome|Chromium|CriOS|FxiOS|EdgiOS|OPT\//.test(ua);
             const isChrome = /Chrome|CriOS/.test(ua);
             const isAndroid = /Android/.test(ua);
 
@@ -1034,12 +1044,21 @@
             let steps = [];
 
             if (isIOS && !isSafari) {
+                //  I PRIMI DUE PUNTI DICEVANO LA STESSA COSA DUE VOLTE
+                //  ("devi usare Safari", "apri in Safari") e nessuno dei
+                //  due diceva COME si fa, che e' il passo dove ci si
+                //  ferma: la pagina e' dentro un'altra app e il tasto
+                //  Condividi di quell'app non offre la schermata Home.
+                //  Il nome e il posto della voce cambiano da app ad app,
+                //  quindi non si promette una posizione: si indica la
+                //  voce da cercare e si da' una via di scorta che
+                //  funziona ovunque, copiare e incollare l'indirizzo.
                 steps = [
-                    { text: '<strong style="color:#e74c3c">Attenzione:</strong> su iPhone/iPad devi usare <strong>Safari</strong>' },
-                    { text: 'Apri questo stesso indirizzo in <strong>Safari</strong>' },
-                    { text: 'Tocca l\'icona ' + iconShare + ' <strong>Condividi</strong> in basso' },
-                    { text: 'Scorri e tocca <strong>"Aggiungi a schermata Home"</strong>' },
-                    { text: 'Tocca <strong>"Aggiungi"</strong> in alto a destra' }
+                    { text: '<strong style="color:#e74c3c">Questa pagina non e\' aperta in Safari.</strong> Su iPhone e iPad solo Safari sa aggiungere alla schermata Home.' },
+                    { text: 'Cercate <strong>"Apri in Safari"</strong> nel menu di questa app ' + iconMenu + ' oppure copiate l\'indirizzo e incollatelo in <strong>Safari</strong>' },
+                    { text: 'Poi, in Safari, toccate l\'icona ' + iconShare + ' <strong>Condividi</strong> in basso' },
+                    { text: 'Scorrete e toccate <strong>"Aggiungi a schermata Home"</strong>' },
+                    { text: 'Toccate <strong>"Aggiungi"</strong> in alto a destra' }
                 ];
             } else if (isIOS) {
                 steps = [
