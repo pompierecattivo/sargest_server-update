@@ -663,6 +663,75 @@
             0%, 100% { opacity: 0; transform: translateX(-50%) translateY(20px); }
             10%, 90% { opacity: 1; transform: translateX(-50%) translateY(0); }
         }
+
+        /*  IL SELETTORE DI LINGUA.
+            Le bandiere sono SVG, non emoji: su Windows le emoji
+            bandiera non vengono rese come bandiere, si vedono solo
+            le due lettere del paese dentro un riquadro. Qui la
+            pagina gira soprattutto su telefono, dove le emoji si
+            vedrebbero, ma la stessa pagina si apre anche da un PC
+            dentro SARGest - e la' sarebbero due lettere. */
+        .lang-switcher {
+            position: relative;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+        .lang-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.35rem 0.6rem;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 8px;
+            color: #b0bec5;
+            font-size: 0.8rem;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .lang-btn:hover { background: rgba(255,255,255,0.12); }
+        .lang-flag {
+            width: 20px;
+            height: 14px;
+            display: inline-block;
+            overflow: hidden;
+            border-radius: 2px;
+            line-height: 0;
+            flex-shrink: 0;
+        }
+        .lang-flag svg { width: 20px; height: 14px; display: block; }
+        .lang-code { font-weight: 600; letter-spacing: 0.03em; }
+        .lang-caret { font-size: 0.55rem; opacity: 0.7; }
+        .lang-menu {
+            position: absolute;
+            top: calc(100% + 0.3rem);
+            left: 50%;
+            transform: translateX(-50%);
+            background: #16222f;
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 10px;
+            padding: 0.25rem;
+            z-index: 60;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+            min-width: 9.5rem;
+        }
+        .lang-menu.hidden { display: none; }
+        .lang-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            width: 100%;
+            padding: 0.45rem 0.6rem;
+            background: none;
+            border: 0;
+            border-radius: 7px;
+            color: #cfd8dc;
+            font-size: 0.85rem;
+            text-align: left;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .lang-item:hover { background: rgba(79,195,247,0.16); color: #e1f5fe; }
     </style>
 </head>
 <body>
@@ -700,13 +769,14 @@
                 </svg>
                 <span>SARGest</span>
             </h1>
-            <p>Registrazione Risorse SAR</p>
+            <p data-i18n="sottotitolo">Registrazione Risorse SAR</p>
+            <div id="lang-switcher" class="lang-switcher"></div>
         </header>
 
         <!-- Privacy Disclaimer -->
         <div class="privacy-disclaimer">
             <span class="privacy-disclaimer-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg></span>
-            <span class="privacy-disclaimer-text">
+            <span class="privacy-disclaimer-text" data-i18n="privacy">
                 I dati restano salvati <strong>solo su questo dispositivo</strong> e non vengono inviati a nessun server.
             </span>
         </div>
@@ -715,10 +785,10 @@
         <div id="install-banner" class="install-banner hidden">
             <span class="install-banner-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14zm-1-6h-3V8h-2v5H8l4 4 4-4z"/></svg></span>
             <div class="install-banner-content">
-                <div class="install-banner-title">Installa l'app</div>
-                <div class="install-banner-text">Accesso rapido dalla home</div>
+                <div class="install-banner-title" data-i18n="installa_app">Installa l'app</div>
+                <div class="install-banner-text" data-i18n="installa_sotto">Accesso rapido dalla home</div>
             </div>
-            <button id="install-btn" class="install-banner-btn">Installa</button>
+            <button id="install-btn" class="install-banner-btn" data-i18n="installa">Installa</button>
             <button id="install-close" class="install-banner-close">&times;</button>
         </div>
 
@@ -737,16 +807,16 @@
 
         <!-- Tab Navigation -->
         <div class="tabs">
-            <button class="tab active" data-tab="profiles">I Miei Profili</button>
-            <button class="tab" data-tab="new">Nuovo Profilo</button>
+            <button class="tab active" data-tab="profiles" data-i18n="miei_profili">I Miei Profili</button>
+            <button class="tab" data-tab="new" data-i18n="nuovo_profilo">Nuovo Profilo</button>
         </div>
 
         <!-- Profiles Tab -->
         <div id="profiles-tab" class="tab-content">
             <div class="card">
-                <h2>Profili Salvati</h2>
+                <h2 data-i18n="profili_salvati">Profili Salvati</h2>
                 <div id="profiles-list" class="profiles-list">
-                    <div class="empty-state">
+                    <div class="empty-state" data-i18n="nessun_profilo">
                         Nessun profilo salvato.<br>
                         Crea il tuo primo profilo!
                     </div>
@@ -757,68 +827,68 @@
         <!-- New Profile Tab -->
         <div id="new-tab" class="tab-content hidden">
             <div class="card">
-                <h2>Tipo Risorsa</h2>
+                <h2 data-i18n="tipo_risorsa">Tipo Risorsa</h2>
                 <div class="tabs" style="margin-bottom: 0;">
-                    <button class="tab active" data-type="person">Persona</button>
-                    <button class="tab" data-type="support">Mezzo/Apparato</button>
+                    <button class="tab active" data-type="person" data-i18n="persona">Persona</button>
+                    <button class="tab" data-type="support" data-i18n="mezzo_apparato">Mezzo/Apparato</button>
                 </div>
             </div>
 
             <!-- Person Form -->
             <div id="person-form" class="card">
-                <h2>Dati Persona</h2>
+                <h2 data-i18n="dati_persona">Dati Persona</h2>
                 <div class="form-group">
-                    <label>Nome e Cognome *</label>
+                    <label data-i18n="nome_cognome">Nome e Cognome *</label>
                     <input type="text" id="person-name" placeholder="Mario Rossi" required>
                 </div>
                 <div class="form-group">
-                    <label>Telefono</label>
+                    <label data-i18n="telefono">Telefono</label>
                     <input type="tel" id="person-phone" placeholder="+39 333 1234567">
                 </div>
                 <div class="form-group">
-                    <label>Organizzazione</label>
-                    <input type="text" id="person-org" placeholder="Es. Soccorso Alpino, Protezione Civile">
+                    <label data-i18n="organizzazione">Organizzazione</label>
+                    <input type="text" id="person-org" data-i18n-ph="ph_organizzazione" placeholder="Es. Soccorso Alpino, Protezione Civile">
                 </div>
                 <div class="form-group">
-                    <label>Ruolo/Qualifica</label>
-                    <input type="text" id="person-role" placeholder="Es. Tecnico, Medico, Cinofilo">
+                    <label data-i18n="ruolo">Ruolo/Qualifica</label>
+                    <input type="text" id="person-role" data-i18n-ph="ph_ruolo" placeholder="Es. Tecnico, Medico, Cinofilo">
                 </div>
                 <div class="form-group">
-                    <label>Note</label>
-                    <textarea id="person-notes" rows="2" placeholder="Altre informazioni utili..."></textarea>
+                    <label data-i18n="note">Note</label>
+                    <textarea id="person-notes" rows="2" data-i18n-ph="ph_note" placeholder="Altre informazioni utili..."></textarea>
                 </div>
-                <button class="btn btn-primary" onclick="saveProfile('person')">Salva Profilo</button>
+                <button class="btn btn-primary" onclick="saveProfile('person')" data-i18n="salva_profilo">Salva Profilo</button>
             </div>
 
             <!-- Support Form -->
             <div id="support-form" class="card hidden">
-                <h2>Dati Mezzo/Apparato</h2>
+                <h2 data-i18n="dati_mezzo">Dati Mezzo/Apparato</h2>
                 <div class="form-group">
-                    <label>Tipo</label>
+                    <label data-i18n="tipo">Tipo</label>
                     <div class="support-types">
-                        <button class="support-type-btn active" data-stype="veicolo">Veicolo</button>
-                        <button class="support-type-btn" data-stype="drone">Drone</button>
-                        <button class="support-type-btn" data-stype="unita_cinofila">U. Cinofila</button>
-                        <button class="support-type-btn" data-stype="elicottero">Elicottero</button>
-                        <button class="support-type-btn" data-stype="imbarcazione">Imbarcazione</button>
-                        <button class="support-type-btn" data-stype="aeromobile">Aeromobile</button>
-                        <button class="support-type-btn" data-stype="dispositivo">Dispositivo</button>
-                        <button class="support-type-btn" data-stype="altro">Altro</button>
+                        <button class="support-type-btn active" data-stype="veicolo" data-i18n="t_veicolo">Veicolo</button>
+                        <button class="support-type-btn" data-stype="drone" data-i18n="t_drone">Drone</button>
+                        <button class="support-type-btn" data-stype="unita_cinofila" data-i18n="t_cinofila">U. Cinofila</button>
+                        <button class="support-type-btn" data-stype="elicottero" data-i18n="t_elicottero">Elicottero</button>
+                        <button class="support-type-btn" data-stype="imbarcazione" data-i18n="t_imbarcazione">Imbarcazione</button>
+                        <button class="support-type-btn" data-stype="aeromobile" data-i18n="t_aeromobile">Aeromobile</button>
+                        <button class="support-type-btn" data-stype="dispositivo" data-i18n="t_dispositivo">Dispositivo</button>
+                        <button class="support-type-btn" data-stype="altro" data-i18n="t_altro">Altro</button>
                     </div>
                 </div>
                 <div class="form-group">
-                    <label>Nome/Identificativo *</label>
-                    <input type="text" id="support-name" placeholder="Es. Jeep Renegade, Drone DJI">
+                    <label data-i18n="nome_identif">Nome/Identificativo *</label>
+                    <input type="text" id="support-name" data-i18n-ph="ph_nome_identif" placeholder="Es. Jeep Renegade, Drone DJI">
                 </div>
                 <div class="form-group">
-                    <label>Targa/Matricola</label>
+                    <label data-i18n="targa">Targa/Matricola</label>
                     <input type="text" id="support-plate" placeholder="AA123BB">
                 </div>
                 <div class="form-group">
-                    <label>Note</label>
-                    <textarea id="support-notes" rows="2" placeholder="Altre informazioni utili..."></textarea>
+                    <label data-i18n="note">Note</label>
+                    <textarea id="support-notes" rows="2" data-i18n-ph="ph_note" placeholder="Altre informazioni utili..."></textarea>
                 </div>
-                <button class="btn btn-primary" onclick="saveProfile('support')">Salva Profilo</button>
+                <button class="btn btn-primary" onclick="saveProfile('support')" data-i18n="salva_profilo">Salva Profilo</button>
             </div>
         </div>
 
@@ -834,7 +904,7 @@
     <div id="qr-modal" class="modal-overlay">
         <div class="modal">
             <div class="modal-header">
-                <h3>QR Code</h3>
+                <h3 data-i18n="qr_titolo">QR Code</h3>
                 <button class="modal-close" onclick="closeQrModal()">&times;</button>
             </div>
             <div class="modal-body">
@@ -863,15 +933,15 @@
                     <div id="qr-canvas" style="display:inline-block;background:#ffffff !important;background-color:#ffffff !important;color-scheme:only light !important;"></div>
                     <div style="font:400 0.78rem/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;color:#78909c;margin-top:0.35rem;">sardroid.it</div>
                     <img id="qr-image" alt="QR Code" style="max-width:280px;display:none;">
-                    <div id="qr-loading" style="padding:2rem;color:#666;">Generazione QR...</div>
+                    <div id="qr-loading" style="padding:2rem;color:#666;" data-i18n="qr_generazione">Generazione QR...</div>
                     <div id="qr-error" style="display:none;padding:2rem;color:#ef5350;"></div>
                     <div id="qr-fallback" style="display:none;padding:1rem;background:#f5f5f5;border-radius:8px;">
-                        <p style="color:#666;font-size:0.85rem;margin-bottom:0.5rem;">Libreria QR non disponibile. Copia questo codice:</p>
+                        <p style="color:#666;font-size:0.85rem;margin-bottom:0.5rem;" data-i18n="qr_niente_libreria">Libreria QR non disponibile. Copia questo codice:</p>
                         <textarea id="qr-fallback-text" readonly style="width:100%;height:80px;font-family:monospace;font-size:0.75rem;padding:0.5rem;border:1px solid #ccc;border-radius:4px;resize:none;background:#fff;color:#333;"></textarea>
                         <button id="qr-copy-btn" style="margin-top:0.5rem;padding:0.5rem 1rem;background:#4fc3f7;color:#0d1b2a;border:none;border-radius:4px;cursor:pointer;font-weight:600;">Copia codice</button>
                     </div>
                 </div>
-                <p style="text-align: center; font-size: 0.85rem; color: #90a4ae; margin-top: 1rem;">
+                <p style="text-align: center; font-size: 0.85rem; color: #90a4ae; margin-top: 1rem;" data-i18n="qr_mostra_op">
                     Mostra questo QR code all'operatore SARGest per una registrazione rapida
                 </p>
             </div>
@@ -886,17 +956,21 @@
         const STORAGE_KEY = 'sargest_profiles';
         const INSTALL_DISMISSED_KEY = 'sargest_install_dismissed';
 
-        // Support type labels (match backend SupportType enum)
-        const SUPPORT_TYPE_LABELS = {
-            veicolo: 'Veicolo',
-            drone: 'Drone',
-            unita_cinofila: 'Unità Cinofila',
-            elicottero: 'Elicottero',
-            imbarcazione: 'Imbarcazione',
-            aeromobile: 'Aeromobile',
-            dispositivo: 'Dispositivo',
-            altro: 'Altro'
-        };
+        //  LE ETICHETTE DEI TIPI SEGUONO LA LINGUA, quindi non sono
+        //  piu' una tabella fissa ma una funzione: una tabella scritta
+        //  qui verrebbe letta una volta sola, all'apertura, e
+        //  resterebbe nella lingua di allora anche dopo il cambio.
+        //  Le CHIAVI restano in italiano: sono i valori che il server
+        //  si aspetta (l'enum SupportType), non testo da leggere.
+        function etichettaTipo(chiave) {
+            var m = {
+                veicolo: 't_veicolo', drone: 't_drone',
+                unita_cinofila: 'tl_cinofila', elicottero: 't_elicottero',
+                imbarcazione: 't_imbarcazione', aeromobile: 't_aeromobile',
+                dispositivo: 't_dispositivo', altro: 't_altro'
+            };
+            return m[chiave] ? t(m[chiave]) : null;
+        }
 
         // Current state
         let currentSupportType = 'veicolo';
@@ -984,11 +1058,13 @@
                     //  lo permette a una pagina. Apre le istruzioni. Dirlo
                     //  nel testo, se no si tocca e "non succede niente".
                     if (isIOSdevice()) {
-                        const t = document.querySelector('.install-banner-title');
+                        const ti = document.querySelector('.install-banner-title');
                         const d = document.querySelector('.install-banner-text');
-                        if (t) t.textContent = 'Aggiungi alla schermata Home';
-                        if (d) d.textContent = 'Tocca per vedere come fare';
-                        if (installBtn) installBtn.textContent = 'Come fare';
+                        //  data-i18n va riscritto, se no il motore
+                        //  rimetterebbe il testo normale al cambio lingua
+                        if (ti) { ti.textContent = t('home_titolo'); ti.setAttribute('data-i18n', 'home_titolo'); }
+                        if (d) { d.textContent = t('home_tocca'); d.setAttribute('data-i18n', 'home_tocca'); }
+                        if (installBtn) { installBtn.textContent = t('come_fare'); installBtn.setAttribute('data-i18n', 'come_fare'); }
                     }
                     banner.classList.remove('hidden');
                 }
@@ -1054,35 +1130,35 @@
                 //  voce da cercare e si da' una via di scorta che
                 //  funziona ovunque, copiare e incollare l'indirizzo.
                 steps = [
-                    { text: '<strong style="color:#e74c3c">Questa pagina non e\' aperta in Safari.</strong> Su iPhone e iPad solo Safari sa aggiungere alla schermata Home.' },
-                    { text: 'Cercate <strong>"Apri in Safari"</strong> nel menu di questa app ' + iconMenu + ' oppure copiate l\'indirizzo e incollatelo in <strong>Safari</strong>' },
-                    { text: 'Poi, in Safari, toccate l\'icona ' + iconShare + ' <strong>Condividi</strong> in basso' },
-                    { text: 'Scorrete e toccate <strong>"Aggiungi a schermata Home"</strong>' },
-                    { text: 'Toccate <strong>"Aggiungi"</strong> in alto a destra' }
+                    { text: t('ios_non_safari') },
+                    { text: t('ios_cerca_safari').replace('{icona}', iconMenu) },
+                    { text: t('ios_poi_safari').replace('{icona}', iconShare) },
+                    { text: t('ios_scorrete') },
+                    { text: t('ios_toccate_agg') }
                 ];
             } else if (isIOS) {
                 steps = [
-                    { text: 'Tocca l\'icona ' + iconShare + ' <strong>Condividi</strong> in basso' },
-                    { text: 'Scorri e tocca <strong>"Aggiungi a schermata Home"</strong>' },
-                    { text: 'Tocca <strong>"Aggiungi"</strong> in alto a destra' }
+                    { text: t('ios_tocca_cond').replace('{icona}', iconShare) },
+                    { text: t('ios_scorri') },
+                    { text: t('ios_tocca_agg') }
                 ];
             } else if (isAndroid && isChrome) {
                 steps = [
-                    { text: 'Tocca il menu ' + iconMenu + ' in alto a destra' },
-                    { text: 'Seleziona <strong>"Aggiungi a schermata Home"</strong>' },
-                    { text: 'Conferma toccando <strong>"Aggiungi"</strong>' }
+                    { text: t('and_menu').replace('{icona}', iconMenu) },
+                    { text: t('and_seleziona') },
+                    { text: t('and_conferma') }
                 ];
             } else if (isChrome) {
                 steps = [
-                    { text: 'Cerca l\'icona ' + iconAdd + ' nella barra degli indirizzi' },
-                    { text: 'Oppure: Menu ' + iconMenu + ' → <strong>"Installa app"</strong>' },
-                    { text: 'Conferma cliccando <strong>"Installa"</strong>' }
+                    { text: t('desk_cerca').replace('{icona}', iconAdd) },
+                    { text: t('desk_oppure').replace('{icona}', iconMenu) },
+                    { text: t('desk_conferma') }
                 ];
             } else {
                 steps = [
-                    { text: 'Apri il menu del browser' },
-                    { text: 'Cerca <strong>"Aggiungi a schermata Home"</strong> o <strong>"Installa"</strong>' },
-                    { text: 'Conferma l\'installazione' }
+                    { text: t('gen_apri_menu') },
+                    { text: t('gen_cerca') },
+                    { text: t('gen_conferma') }
                 ];
             }
 
@@ -1173,7 +1249,7 @@
 
             if (profiles.length === 0) {
                 container.innerHTML = `
-                    <div class="empty-state">
+                    <div class="empty-state" data-i18n="nessun_profilo">
                         Nessun profilo salvato.<br>
                         Crea il tuo primo profilo!
                     </div>
@@ -1183,8 +1259,8 @@
 
             container.innerHTML = profiles.map((profile, index) => {
                 const typeLabel = profile.type === 'person'
-                    ? 'Persona'
-                    : SUPPORT_TYPE_LABELS[profile.supportType] || 'Supporto';
+                    ? t('persona')
+                    : etichettaTipo(profile.supportType) || t('supporto');
                 const name = profile.type === 'person' ? profile.name : profile.name;
                 const subtitle = profile.type === 'person'
                     ? (profile.organization || profile.role || '')
@@ -1197,17 +1273,17 @@
                             <div class="profile-type">${typeLabel}${subtitle ? ' - ' + escapeHtml(subtitle) : ''}</div>
                         </div>
                         <div class="profile-actions">
-                            <button class="btn-qr" onclick="showQr(${index})" title="Mostra QR Code">
+                            <button class="btn-qr" onclick="showQr(${index})" title="${t('qr_mostra')}">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                                     <path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm13-2h3v2h-3v-2zm-3 0h2v3h-2v-3zm3 3h3v2h-3v-2zm0 3h3v3h-3v-3zm-3 0h2v3h-2v-3zm-2-3h2v2h-2v-2z"/>
                                 </svg>
                             </button>
-                            <button class="icon-btn" onclick="editProfile(${index})" title="Modifica">
+                            <button class="icon-btn" onclick="editProfile(${index})" title="${t('modifica')}">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                                     <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
                                 </svg>
                             </button>
-                            <button class="icon-btn delete" onclick="deleteProfile(${index})" title="Elimina">
+                            <button class="icon-btn delete" onclick="deleteProfile(${index})" title="${t('elimina')}">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                                     <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
                                 </svg>
@@ -1225,7 +1301,7 @@
             if (type === 'person') {
                 const name = document.getElementById('person-name').value.trim();
                 if (!name) {
-                    showToast('Inserisci nome e cognome', true);
+                    showToast(t('err_nome'), true);
                     return;
                 }
 
@@ -1240,7 +1316,7 @@
             } else {
                 const name = document.getElementById('support-name').value.trim();
                 if (!name) {
-                    showToast('Inserisci nome/identificativo', true);
+                    showToast(t('err_identif'), true);
                     return;
                 }
 
@@ -1258,10 +1334,10 @@
             if (editingProfileId !== null) {
                 profiles[editingProfileId] = profile;
                 editingProfileId = null;
-                showToast('Profilo aggiornato');
+                showToast(t('profilo_aggiornato'));
             } else {
                 profiles.push(profile);
-                showToast('Profilo salvato');
+                showToast(t('profilo_salvato'));
             }
 
             setProfiles(profiles);
@@ -1305,13 +1381,13 @@
 
         // Delete profile
         function deleteProfile(index) {
-            if (!confirm('Eliminare questo profilo?')) return;
+            if (!confirm(t('eliminare'))) return;
 
             const profiles = getProfiles();
             profiles.splice(index, 1);
             setProfiles(profiles);
             renderProfiles();
-            showToast('Profilo eliminato');
+            showToast(t('profilo_eliminato'));
         }
 
         // Show QR code - with debounce to prevent double calls on touch devices
@@ -1473,12 +1549,12 @@
             document.getElementById('qr-copy-btn').addEventListener('click', function() {
                 const text = document.getElementById('qr-fallback-text').value;
                 navigator.clipboard.writeText(text).then(function() {
-                    showToast('Codice copiato!');
+                    showToast(t('qr_copiato'));
                 }).catch(function() {
                     // Fallback for older browsers
                     document.getElementById('qr-fallback-text').select();
                     document.execCommand('copy');
-                    showToast('Codice copiato!');
+                    showToast(t('qr_copiato'));
                 });
             });
         });
@@ -1627,6 +1703,147 @@
                     });
             });
         }
+    </script>
+    <!--  ==================== LE TRE LINGUE ====================
+          IL VOCABOLARIO STA QUI DENTRO, non in tre file JSON a
+          parte, e non e' pigrizia: questa pagina gira SENZA UN
+          SERVER. La si apre da GitHub Pages, da dentro SARGest,
+          e soprattutto installata come app sul telefono, dove
+          puo' restare giorni senza rete - e' il caso per cui
+          esiste. Un fetch('it.json') fallirebbe proprio li',
+          lasciando la pagina muta.
+
+          Il testo italiano resta scritto nel markup: e' quello
+          che si vede se il JavaScript non parte. Le altre due
+          lingue lo sostituiscono via data-i18n, che QUI
+          funziona - al contrario di SARGest, dove Svelte
+          ridisegna i nodi e se li riprende.  -->
+    <script>
+    (function () {
+        'use strict';
+
+        var VOC = {"it":{"sottotitolo":"Registrazione Risorse SAR","installa_app":"Installa l'app","installa_sotto":"Accesso rapido dalla home","installa":"Installa","miei_profili":"I Miei Profili","nuovo_profilo":"Nuovo Profilo","profili_salvati":"Profili Salvati","tipo_risorsa":"Tipo Risorsa","persona":"Persona","mezzo_apparato":"Mezzo/Apparato","dati_persona":"Dati Persona","nome_cognome":"Nome e Cognome *","telefono":"Telefono","organizzazione":"Organizzazione","ph_organizzazione":"Es. Soccorso Alpino, Protezione Civile","ruolo":"Ruolo/Qualifica","ph_ruolo":"Es. Tecnico, Medico, Cinofilo","note":"Note","ph_note":"Altre informazioni utili...","salva_profilo":"Salva Profilo","dati_mezzo":"Dati Mezzo/Apparato","tipo":"Tipo","t_veicolo":"Veicolo","t_drone":"Drone","t_cinofila":"U. Cinofila","t_elicottero":"Elicottero","t_imbarcazione":"Imbarcazione","t_aeromobile":"Aeromobile","t_dispositivo":"Dispositivo","t_altro":"Altro","nome_identif":"Nome/Identificativo *","ph_nome_identif":"Es. Jeep Renegade, Drone DJI","targa":"Targa/Matricola","qr_titolo":"QR Code","qr_generazione":"Generazione QR...","qr_mostra_op":"Mostra questo QR code all'operatore SARGest per una registrazione rapida","qr_niente_libreria":"Libreria QR non disponibile. Copia questo codice:","qr_copiato":"Codice copiato!","qr_mostra":"Mostra QR Code","err_nome":"Inserisci nome e cognome","err_identif":"Inserisci nome/identificativo","profilo_aggiornato":"Profilo aggiornato","profilo_salvato":"Profilo salvato","eliminare":"Eliminare questo profilo?","profilo_eliminato":"Profilo eliminato","modifica":"Modifica","elimina":"Elimina","home_titolo":"Aggiungi alla schermata Home","home_tocca":"Tocca per vedere come fare","come_fare":"Come fare","ios_cerca_safari":"Cercate <strong>\"Apri in Safari\"</strong> nel menu di questa app {icona} oppure copiate l'indirizzo e incollatelo in <strong>Safari</strong>","ios_poi_safari":"Poi, in Safari, toccate l'icona {icona} <strong>Condividi</strong> in basso","ios_scorrete":"Scorrete e toccate <strong>\"Aggiungi a schermata Home\"</strong>","ios_toccate_agg":"Toccate <strong>\"Aggiungi\"</strong> in alto a destra","ios_tocca_cond":"Tocca l'icona {icona} <strong>Condividi</strong> in basso","ios_scorri":"Scorri e tocca <strong>\"Aggiungi a schermata Home\"</strong>","ios_tocca_agg":"Tocca <strong>\"Aggiungi\"</strong> in alto a destra","and_menu":"Tocca il menu {icona} in alto a destra","and_seleziona":"Seleziona <strong>\"Aggiungi a schermata Home\"</strong>","and_conferma":"Conferma toccando <strong>\"Aggiungi\"</strong>","desk_cerca":"Cerca l'icona {icona} nella barra degli indirizzi","desk_oppure":"Oppure: Menu {icona} → <strong>\"Installa app\"</strong>","desk_conferma":"Conferma cliccando <strong>\"Installa\"</strong>","gen_apri_menu":"Apri il menu del browser","gen_cerca":"Cerca <strong>\"Aggiungi a schermata Home\"</strong> o <strong>\"Installa\"</strong>","gen_conferma":"Conferma l'installazione","nessun_profilo":"Nessun profilo salvato.<br>Crea il tuo primo profilo!","privacy":"I dati restano salvati <strong>solo su questo dispositivo</strong> e non vengono inviati a nessun server.","ios_non_safari":"<strong style=\"color:#e74c3c\">Questa pagina non e' aperta in Safari.</strong> Su iPhone e iPad solo Safari sa aggiungere alla schermata Home.","supporto":"Supporto","tl_cinofila":"Unità Cinofila"},"en":{"sottotitolo":"SAR resource registration","installa_app":"Install the app","installa_sotto":"Quick access from the home screen","installa":"Install","miei_profili":"My profiles","nuovo_profilo":"New profile","profili_salvati":"Saved profiles","tipo_risorsa":"Resource type","persona":"Person","mezzo_apparato":"Vehicle/Device","dati_persona":"Person details","nome_cognome":"Full name *","telefono":"Phone","organizzazione":"Organization","ph_organizzazione":"E.g. Mountain Rescue, Civil Protection","ruolo":"Role/Qualification","ph_ruolo":"E.g. Technician, Doctor, Dog handler","note":"Notes","ph_note":"Any other useful information...","salva_profilo":"Save the profile","dati_mezzo":"Vehicle/device details","tipo":"Type","t_veicolo":"Vehicle","t_drone":"Drone","t_cinofila":"Dog unit","t_elicottero":"Helicopter","t_imbarcazione":"Boat","t_aeromobile":"Aircraft","t_dispositivo":"Device","t_altro":"Other","nome_identif":"Name/Identifier *","ph_nome_identif":"E.g. Jeep Renegade, DJI drone","targa":"Plate/Serial number","qr_titolo":"QR code","qr_generazione":"Generating the QR code...","qr_mostra_op":"Show this QR code to the SARGest operator for a quick check-in","qr_niente_libreria":"QR library not available. Copy this code:","qr_copiato":"Code copied.","qr_mostra":"Show the QR code","err_nome":"Enter the full name","err_identif":"Enter the name/identifier","profilo_aggiornato":"Profile updated","profilo_salvato":"Profile saved","eliminare":"Delete this profile?","profilo_eliminato":"Profile deleted","modifica":"Edit","elimina":"Delete","home_titolo":"Add to the home screen","home_tocca":"Tap to see how","come_fare":"How to do it","ios_cerca_safari":"Look for <strong>\"Open in Safari\"</strong> in this app's menu {icona} or copy the address and paste it into <strong>Safari</strong>","ios_poi_safari":"Then, in Safari, tap the {icona} <strong>Share</strong> icon at the bottom","ios_scorrete":"Scroll and tap <strong>\"Add to Home Screen\"</strong>","ios_toccate_agg":"Tap <strong>\"Add\"</strong> at the top right","ios_tocca_cond":"Tap the {icona} <strong>Share</strong> icon at the bottom","ios_scorri":"Scroll and tap <strong>\"Add to Home Screen\"</strong>","ios_tocca_agg":"Tap <strong>\"Add\"</strong> at the top right","and_menu":"Tap the {icona} menu at the top right","and_seleziona":"Select <strong>\"Add to Home screen\"</strong>","and_conferma":"Confirm by tapping <strong>\"Add\"</strong>","desk_cerca":"Look for the {icona} icon in the address bar","desk_oppure":"Or: Menu {icona} → <strong>\"Install app\"</strong>","desk_conferma":"Confirm by clicking <strong>\"Install\"</strong>","gen_apri_menu":"Open the browser menu","gen_cerca":"Look for <strong>\"Add to Home screen\"</strong> or <strong>\"Install\"</strong>","gen_conferma":"Confirm the installation","nessun_profilo":"No profile saved.<br>Create your first one.","privacy":"Your data stays <strong>only on this device</strong> and is never sent to any server.","ios_non_safari":"<strong style=\"color:#e74c3c\">This page is not open in Safari.</strong> On iPhone and iPad only Safari can add to the Home Screen.","supporto":"Resource","tl_cinofila":"Dog unit"},"es":{"sottotitolo":"Registro de recursos SAR","installa_app":"Instala la app","installa_sotto":"Acceso rápido desde la pantalla de inicio","installa":"Instalar","miei_profili":"Mis perfiles","nuovo_profilo":"Nuevo perfil","profili_salvati":"Perfiles guardados","tipo_risorsa":"Tipo de recurso","persona":"Persona","mezzo_apparato":"Vehículo/Equipo","dati_persona":"Datos de la persona","nome_cognome":"Nombre y apellidos *","telefono":"Teléfono","organizzazione":"Organización","ph_organizzazione":"Ej. Rescate de Montaña, Protección Civil","ruolo":"Rol/Cualificación","ph_ruolo":"Ej. Técnico, Médico, Guía canino","note":"Notas","ph_note":"Otra información útil...","salva_profilo":"Guardar perfil","dati_mezzo":"Datos del vehículo/equipo","tipo":"Tipo","t_veicolo":"Vehículo","t_drone":"Dron","t_cinofila":"U. Canina","t_elicottero":"Helicóptero","t_imbarcazione":"Embarcación","t_aeromobile":"Aeronave","t_dispositivo":"Dispositivo","t_altro":"Otro","nome_identif":"Nombre/Identificador *","ph_nome_identif":"Ej. Jeep Renegade, dron DJI","targa":"Matrícula/Número de serie","qr_titolo":"Código QR","qr_generazione":"Generando el código QR...","qr_mostra_op":"Muestra este código QR al operador de SARGest para un registro rápido","qr_niente_libreria":"Librería QR no disponible. Copia este código:","qr_copiato":"Código copiado.","qr_mostra":"Mostrar código QR","err_nome":"Introduce nombre y apellidos","err_identif":"Introduce nombre/identificador","profilo_aggiornato":"Perfil actualizado","profilo_salvato":"Perfil guardado","eliminare":"¿Eliminar este perfil?","profilo_eliminato":"Perfil eliminado","modifica":"Editar","elimina":"Eliminar","home_titolo":"Añadir a la pantalla de inicio","home_tocca":"Toca para ver cómo","come_fare":"Cómo hacerlo","ios_cerca_safari":"Buscad <strong>\"Abrir en Safari\"</strong> en el menú de esta app {icona} o copiad la dirección y pegadla en <strong>Safari</strong>","ios_poi_safari":"Luego, en Safari, tocad el icono {icona} <strong>Compartir</strong> abajo","ios_scorrete":"Desplázate y toca <strong>\"Añadir a pantalla de inicio\"</strong>","ios_toccate_agg":"Toca <strong>\"Añadir\"</strong> arriba a la derecha","ios_tocca_cond":"Toca el icono {icona} <strong>Compartir</strong> abajo","ios_scorri":"Desplázate y toca <strong>\"Añadir a pantalla de inicio\"</strong>","ios_tocca_agg":"Toca <strong>\"Añadir\"</strong> arriba a la derecha","and_menu":"Toca el menú {icona} arriba a la derecha","and_seleziona":"Selecciona <strong>\"Añadir a pantalla de inicio\"</strong>","and_conferma":"Confirma tocando <strong>\"Añadir\"</strong>","desk_cerca":"Busca el icono {icona} en la barra de direcciones","desk_oppure":"O bien: Menú {icona} → <strong>\"Instalar app\"</strong>","desk_conferma":"Confirma haciendo clic en <strong>\"Instalar\"</strong>","gen_apri_menu":"Abre el menú del navegador","gen_cerca":"Busca <strong>\"Añadir a pantalla de inicio\"</strong> o <strong>\"Instalar\"</strong>","gen_conferma":"Confirma la instalación","nessun_profilo":"Ningún perfil guardado.<br>Crea tu primer perfil.","privacy":"Los datos se guardan <strong>solo en este dispositivo</strong> y no se envían a ningún servidor.","ios_non_safari":"<strong style=\"color:#e74c3c\">Esta página no está abierta en Safari.</strong> En iPhone y iPad solo Safari puede añadir a la pantalla de inicio.","supporto":"Recurso","tl_cinofila":"Unidad canina"}};
+
+        var BANDIERE = {
+            it: '<svg viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/></svg>',
+            en: '<svg viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><clipPath id="ls_uk"><path d="M0,0v30h60v-30z"/></clipPath><clipPath id="ls_uk2"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><g clip-path="url(#ls_uk)"><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" clip-path="url(#ls_uk2)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></g></svg>',
+            es: '<svg viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><rect width="3" height="2" fill="#c60b1e"/><rect y="0.5" width="3" height="1" fill="#ffc400"/></svg>'
+        };
+        var NOMI = { it: 'Italiano', en: 'English', es: 'Espanol' };
+        var SIGLE = { it: 'IT', en: 'EN', es: 'ES' };
+        var CHIAVE = 'sargest_reg_lang';
+
+        //  la lingua: quella scelta, altrimenti quella del telefono,
+        //  altrimenti italiano
+        function iniziale() {
+            try {
+                var salvata = localStorage.getItem(CHIAVE);
+                if (salvata && VOC[salvata]) return salvata;
+            } catch (e) { /* localStorage spento */ }
+            var n = (navigator.language || 'it').slice(0, 2).toLowerCase();
+            return VOC[n] ? n : 'it';
+        }
+
+        var corrente = iniziale();
+
+        window.t = function (chiave) {
+            var v = VOC[corrente] && VOC[corrente][chiave];
+            if (v === undefined) v = VOC.it[chiave];
+            return v === undefined ? chiave : v;
+        };
+        window.linguaCorrente = function () { return corrente; };
+
+        //  applica il vocabolario al markup gia' scritto
+        function applica() {
+            document.documentElement.lang = corrente;
+
+            var n = document.querySelectorAll('[data-i18n]');
+            for (var i = 0; i < n.length; i++) {
+                var k = n[i].getAttribute('data-i18n');
+                var v = window.t(k);
+                //  con <strong> dentro serve innerHTML; senza, textContent,
+                //  che non interpreta niente e non apre buchi
+                if (v.indexOf('<') >= 0) n[i].innerHTML = v;
+                else n[i].textContent = v;
+            }
+            var a = document.querySelectorAll('[data-i18n-ph]');
+            for (var j = 0; j < a.length; j++) {
+                a[j].setAttribute('placeholder', window.t(a[j].getAttribute('data-i18n-ph')));
+            }
+            var b = document.querySelectorAll('[data-i18n-title]');
+            for (var y = 0; y < b.length; y++) {
+                b[y].setAttribute('title', window.t(b[y].getAttribute('data-i18n-title')));
+            }
+
+            //  le parti disegnate dal JavaScript vanno rifatte: i profili
+            //  salvati hanno i pulsanti Modifica ed Elimina scritti a mano
+            if (typeof renderProfiles === 'function') {
+                try { renderProfiles(); } catch (e) { /* non ancora pronto */ }
+            }
+            aggiornaPulsante();
+        }
+
+        function cambia(lg) {
+            if (!VOC[lg]) return;
+            corrente = lg;
+            try { localStorage.setItem(CHIAVE, lg); } catch (e) {}
+            applica();
+            chiudiMenu();
+        }
+        window.cambiaLingua = cambia;
+
+        function aggiornaPulsante() {
+            var p = document.getElementById('lang-btn');
+            if (!p) return;
+            p.innerHTML = '<span class="lang-flag">' + BANDIERE[corrente] + '</span>' +
+                          '<span class="lang-code">' + SIGLE[corrente] + '</span>' +
+                          '<span class="lang-caret">&#9660;</span>';
+        }
+
+        function chiudiMenu() {
+            var m = document.getElementById('lang-menu');
+            if (m) m.classList.add('hidden');
+        }
+
+        function montaSelettore() {
+            var dove = document.getElementById('lang-switcher');
+            if (!dove) return;
+            var voci = '';
+            var ordine = ['it', 'en', 'es'];
+            for (var i = 0; i < ordine.length; i++) {
+                var lg = ordine[i];
+                voci += '<button type="button" class="lang-item" data-lang="' + lg + '">' +
+                        '<span class="lang-flag">' + BANDIERE[lg] + '</span>' +
+                        '<span>' + NOMI[lg] + '</span></button>';
+            }
+            dove.innerHTML =
+                '<button type="button" id="lang-btn" class="lang-btn"></button>' +
+                '<div id="lang-menu" class="lang-menu hidden">' + voci + '</div>';
+
+            document.getElementById('lang-btn').addEventListener('click', function (e) {
+                e.stopPropagation();
+                document.getElementById('lang-menu').classList.toggle('hidden');
+            });
+            var items = dove.querySelectorAll('.lang-item');
+            for (var j = 0; j < items.length; j++) {
+                items[j].addEventListener('click', function () {
+                    cambia(this.getAttribute('data-lang'));
+                });
+            }
+            //  un clic fuori chiude il menu
+            document.addEventListener('click', function (e) {
+                if (!e.target.closest || !e.target.closest('#lang-switcher')) chiudiMenu();
+            });
+            aggiornaPulsante();
+        }
+
+        function avvia() { montaSelettore(); applica(); }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', avvia);
+        } else {
+            avvia();
+        }
+    })();
     </script>
 </body>
 </html>
