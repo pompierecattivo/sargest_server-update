@@ -1,9 +1,8 @@
 {
-    "versione":  "3.2.8",
+    "versione":  "3.2.9",
     "url":  "https://github.com/pompierecattivo/sargest_server-update/releases/latest/download/SargestServer.exe",
     "note":  [
-                 "**SARGest parla tre lingue: italiano, inglese e spagnolo.** La si sceglie dalla colonna di sinistra, con le bandiere, e la scelta resta anche chiudendo il programma. Serve in campo, non per il telefono di chi guarda: a un'emergenza arriva chi arriva, e l'operatore che registra le persone puo' non leggere l'italiano. Cambia tutto cio' che si legge a schermo, comprese le intestazioni dei fogli Excel e CSV esportati, che seguono la lingua scelta. Le avvertenze legali restano in italiano, che fa fede, come gia' fa Sardroid.",
-                 "**Anche la pagina di autoregistrazione parla tre lingue.** E' la pagina che i volontari aprono inquadrando il QR per crearsi il cartellino, e funziona senza rete: il vocabolario sta dentro la pagina stessa, cosi' le tre lingue si vedono anche in un piazzale senza campo. Chi l'ha gia' installata sul telefono la riceve aggiornata al primo passaggio con rete.",
-                 "**Quattro scritte della pagina della sessione erano rimaste in italiano** anche cambiando lingua: i contatori in cima (persone, supporti, squadre, target trovati) e la casella di ricerca delle squadre. Con loro, le etichette dei moduli per aggiungere una squadra, un gruppo o un supporto, e i volantini dei target stampati."
+                 "**La mappa si apre anche senza internet.** La libreria che disegna la mappa veniva scaricata da un sito esterno a ogni avvio: se la rete mancava o era lenta, la pagina Operazioni restava vuota, senza mappa e senza segnaposti. Ora la libreria e' dentro il programma, come gia' in Sardroid Server. Al campo base la mappa piana funziona anche con la rete staccata.",
+                 "**Una chiamata in meno verso l'esterno.** Non si contatta piu' il sito unpkg.com a ogni apertura del programma. Restano online solo le tessere della mappa e la vista in tre dimensioni, che hanno bisogno della rete per il terreno satellitare."
              ]
 }
