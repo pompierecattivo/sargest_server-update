@@ -1248,12 +1248,13 @@
             const container = document.getElementById('profiles-list');
 
             if (profiles.length === 0) {
-                container.innerHTML = `
-                    <div class="empty-state" data-i18n="nessun_profilo">
-                        Nessun profilo salvato.<br>
-                        Crea il tuo primo profilo!
-                    </div>
-                `;
+                //  il testo nella lingua scelta: questo blocco viene
+                //  riscritto DOPO che applica() ha tradotto la pagina,
+                //  quindi se nascesse in italiano resterebbe italiano
+                container.innerHTML =
+                    '<div class="empty-state" data-i18n="nessun_profilo">' +
+                    t('nessun_profilo') +
+                    '</div>';
                 return;
             }
 
